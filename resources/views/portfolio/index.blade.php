@@ -34,7 +34,7 @@
         <div class="portfolio-splash__content">
             <span class="portfolio-splash__eyebrow">Hello</span>
             <strong class="portfolio-splash__name">Raffa Nur Musyaffa</strong>
-            <button type="button" class="portfolio-splash__skip" id="portfolioSplashSkip"><span data-i18n="meta.skipIntro">Skip intro</span> <span aria-hidden="true">â†’</span></button>
+            <button type="button" class="portfolio-splash__skip" id="portfolioSplashSkip"><span data-i18n="meta.skipIntro">Skip intro</span> <span aria-hidden="true">&rarr;</span></button>
         </div>
     </div>
 

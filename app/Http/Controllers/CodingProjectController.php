@@ -2,14 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Concerns\HandlesOptimizedImages;
 use App\Models\CodingProject;
 use App\Services\PublicSitePublisher;
 use Illuminate\Http\Request;
-use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\Storage;
 
 class CodingProjectController extends Controller
 {
+    use HandlesOptimizedImages;
+
     public function __construct(private readonly PublicSitePublisher $publisher) {}
 
     /**
@@ -46,7 +47,10 @@ class CodingProjectController extends Controller
         if ($request->hasFile('image_file')) {
             $validated['image_url'] = $this->storeOptimizedImage(
                 $request->file('image_file'),
+                'coding-projects',
+                'coding_project',
                 $this->resolveStorageDisk(),
+                'Coding project image',
             );
         }
 
@@ -84,8 +88,14 @@ class CodingProjectController extends Controller
 
         if ($request->hasFile('image_file')) {
             $diskName = $this->resolveStorageDisk();
-            $newImageUrl = $this->storeOptimizedImage($request->file('image_file'), $diskName);
-            $this->cleanupOldImage($codingProject->image_url, $diskName);
+            $newImageUrl = $this->storeOptimizedImage(
+                $request->file('image_file'),
+                'coding-projects',
+                'coding_project',
+                $diskName,
+                'Coding project image',
+            );
+            $this->cleanupOldImage($codingProject->image_url, 'coding-projects', $diskName, 'Existing coding project image');
             $validated['image_url'] = $newImageUrl;
         }
 
@@ -98,78 +108,17 @@ class CodingProjectController extends Controller
         return back()->with('success', $this->publisher->markUnpublished());
     }
 
-    protected function storeOptimizedImage(UploadedFile $file, string $diskName): string
-    {
-        $extension = strtolower($file->getClientOriginalExtension());
-        $prefix = 'coding_project_'.time().'_'.bin2hex(random_bytes(4));
-
-        if (in_array($extension, ['jpg', 'jpeg', 'png']) && function_exists('imagewebp')) {
-            $sourcePath = $file->getRealPath();
-            $image = ($extension === 'png') ? imagecreatefrompng($sourcePath) : imagecreatefromjpeg($sourcePath);
-            if ($image !== false) {
-                if ($extension === 'png') {
-                    imagepalettetotruecolor($image);
-                    imagealphablending($image, true);
-                    imagesavealpha($image, true);
-                }
-                $tempPath = tempnam(sys_get_temp_dir(), 'webp_');
-                if ($tempPath !== false && imagewebp($image, $tempPath, 82)) {
-                    imagedestroy($image);
-                    $path = 'coding-projects/'.$prefix.'.webp';
-                    $stream = fopen($tempPath, 'r');
-                    $stored = Storage::disk($diskName)->put($path, $stream);
-                    fclose($stream);
-                    unlink($tempPath);
-
-                    if (! $stored) {
-                        throw new \RuntimeException('Coding project image could not be stored.');
-                    }
-
-                    return Storage::disk($diskName)->url($path);
-                }
-                imagedestroy($image);
-                if (isset($tempPath) && $tempPath !== false && file_exists($tempPath)) {
-                    unlink($tempPath);
-                }
-            }
-        }
-
-        $path = $file->storeAs('coding-projects', $prefix.'.'.$extension, $diskName);
-        if ($path === false) {
-            throw new \RuntimeException('Coding project image could not be stored.');
-        }
-
-        return Storage::disk($diskName)->url($path);
-    }
-
-    protected function resolveStorageDisk(): string
-    {
-        return config('filesystems.default') === 'supabase' ? 'supabase' : 'public';
-    }
-
-    protected function cleanupOldImage(?string $imageUrl, string $diskName): void
-    {
-        if (empty($imageUrl) || ! str_contains($imageUrl, '/coding-projects/')) {
-            return;
-        }
-
-        $parsedPath = parse_url($imageUrl, PHP_URL_PATH);
-        if (! $parsedPath) {
-            return;
-        }
-
-        $storagePath = 'coding-projects/'.basename($parsedPath);
-        if (Storage::disk($diskName)->exists($storagePath) && ! Storage::disk($diskName)->delete($storagePath)) {
-            throw new \RuntimeException('Existing coding project image could not be removed.');
-        }
-    }
-
     /**
      * Admin: Delete coding project
      */
     public function destroy(Request $request, CodingProject $codingProject)
     {
-        $this->cleanupOldImage($codingProject->image_url, $this->resolveStorageDisk());
+        $this->cleanupOldImage(
+            $codingProject->image_url,
+            'coding-projects',
+            $this->resolveStorageDisk(),
+            'Existing coding project image',
+        );
         $codingProject->delete();
         return back()->with('success', $this->publisher->markUnpublished());
     }

@@ -9,6 +9,7 @@ use App\Models\CodingProject;
 use App\Models\Testimonial;
 use App\Models\Post;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\View\View;
 use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
@@ -17,24 +18,18 @@ class PortfolioController extends Controller
 {
     public function index(): Response
     {
-        $educations = Education::all();
-        $softSkills = Skill::where('type', 'soft')->get();
-        $hardSkills = Skill::where('type', 'hard')->get();
-        $projects = Project::whereRaw('is_visible IS TRUE')->orderBy('order')->orderBy('id', 'asc')->get();
-        $codingProjects = CodingProject::with('projectDetail')->orderBy('order')->orderBy('year', 'desc')->get();
+        $data = Cache::remember('portfolio.home.data', now()->addMinutes(5), static function (): array {
+            return [
+                'educations' => Education::all(),
+                'softSkills' => Skill::where('type', 'soft')->get(),
+                'hardSkills' => Skill::where('type', 'hard')->get(),
+                'projects' => Project::whereRaw('is_visible IS TRUE')->orderBy('order')->orderBy('id', 'asc')->get(),
+                'codingProjects' => CodingProject::with('projectDetail')->orderBy('order')->orderBy('year', 'desc')->get(),
+            ];
+        });
 
-        return response()->view('portfolio.index', [
-            'educations'     => $educations,
-            'softSkills'     => $softSkills,
-            'hardSkills'     => $hardSkills,
-            'projects'       => $projects,
-            'codingProjects' => $codingProjects,
-        ])->header('Cache-Control', 'public, max-age=0, s-maxage=60, stale-while-revalidate=300');
-    }
-
-    public function home(): Response
-    {
-        return $this->index();
+        return response()->view('portfolio.index', $data)
+            ->header('Cache-Control', 'public, max-age=0, s-maxage=60, stale-while-revalidate=300');
     }
 
     public function about(): View

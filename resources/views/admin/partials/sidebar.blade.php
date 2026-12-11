@@ -1,4 +1,5 @@
 @php
+    $hasUnpublishedChanges = session('public_site_unpublished') || \Illuminate\Support\Facades\Cache::get('public_site_unpublished', false);
     $adminLinks = [
         ['key' => 'dashboard', 'route' => 'admin.dashboard', 'icon' => 'fa-comments', 'label' => 'Testimoni'],
         ['key' => 'guestbook', 'route' => 'admin.guestbook.index', 'icon' => 'fa-book', 'label' => 'Buku Tamu'],
@@ -19,7 +20,7 @@
     </div>
 
     <div class="nav flex-column">
-        @if(session('public_site_unpublished'))
+        @if($hasUnpublishedChanges)
             <div class="alert alert-warning py-2 px-3 mx-2 mb-2 small" role="status">Perubahan belum dipublish.</div>
         @endif
         @foreach($adminLinks as $link)
@@ -70,7 +71,7 @@
     </div>
     <div class="offcanvas-body">
         <nav class="nav flex-column" aria-label="Navigasi admin mobile">
-            @if(session('public_site_unpublished'))
+            @if($hasUnpublishedChanges)
                 <div class="alert alert-warning py-2 px-3 mb-2 small" role="status">Perubahan belum dipublish.</div>
             @endif
             @foreach($adminLinks as $link)

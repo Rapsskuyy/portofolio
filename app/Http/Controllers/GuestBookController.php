@@ -11,13 +11,13 @@ class GuestBookController extends Controller
     // USER submit
     public function store(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'name' => 'required|string|max:100',
             'email' => 'nullable|email|max:100',
             'message' => 'required|string|max:1000',
         ]);
 
-        GuestBook::create($request->all());
+        GuestBook::create($validated);
 
         return back()->with('success_guestbook', 'Thank you for your message! It has been received.');
     }

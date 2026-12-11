@@ -19,15 +19,17 @@ class AdminAuthenticationTest extends TestCase
             ->assertRedirect(route('admin.login'));
     }
 
-    public function test_an_administrator_can_log_in_and_log_out(): void
+    public function test_an_administrator_can_log_in_with_username_and_log_out(): void
     {
         $admin = User::factory()->create([
+            'name' => 'Raffa Nur Musyaffa',
+            'username' => 'Raffa Nur Musyaffa',
             'email' => 'admin@example.test',
             'is_admin' => true,
         ]);
 
         $this->post(route('admin.login.submit'), [
-            'email' => $admin->email,
+            'username' => 'raffa nur musyaffa',
             'password' => 'password',
         ])->assertRedirect(route('admin.dashboard'));
 
@@ -39,16 +41,33 @@ class AdminAuthenticationTest extends TestCase
         $this->assertGuest();
     }
 
+    public function test_an_administrator_can_still_log_in_with_email_in_username_field(): void
+    {
+        $admin = User::factory()->create([
+            'username' => 'Raffa Admin',
+            'email' => 'admin@example.test',
+            'is_admin' => true,
+        ]);
+
+        $this->post(route('admin.login.submit'), [
+            'username' => $admin->email,
+            'password' => 'password',
+        ])->assertRedirect(route('admin.dashboard'));
+
+        $this->assertAuthenticatedAs($admin);
+    }
+
     public function test_non_administrators_cannot_log_in_to_the_admin_panel(): void
     {
         $user = User::factory()->create([
+            'username' => 'member_user',
             'email' => 'member@example.test',
             'is_admin' => false,
         ]);
 
         $this->from(route('admin.login'))
             ->post(route('admin.login.submit'), [
-                'email' => $user->email,
+                'username' => $user->username,
                 'password' => 'password',
             ])
             ->assertRedirect(route('admin.login'))
@@ -60,7 +79,7 @@ class AdminAuthenticationTest extends TestCase
     public function test_failed_login_attempts_are_throttled(): void
     {
         $payload = [
-            'email' => 'missing@example.test',
+            'username' => 'missing_admin',
             'password' => 'not-the-right-password',
         ];
 
@@ -72,6 +91,29 @@ class AdminAuthenticationTest extends TestCase
 
         $this->post(route('admin.login.submit'), $payload)
             ->assertTooManyRequests();
+    }
+
+    public function test_admin_reset_command_replaces_existing_users(): void
+    {
+        $oldAdmin = User::factory()->create([
+            'username' => 'Old Admin',
+            'email' => 'old@example.test',
+            'is_admin' => true,
+        ]);
+
+        $this->artisan('admin:reset', [
+            '--username' => 'New Admin',
+            '--email' => 'new-admin@example.test',
+            '--password' => 'strong-password-1234',
+        ])->assertSuccessful();
+
+        $this->assertDatabaseMissing('users', ['id' => $oldAdmin->id]);
+        $this->assertSame(1, User::count());
+
+        $this->post(route('admin.login.submit'), [
+            'username' => 'New Admin',
+            'password' => 'strong-password-1234',
+        ])->assertRedirect(route('admin.dashboard'));
     }
 
     public function test_admin_sidebar_links_to_public_cdn_site_and_omits_redundant_specs_menu(): void
@@ -88,4 +130,3 @@ class AdminAuthenticationTest extends TestCase
         $response->assertDontSee('Detail Specs');
     }
 }
-

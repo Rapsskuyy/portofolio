@@ -58,19 +58,20 @@ class Post extends Model
     public function getSafeContentAttribute(): string
     {
         $content = strip_tags($this->content, '<p><br><strong><b><em><i><ul><ol><li><a><h2><h3><h4><blockquote><pre><code>');
-        $content = preg_replace('/\s+on[a-z]+\s*=\s*(?:"[^"]*"|\'[^\']*\'|[^\s>]+)/i', '', $content) ?? '';
+        $content = preg_replace('/(?:[\s\/]+)on[a-z]+\s*=\s*(?:"[^"]*"|\'[^\']*\'|[^\s>]+)/i', '', $content) ?? '';
 
         return preg_replace_callback(
-            '/\s+href\s*=\s*(?:"([^"]*)"|\'([^\']*)\'|([^\s>]+))/i',
+            '/(?:[\s\/]+)href\s*=\s*(?:"([^"]*)"|\'([^\']*)\'|([^\s>]+))/i',
             function (array $matches): string {
-                $href = html_entity_decode($matches[1] ?: $matches[2] ?: $matches[3], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+                $rawHref = html_entity_decode($matches[1] ?: $matches[2] ?: $matches[3], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+                $href = preg_replace('/[\x00-\x20\x7f]+/', '', trim($rawHref)) ?? '';
                 $scheme = strtolower((string) parse_url($href, PHP_URL_SCHEME));
 
                 if ($scheme !== '' && ! in_array($scheme, ['http', 'https', 'mailto'], true)) {
                     return '';
                 }
 
-                return ' href="'.e($href).'" rel="noopener noreferrer"';
+                return ' href="'.e($rawHref).'" rel="noopener noreferrer"';
             },
             $content,
         ) ?? '';

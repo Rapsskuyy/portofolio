@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
@@ -9,6 +10,8 @@ class PublicSitePublisher
 {
     public function markUnpublished(): string
     {
+        Cache::forget('portfolio.home.data');
+        Cache::put('public_site_unpublished', true, now()->addDays(7));
         session()->put('public_site_unpublished', true);
 
         return 'Perubahan tersimpan di database dan belum dipublish.';
@@ -36,6 +39,8 @@ class PublicSitePublisher
             $response = Http::acceptJson()->timeout(10)->post($hookUrl);
 
             if ($response->successful()) {
+                Cache::forget('portfolio.home.data');
+                Cache::forget('public_site_unpublished');
                 session()->forget('public_site_unpublished');
 
                 return 'Konten tersimpan dan publikasi website sudah dijadwalkan.';

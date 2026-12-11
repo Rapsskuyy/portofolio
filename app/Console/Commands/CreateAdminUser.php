@@ -8,13 +8,14 @@ use Illuminate\Support\Facades\Hash;
 
 class CreateAdminUser extends Command
 {
-    protected $signature = 'admin:create {--name=} {--email=}';
+    protected $signature = 'admin:create {--name=} {--username=} {--email=}';
 
     protected $description = 'Create or promote one administrator account.';
 
     public function handle(): int
     {
         $name = $this->option('name') ?: $this->ask('Admin name');
+        $username = $this->option('username') ?: $name;
         $email = $this->option('email') ?: $this->ask('Admin email');
         $password = $this->secret('Admin password (minimum 12 characters)');
 
@@ -38,6 +39,7 @@ class CreateAdminUser extends Command
 
         $user = User::firstOrNew(['email' => strtolower($email)]);
         $user->name = trim($name);
+        $user->username = is_string($username) && trim($username) !== '' ? trim($username) : trim($name);
         $user->password = Hash::make($password);
         $user->is_admin = true;
         $user->save();

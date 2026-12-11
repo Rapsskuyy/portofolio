@@ -3,8 +3,10 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
@@ -21,27 +23,36 @@ class AuthController extends Controller
     }
 
     /**
-     * Proses autentikasi login admin
+     * Proses autentikasi login admin (username atau email)
      */
     public function login(Request $request)
     {
-        $request->validate([
-            'email' => 'required|email',
+        $validated = $request->validate([
+            'username' => 'required|string|max:150',
             'password' => 'required|string',
         ]);
 
-        if (Auth::attempt([
-            'email' => $request->string('email')->lower()->toString(),
-            'password' => $request->input('password'),
-            'is_admin' => true,
-        ])) {
+        $identifier = mb_strtolower(trim($validated['username']));
+        $user = User::query()
+            ->where('is_admin', true)
+            ->where(function ($query) use ($identifier) {
+                $query->whereRaw('LOWER(username) = ?', [$identifier])
+                    ->orWhereRaw('LOWER(email) = ?', [$identifier]);
+            })
+            ->first();
+
+        $dummyHash = '$2y$12$abcdefghijklmnopqrstuuABCDEFGHIJKLMNOPQRSTUVWXYZ01234';
+        $passwordValid = Hash::check($validated['password'], $user?->password ?? $dummyHash);
+
+        if ($user && $passwordValid) {
+            Auth::login($user);
             $request->session()->regenerate();
 
-            return redirect()->route('admin.dashboard')->with('success', 'Selamat datang kembali, Admin Raffa!');
+            return redirect()->route('admin.dashboard')->with('success', 'Selamat datang kembali, ' . $user->name . '!');
         }
 
-        return back()->withInput($request->only('email'))->withErrors([
-            'login' => 'Email atau password yang Anda masukkan salah.',
+        return back()->withInput($request->only('username'))->withErrors([
+            'login' => 'Username atau password yang Anda masukkan salah.',
         ]);
     }
 
