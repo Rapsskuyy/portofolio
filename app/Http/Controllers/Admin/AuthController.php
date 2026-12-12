@@ -7,6 +7,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Schema;
 
 class AuthController extends Controller
 {
@@ -33,11 +34,17 @@ class AuthController extends Controller
         ]);
 
         $identifier = mb_strtolower(trim($validated['username']));
+        $hasUsernameColumn = Schema::hasColumn('users', 'username');
+
         $user = User::query()
             ->where('is_admin', true)
-            ->where(function ($query) use ($identifier) {
-                $query->whereRaw('LOWER(username) = ?', [$identifier])
-                    ->orWhereRaw('LOWER(email) = ?', [$identifier]);
+            ->where(function ($query) use ($identifier, $hasUsernameColumn) {
+                $query->whereRaw('LOWER(email) = ?', [$identifier])
+                    ->orWhereRaw('LOWER(name) = ?', [$identifier]);
+
+                if ($hasUsernameColumn) {
+                    $query->orWhereRaw('LOWER(username) = ?', [$identifier]);
+                }
             })
             ->first();
 
