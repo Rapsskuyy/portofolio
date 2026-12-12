@@ -10,7 +10,7 @@
                     @method('PUT')
                     <div class="modal-body p-4" style="overflow-y: auto; max-height: calc(100dvh - 12rem);">
                         <div class="row g-3">
-                            <div class="col-md-6">
+                            <div class="col-md-4">
                                 <label for="editCpTitle" class="form-label">Judul Project</label>
                                 <input type="text" name="title" id="editCpTitle" class="form-control" required>
                             </div>
@@ -29,6 +29,10 @@
                             <div class="col-md-2">
                                 <label for="editCpYear" class="form-label">Tahun</label>
                                 <input type="number" name="year" id="editCpYear" class="form-control">
+                            </div>
+                            <div class="col-md-2">
+                                <label for="editCpOrder" class="form-label">Urutan</label>
+                                <input type="number" name="order" id="editCpOrder" class="form-control" min="0" value="0">
                             </div>
                             <div class="col-12">
                                 <label for="editCpDescription" class="form-label">Deskripsi Singkat</label>
@@ -91,7 +95,7 @@
                     @csrf
                     <div class="modal-body p-4" style="overflow-y: auto; max-height: calc(100dvh - 12rem);">
                         <div class="row g-3">
-                            <div class="col-md-6">
+                            <div class="col-md-4">
                                 <label class="form-label">Judul Project</label>
                                 <input type="text" name="title" class="form-control" placeholder="Contoh: E-Commerce REST API" required>
                             </div>
@@ -110,6 +114,10 @@
                             <div class="col-md-2">
                                 <label class="form-label">Tahun</label>
                                 <input type="number" name="year" class="form-control" value="{{ date('Y') }}">
+                            </div>
+                            <div class="col-md-2">
+                                <label class="form-label">Urutan</label>
+                                <input type="number" name="order" class="form-control" min="0" value="0">
                             </div>
                             <div class="col-12">
                                 <label class="form-label">Deskripsi Singkat</label>

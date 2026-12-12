@@ -36,6 +36,7 @@
                         <th>Kategori</th>
                         <th>Tipe</th>
                         <th>Tahun</th>
+                        <th>Urutan</th>
                         <th>Teknologi</th>
                         <th class="text-end">Aksi</th>
                     </tr>
@@ -64,6 +65,7 @@
                                 @endif
                             </td>
                             <td data-label="Tahun"><span class="text-secondary small">{{ $project->year ?? '-' }}</span></td>
+                            <td data-label="Urutan"><span class="badge bg-secondary bg-opacity-25 text-light px-2 py-1">{{ $project->order ?? 0 }}</span></td>
                             <td data-label="Teknologi">
                                 <div class="d-flex flex-wrap gap-1">
                                     @if(is_array($project->technologies))
@@ -85,6 +87,7 @@
                                         data-category="{{ $project->category }}"
                                         data-type="{{ $project->type ?? 'school' }}"
                                         data-year="{{ $project->year }}"
+                                        data-order="{{ $project->order ?? 0 }}"
                                         data-description="{{ $project->description }}"
                                         data-technologies="{{ $techCsv }}"
                                         data-image-url="{{ $project->image_url }}"
@@ -111,7 +114,7 @@
                         </tr>
                     @empty
                         <tr class="admin-empty-row">
-                            <td colspan="6" class="text-center py-5 text-secondary">
+                            <td colspan="7" class="text-center py-5 text-secondary">
                                 <i class="fas fa-folder-open fa-3x mb-3 d-block opacity-40"></i>
                                 Belum ada project coding. Klik tombol <strong>Tambah Project Baru</strong>!
                             </td>
@@ -137,6 +140,7 @@
         document.getElementById('editCpCategory').value = trigger.dataset.category || 'web';
         document.getElementById('editCpType').value = trigger.dataset.type || 'school';
         document.getElementById('editCpYear').value = trigger.dataset.year || '';
+        document.getElementById('editCpOrder').value = trigger.dataset.order ?? '0';
         document.getElementById('editCpDescription').value = trigger.dataset.description || '';
         document.getElementById('editCpTechnologies').value = trigger.dataset.technologies || '';
         document.getElementById('editCpImageFile').value = '';

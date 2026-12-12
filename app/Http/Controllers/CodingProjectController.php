@@ -38,11 +38,13 @@ class CodingProjectController extends Controller
             'category' => 'required|string|max:50',
             'type' => 'required|string|in:school,internship,personal',
             'year' => 'nullable|integer|min:2020|max:2030',
-            'order' => 'integer|min:0',
+            'order' => 'nullable|integer|min:0',
             'architecture_diagram' => 'nullable|string',
             'database_schema' => 'nullable|string',
             'code_snippet' => 'nullable|string',
         ]);
+
+        $validated['order'] = (int) ($validated['order'] ?? 0);
 
         if ($request->hasFile('image_file')) {
             $validated['image_url'] = $this->storeOptimizedImage(
@@ -79,11 +81,13 @@ class CodingProjectController extends Controller
             'category' => 'required|string|max:50',
             'type' => 'required|string|in:school,internship,personal',
             'year' => 'nullable|integer|min:2020|max:2030',
-            'order' => 'integer|min:0',
+            'order' => 'nullable|integer|min:0',
             'architecture_diagram' => 'nullable|string',
             'database_schema' => 'nullable|string',
             'code_snippet' => 'nullable|string',
         ]);
+
+        $validated['order'] = (int) ($validated['order'] ?? $codingProject->order ?? 0);
 
         if ($request->hasFile('image_file')) {
             $diskName = $this->resolveStorageDisk();
