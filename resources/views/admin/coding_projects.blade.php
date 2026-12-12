@@ -89,6 +89,7 @@
                                         data-year="{{ $project->year }}"
                                         data-order="{{ $project->order ?? 0 }}"
                                         data-description="{{ $project->description }}"
+                                        data-description-id="{{ $project->description_id }}"
                                         data-technologies="{{ $techCsv }}"
                                         data-image-url="{{ $project->image_url }}"
                                         data-demo-url="{{ $project->demo_url }}"
@@ -142,6 +143,7 @@
         document.getElementById('editCpYear').value = trigger.dataset.year || '';
         document.getElementById('editCpOrder').value = trigger.dataset.order ?? '0';
         document.getElementById('editCpDescription').value = trigger.dataset.description || '';
+        document.getElementById('editCpDescriptionId').value = trigger.dataset.descriptionId || '';
         document.getElementById('editCpTechnologies').value = trigger.dataset.technologies || '';
         document.getElementById('editCpImageFile').value = '';
         document.getElementById('editCpImageUrl').value = trigger.dataset.imageUrl || '';

@@ -34,9 +34,13 @@
                                 <label for="editCpOrder" class="form-label">Urutan</label>
                                 <input type="number" name="order" id="editCpOrder" class="form-control" min="0" value="0">
                             </div>
-                            <div class="col-12">
-                                <label for="editCpDescription" class="form-label">Deskripsi Singkat</label>
+                            <div class="col-md-6">
+                                <label for="editCpDescription" class="form-label">Deskripsi Singkat (English)</label>
                                 <textarea name="description" id="editCpDescription" class="form-control" rows="3" required></textarea>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="editCpDescriptionId" class="form-label">Deskripsi Singkat (Indonesia - Opsional)</label>
+                                <textarea name="description_id" id="editCpDescriptionId" class="form-control" rows="3" placeholder="Opsional, tampil saat pengunjung memilih bahasa ID..."></textarea>
                             </div>
                             <div class="col-12">
                                 <label for="editCpTechnologies" class="form-label">Teknologi (pisahkan dengan koma)</label>
@@ -119,9 +123,13 @@
                                 <label class="form-label">Urutan</label>
                                 <input type="number" name="order" class="form-control" min="0" value="0">
                             </div>
-                            <div class="col-12">
-                                <label class="form-label">Deskripsi Singkat</label>
-                                <textarea name="description" class="form-control" rows="3" placeholder="Penjelasan singkat mengenai fitur utama project..." required></textarea>
+                            <div class="col-md-6">
+                                <label class="form-label">Deskripsi Singkat (English)</label>
+                                <textarea name="description" class="form-control" rows="3" placeholder="Short description of the project's main features..." required></textarea>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Deskripsi Singkat (Indonesia - Opsional)</label>
+                                <textarea name="description_id" class="form-control" rows="3" placeholder="Opsional, tampil saat pengunjung memilih bahasa ID..."></textarea>
                             </div>
                             <div class="col-12">
                                 <label class="form-label">Teknologi (pisahkan dengan koma)</label>

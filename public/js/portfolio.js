@@ -477,6 +477,10 @@ function initLanguageToggle() {
             const value = getValue(language, element.dataset.i18n);
             if (typeof value === 'string') element.textContent = value;
         });
+        document.querySelectorAll('[data-i18n-en][data-i18n-id]').forEach((element) => {
+            const value = language === 'id' ? element.dataset.i18nId : element.dataset.i18nEn;
+            if (typeof value === 'string' && value.length > 0) element.textContent = value;
+        });
         document.querySelectorAll('[data-i18n-nav]').forEach((link) => {
             const value = getValue(language, `nav.${link.dataset.i18nNav}`);
             const label = link.querySelector('.nav-dot-label');
@@ -524,8 +528,10 @@ function openProjectDetails(card, trigger) {
         const element = document.getElementById(id);
         if (element) element.textContent = value;
     };
+    const currentLanguage = window.portfolioI18n?.language || 'en';
+    const dynamicDesc = getData(`desc-${currentLanguage}`);
     setText('modal-proj-title', getLocalizedData('title'));
-    setText('modal-proj-desc', getLocalizedData('desc'));
+    setText('modal-proj-desc', dynamicDesc || getLocalizedData('desc'));
 
     const techContainer = document.getElementById('modal-proj-tech');
     if (techContainer) {
@@ -537,7 +543,7 @@ function openProjectDetails(card, trigger) {
             techContainer.appendChild(badge);
         });
     }
-    [['architecture', 'sec-architecture', 'modal-proj-arch'], ['schema', 'sec-schema', 'modal-proj-schema'], ['snippet', 'sec-snippet', 'modal-proj-snippet']]
+    [['arch', 'sec-architecture', 'modal-proj-arch'], ['schema', 'sec-schema', 'modal-proj-schema'], ['snippet', 'sec-snippet', 'modal-proj-snippet']]
         .forEach(([dataName, sectionId, contentId]) => {
             const value = getData(dataName);
             document.getElementById(sectionId)?.classList.toggle('d-none', !value.trim());

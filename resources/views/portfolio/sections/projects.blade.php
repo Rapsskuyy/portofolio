@@ -34,6 +34,10 @@
                     <article class="project-card-new"
                          data-title="{{ $codingProject->title }}"
                          data-desc="{{ $codingProject->description }}"
+                         @if($codingProject->description_id)
+                         data-desc-en="{{ $codingProject->description }}"
+                         data-desc-id="{{ $codingProject->description_id }}"
+                         @endif
                          @if($projectTranslationKey)
                          data-i18n-title-key="projects.items.{{ $projectTranslationKey }}.title"
                          data-i18n-desc-key="projects.items.{{ $projectTranslationKey }}.desc"
@@ -58,7 +62,13 @@
                                 @endif
                             </div>
 
-                            <p class="project-description-new" @if($projectTranslationKey) data-i18n="projects.items.{{ $projectTranslationKey }}.desc" @endif>{{ $codingProject->description }}</p>
+                            <p class="project-description-new"
+                               @if($codingProject->description_id)
+                               data-i18n-en="{{ $codingProject->description }}"
+                               data-i18n-id="{{ $codingProject->description_id }}"
+                               @elseif($projectTranslationKey)
+                               data-i18n="projects.items.{{ $projectTranslationKey }}.desc"
+                               @endif>{{ $codingProject->description }}</p>
 
                             @if($codingProject->technologies && count($codingProject->getTechnologiesArray()) > 0)
                             <div class="project-tech-stack">
