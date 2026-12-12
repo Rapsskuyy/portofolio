@@ -115,12 +115,17 @@
         min-width: 0;
     }
 
+    .table-dark-custom th {
+        white-space: nowrap;
+    }
+
     .admin-row-actions {
         display: flex;
         align-items: center;
         justify-content: flex-end;
-        flex-wrap: wrap;
-        gap: 0.5rem;
+        flex-wrap: nowrap;
+        white-space: nowrap;
+        gap: 0.4rem;
     }
 
     .admin-row-actions .btn,

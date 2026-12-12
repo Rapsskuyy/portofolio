@@ -50,7 +50,7 @@
                                     <img src="{{ $project->formatted_image_url }}" alt="{{ $project->title }}" class="project-thumb" loading="lazy" decoding="async" onerror="this.hidden=true">
                                     <div>
                                         <div class="fw-bold">{{ $project->title }}</div>
-                                        <div class="text-secondary small text-truncate" style="max-width: 250px;">{{ $project->description }}</div>
+                                        <div class="text-secondary small text-truncate" style="max-width: 200px;">{{ $project->description }}</div>
                                     </div>
                                 </div>
                             </td>
@@ -79,7 +79,7 @@
                                 <div class="admin-row-actions">
                                     <button
                                         type="button"
-                                        class="btn btn-sm btn-outline-light rounded-2 me-1"
+                                        class="btn btn-sm btn-outline-light rounded-2"
                                         data-bs-toggle="modal"
                                         data-bs-target="#editCodingProjectModal"
                                         data-action="{{ route('admin.coding_projects.update', $project->id) }}"
@@ -99,7 +99,7 @@
                                     >
                                         <i class="fas fa-edit me-1"></i> Edit
                                     </button>
-                                    <a href="{{ route('admin.project-details.edit', $project->id) }}" class="btn btn-sm btn-outline-info rounded-2 me-1" title="Kelola Technical Specs">
+                                    <a href="{{ route('admin.project-details.edit', $project->id) }}" class="btn btn-sm btn-outline-info rounded-2" title="Kelola Technical Specs">
                                         <i class="fas fa-layer-group me-1"></i> Specs
                                     </a>
                                     <form action="{{ route('admin.coding_projects.delete', $project->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Yakin ingin menghapus project ini?');">
