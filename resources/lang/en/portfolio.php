@@ -16,6 +16,7 @@ return [
         'projects' => 'Projects',
         'experience' => 'Experience',
         'contact' => 'Contact',
+        'connect' => 'Connect',
         'more' => 'More',
         'exploreGroup' => 'Explore',
         'workGroup' => 'Work',
@@ -108,7 +109,7 @@ return [
     'footer' => [
         'name' => 'Raffa Nur Musyaffa',
         'tagline' => 'Aspiring Backend Systems Engineer | SMKN 1 Depok',
-        'desc' => 'Passionate about creating efficient backend solutions and always eager to learn new technologies.',
+        'desc' => 'Building Laravel web applications, REST APIs, and structured databases.',
         'contactTitle' => 'Contact',
         'location' => 'Depok, West Java, Indonesia',
         'followTitle' => 'Follow Me',

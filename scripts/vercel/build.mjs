@@ -89,7 +89,7 @@ function main() {
 }
 
 function installComposerDependencies() {
-    runComposer(['install', '--no-dev', '--no-interaction', '--no-scripts', '--ignore-platform-reqs', '--no-progress']);
+    runComposer(['install', '--no-dev', '--optimize-autoloader', '--no-interaction', '--no-scripts', '--ignore-platform-reqs', '--no-progress']);
 }
 
 function runComposer(arguments_) {

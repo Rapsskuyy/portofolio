@@ -27,10 +27,12 @@
             background-color: var(--dark-bg);
             color: var(--text-main);
             min-height: 100vh;
+            min-height: 100dvh;
         }
 
         .sidebar {
             min-height: 100vh;
+            min-height: 100dvh;
             background-color: var(--card-bg);
             border-right: 1px solid var(--border-color);
             padding: 24px 16px;
@@ -48,7 +50,7 @@
         .brand-icon {
             width: 40px;
             height: 40px;
-            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            background: #4f46e5;
             border-radius: 10px;
             display: flex;
             align-items: center;

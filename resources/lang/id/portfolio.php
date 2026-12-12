@@ -16,6 +16,7 @@ return [
         'projects' => 'Proyek',
         'experience' => 'Pengalaman',
         'contact' => 'Kontak',
+        'connect' => 'Buku Tamu',
         'more' => 'Lainnya',
         'exploreGroup' => 'Jelajahi',
         'workGroup' => 'Karya',
@@ -104,7 +105,7 @@ return [
     'footer' => [
         'name' => 'Raffa Nur Musyaffa',
         'tagline' => 'Calon Backend Systems Engineer | SMKN 1 Depok',
-        'desc' => 'Berdedikasi dalam membangun arsitektur backend yang efisien dan antusias mempelajari teknologi baru.',
+        'desc' => 'Membangun aplikasi web Laravel, REST API, dan basis data terstruktur.',
         'contactTitle' => 'Kontak',
         'location' => 'Depok, Jawa Barat, Indonesia',
         'followTitle' => 'Ikuti Saya',

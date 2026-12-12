@@ -1,0 +1,78 @@
+html {
+    scroll-behavior: smooth;
+    background-color: #09090b;
+    color: #fafafa;
+    scroll-padding-top: 80px;
+}
+
+body {
+    background-color: #09090b;
+    color: #fafafa;
+    font-family: 'Inter', system-ui, sans-serif;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    letter-spacing: -0.03em;
+    font-weight: 700;
+    margin: 0;
+}
+
+code, kbd, pre {
+    font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #09090b; }
+::-webkit-scrollbar-thumb { background: #27272a; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #4f46e5; }
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 2px solid #a5b4fc;
+    outline-offset: 2px;
+}
+
+.site-container {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 28px;
+}
+
+.site-main {
+    padding-top: 60px;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+@media (max-width: 767px) {
+    .site-container { padding: 0 18px; }
+    .site-main { padding-bottom: 72px; }
+}
+
+.flash-banner {
+    margin-top: 20px;
+    padding: 12px 16px;
+    border: 1px solid rgba(34, 197, 94, 0.35);
+    border-radius: 8px;
+    background: rgba(34, 197, 94, 0.1);
+    color: #86efac;
+    font-size: 0.9rem;
+}
+
+.flash-banner--error {
+    border-color: rgba(239, 68, 68, 0.35);
+    background: rgba(239, 68, 68, 0.1);
+    color: #fca5a5;
+}

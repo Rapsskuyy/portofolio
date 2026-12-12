@@ -4,12 +4,21 @@ namespace App\Providers;
 
 use App\Models\CodingProject;
 use App\Models\Education;
+use App\Models\GuestBook;
 use App\Models\Post;
 use App\Models\Project;
 use App\Models\ProjectDetail;
 use App\Models\Skill;
 use App\Models\Testimonial;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Database\QueryException;
+use Illuminate\Http\Request;
+use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -27,6 +36,22 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        RateLimiter::for('public-submissions', static function (Request $request): array {
+            $ip = (string) $request->ip();
+            $email = strtolower(trim((string) $request->input('email', '')));
+
+            $limits = [
+                Limit::perMinute(5)->by('min:'.$ip),
+                Limit::perDay(30)->by('day-ip:'.$ip),
+            ];
+
+            if ($email !== '') {
+                $limits[] = Limit::perDay(10)->by('day-email:'.$email);
+            }
+
+            return $limits;
+        });
+
         \Illuminate\Support\Facades\Event::listen(\Illuminate\Database\Events\ConnectionEstablished::class, function ($event) {
             if ($event->connection->getDriverName() === 'pgsql') {
                 $event->connection->getPdo()->setAttribute(\PDO::ATTR_EMULATE_PREPARES, false);
@@ -49,5 +74,27 @@ class AppServiceProvider extends ServiceProvider
             $modelClass::saved($invalidatePortfolioCache);
             $modelClass::deleted($invalidatePortfolioCache);
         }
+
+        Paginator::useBootstrapFive();
+
+        View::composer('admin.partials.sidebar', static function (\Illuminate\View\View $view): void {
+            $pendingTestimonials = 0;
+            $unreadGuestbook = 0;
+
+            try {
+                $pendingTestimonials = Testimonial::whereRaw('is_approved IS FALSE')->count();
+                if (Schema::hasColumn('guest_books', 'read_at')) {
+                    $unreadGuestbook = GuestBook::whereNull('read_at')->count();
+                }
+            } catch (QueryException $exception) {
+                // Keep sidebar resilient before migrations run, while surfacing unexpected query errors.
+                Log::debug('Sidebar counts unavailable.', ['error' => $exception->getMessage()]);
+            }
+
+            $view->with([
+                'pendingTestimonialsCount' => $pendingTestimonials,
+                'unreadGuestbookCount' => $unreadGuestbook,
+            ]);
+        });
     }
 }

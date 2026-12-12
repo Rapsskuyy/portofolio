@@ -1,12 +1,13 @@
 @php
     $hasUnpublishedChanges = session('public_site_unpublished') || \Illuminate\Support\Facades\Cache::get('public_site_unpublished', false);
     $adminLinks = [
-        ['key' => 'dashboard', 'route' => 'admin.dashboard', 'icon' => 'fa-comments', 'label' => 'Testimoni'],
-        ['key' => 'guestbook', 'route' => 'admin.guestbook.index', 'icon' => 'fa-book', 'label' => 'Buku Tamu'],
-        ['key' => 'skills', 'route' => 'admin.skills.index', 'icon' => 'fa-chart-bar', 'label' => 'Skills'],
-        ['key' => 'projects', 'route' => 'admin.projects.index', 'icon' => 'fa-images', 'label' => 'Galeri Project'],
-        ['key' => 'coding-projects', 'route' => 'admin.coding_projects.index', 'icon' => 'fa-laptop-code', 'label' => 'Project Coding'],
-        ['key' => 'posts', 'route' => 'admin.posts.index', 'icon' => 'fa-newspaper', 'label' => 'Blog Posts'],
+        ['key' => 'dashboard', 'route' => 'admin.dashboard', 'icon' => 'fa-comments', 'label' => 'Testimoni', 'badge' => $pendingTestimonialsCount ?? 0],
+        ['key' => 'guestbook', 'route' => 'admin.guestbook.index', 'icon' => 'fa-book', 'label' => 'Buku Tamu', 'badge' => $unreadGuestbookCount ?? 0],
+        ['key' => 'educations', 'route' => 'admin.educations.index', 'icon' => 'fa-graduation-cap', 'label' => 'Pendidikan', 'badge' => 0],
+        ['key' => 'skills', 'route' => 'admin.skills.index', 'icon' => 'fa-chart-bar', 'label' => 'Skills', 'badge' => 0],
+        ['key' => 'projects', 'route' => 'admin.projects.index', 'icon' => 'fa-images', 'label' => 'Galeri Project', 'badge' => 0],
+        ['key' => 'coding-projects', 'route' => 'admin.coding_projects.index', 'icon' => 'fa-laptop-code', 'label' => 'Project Coding', 'badge' => 0],
+        ['key' => 'posts', 'route' => 'admin.posts.index', 'icon' => 'fa-newspaper', 'label' => 'Blog Posts', 'badge' => 0],
     ];
 @endphp
 
@@ -25,12 +26,17 @@
         @endif
         @foreach($adminLinks as $link)
             <a
-                class="nav-link-custom {{ $active === $link['key'] ? 'active' : '' }}"
+                class="nav-link-custom justify-content-between {{ $active === $link['key'] ? 'active' : '' }}"
                 href="{{ route($link['route']) }}"
                 @if($active === $link['key']) aria-current="page" @endif
             >
-                <i class="fas {{ $link['icon'] }}" aria-hidden="true"></i>
-                <span>{{ $link['label'] }}</span>
+                <span class="d-flex align-items-center gap-2">
+                    <i class="fas {{ $link['icon'] }}" aria-hidden="true"></i>
+                    <span>{{ $link['label'] }}</span>
+                </span>
+                @if(($link['badge'] ?? 0) > 0)
+                    <span class="badge rounded-pill bg-warning text-dark fw-bold">{{ $link['badge'] }}</span>
+                @endif
             </a>
         @endforeach
 
@@ -76,12 +82,17 @@
             @endif
             @foreach($adminLinks as $link)
                 <a
-                    class="nav-link-custom {{ $active === $link['key'] ? 'active' : '' }}"
+                    class="nav-link-custom justify-content-between {{ $active === $link['key'] ? 'active' : '' }}"
                     href="{{ route($link['route']) }}"
                     @if($active === $link['key']) aria-current="page" @endif
                 >
-                    <i class="fas {{ $link['icon'] }}" aria-hidden="true"></i>
-                    <span>{{ $link['label'] }}</span>
+                    <span class="d-flex align-items-center gap-2">
+                        <i class="fas {{ $link['icon'] }}" aria-hidden="true"></i>
+                        <span>{{ $link['label'] }}</span>
+                    </span>
+                    @if(($link['badge'] ?? 0) > 0)
+                        <span class="badge rounded-pill bg-warning text-dark fw-bold">{{ $link['badge'] }}</span>
+                    @endif
                 </a>
             @endforeach
 

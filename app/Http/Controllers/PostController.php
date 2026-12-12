@@ -15,7 +15,7 @@ class PostController extends Controller
      */
     public function index(Request $request)
     {
-        $posts = Post::latest()->get();
+        $posts = Post::latest()->paginate(20);
         return view('admin.posts', compact('posts'));
     }
 

@@ -5,10 +5,24 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/about", "destination": "/#about", "permanent": true },
+    { "source": "/skills", "destination": "/#skills", "permanent": true },
+    { "source": "/experience", "destination": "/#experience", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/public-api/:path*", "destination": "https://admin.raffanm17.my.id/public-api/:path*" }
   ],
   "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+      ]
+    },
     {
       "source": "/(.*)\\.(css|js|svg|png|jpg|jpeg|webp|woff2|pdf)",
       "headers": [

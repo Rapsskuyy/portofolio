@@ -62,3 +62,23 @@ for (const [pathname, html] of Object.entries(snapshot.pages)) {
 
 await writeFile(join(outputDirectory, 'public-content.json'), `${JSON.stringify(snapshot.data)}\n`);
 await writeFile(join(outputDirectory, '_headers'), '/\n  Cache-Control: public, max-age=0, must-revalidate\n');
+
+const publicOrigin = (process.env.PUBLIC_SITE_ORIGIN || 'https://www.raffanm17.my.id').replace(/\/$/, '');
+const lastMod = snapshot.generated_at || new Date().toISOString();
+const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>${publicOrigin}/</loc>
+    <lastmod>${lastMod}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>${publicOrigin}/guestbook</loc>
+    <lastmod>${lastMod}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+</urlset>
+`;
+await writeFile(join(outputDirectory, 'sitemap.xml'), sitemapXml);

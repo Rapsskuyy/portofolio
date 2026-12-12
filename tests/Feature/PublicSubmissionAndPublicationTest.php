@@ -92,4 +92,37 @@ class PublicSubmissionAndPublicationTest extends TestCase
             ->assertJsonCount(0, 'data.testimonials')
             ->assertDontSee('Pending Visitor');
     }
+
+    public function test_honeypot_discards_spam_without_persisting_records(): void
+    {
+        $this->postJson(route('public-api.guestbook.store'), [
+            'website' => 'https://spam-bot.invalid',
+            'name' => 'Bot Account',
+            'email' => 'bot@example.test',
+            'message' => 'Automated spam submission.',
+        ])->assertCreated();
+
+        $this->assertSame(0, GuestBook::count());
+
+        $this->postJson(route('public-api.testimonials.store'), [
+            'website' => 'https://spam-bot.invalid',
+            'name' => 'Bot Reviewer',
+            'email' => 'bot@example.test',
+            'message' => 'Automated spam testimonial with enough characters.',
+            'rating' => 5,
+        ])->assertCreated();
+
+        $this->assertSame(0, Testimonial::count());
+    }
+
+    public function test_submissions_reject_messages_containing_more_than_two_links(): void
+    {
+        $this->postJson(route('public-api.guestbook.store'), [
+            'name' => 'Link Spammer',
+            'message' => 'Check https://a.test and https://b.test and https://c.test now!',
+        ])->assertUnprocessable()
+            ->assertJsonValidationErrors(['message']);
+
+        $this->assertSame(0, GuestBook::count());
+    }
 }

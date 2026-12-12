@@ -1,5 +1,4 @@
-/* ===== MODERN PORTFOLIO REDESIGN ===== */
-
+﻿
 * {
     margin: 0;
     padding: 0;
@@ -7,17 +6,18 @@
 }
 
 :root {
-    --primary: #6366f1;
-    --secondary: #8b5cf6;
-    --accent: #ec4899;
+    --primary: #818cf8;
+    --primary-fill: #4f46e5;
+    --secondary: #4338ca;
+    --accent: #818cf8;
     --dark: #0f172a;
     --dark-light: #1e293b;
     --gray: #94a3b8;
     --light: #f1f5f9;
     --white: #ffffff;
-    --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-    --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    --gradient-1: var(--primary-fill);
+    --gradient-2: var(--primary-fill);
+    --gradient-3: var(--primary-fill);
 }
 
 body {
@@ -54,12 +54,12 @@ html {
     -webkit-touch-callout: none;
 }
 
-/* ===== SIDEBAR NAVIGATION ===== */
 .sidebar-nav {
     position: fixed;
     left: 0;
     top: 0;
     height: 100vh;
+    height: 100dvh;
     width: 80px;
     background: var(--dark-light);
     display: flex;
@@ -173,17 +173,16 @@ html {
     transform: scale(1.2);
 }
 
-/* ===== MAIN CONTENT ===== */
 .main-content {
     margin-left: 80px;
 }
 
-/* ===== HERO FULLSCREEN ===== */
 .hero-fullscreen {
     height: 100vh;
+    height: 100dvh;
     position: relative;
     overflow: hidden;
-    background: radial-gradient(circle at 35% 25%, rgba(99, 102, 241, 0.38) 0%, rgba(168, 85, 247, 0.22) 28%, rgba(56, 189, 248, 0.12) 55%, rgba(10, 15, 29, 0.95) 85%, #0a0f1d 100%);
+    background: #0a0f1d;
 }
 
 .hero-fullscreen::before {
@@ -194,7 +193,7 @@ html {
     width: 480px;
     height: 480px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(99, 102, 241, 0.2) 0%, transparent 70%);
+    background: transparent;
     filter: blur(60px);
     pointer-events: none;
     z-index: 1;
@@ -244,10 +243,7 @@ html {
     font-weight: 800;
     line-height: 1.15;
     margin-bottom: 15px;
-    background: linear-gradient(135deg, #fff 0%, var(--primary) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--white);
 }
 
 .hero-role-wrapper {
@@ -329,7 +325,7 @@ html {
 }
 
 .btn-secondary-custom:hover {
-    background: var(--primary);
+    background: var(--primary-fill);
     color: #ffffff;
     transform: translateY(-3px);
     box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
@@ -369,7 +365,8 @@ html {
     animation: marquee-infinite 40s linear infinite;
 }
 
-.tech-marquee:hover {
+.tech-marquee:hover,
+.tech-marquee:focus-within {
     animation-play-state: paused;
 }
 
@@ -496,9 +493,7 @@ html {
 
 .floating-card {
     position: absolute;
-    background: rgba(11, 17, 32, 0.88);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    background: rgba(11, 17, 32, 0.94);
     padding: 8px 16px;
     border-radius: 10px;
     display: flex;
@@ -523,32 +518,16 @@ html {
     top: -30px;
     left: 50%;
     transform: translateX(-50%);
-    animation: float-center 4s ease-in-out infinite;
-    animation-delay: 0s;
 }
 
 .card-top-2 {
     top: 20px;
     left: -40px;
-    animation: float-side 4s ease-in-out infinite;
-    animation-delay: 1.3s;
 }
 
 .card-top-3 {
     top: 20px;
     right: -40px;
-    animation: float-side 4s ease-in-out infinite;
-    animation-delay: 2.6s;
-}
-
-@keyframes float-center {
-    0%, 100% { transform: translateX(-50%) translateY(0); }
-    50% { transform: translateX(-50%) translateY(-6px); }
-}
-
-@keyframes float-side {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-6px); }
 }
 
 .scroll-indicator {
@@ -561,15 +540,8 @@ html {
     align-items: center;
     gap: 10px;
     color: var(--gray);
-    animation: bounce 2s infinite;
 }
 
-@keyframes bounce {
-    0%, 100% { transform: translateX(-50%) translateY(0); }
-    50% { transform: translateX(-50%) translateY(-10px); }
-}
-
-/* ===== UNIFIED CANVAS ARCHITECTURE ===== */
 .about-section-new,
 .education-modern,
 .skills-circular,
@@ -582,7 +554,6 @@ html {
     scroll-margin-top: 0;
 }
 
-/* ===== SECTION TITLE MODERN ===== */
 .section-title-modern {
     display: flex;
     align-items: center;
@@ -604,10 +575,9 @@ html {
     font-weight: 800;
 }
 
-/* ===== ABOUT SECTION NEW DESIGN ===== */
 .about-section-new {
     position: relative;
-    background: radial-gradient(circle at 18% 22%, rgba(99, 102, 241, 0.09) 0%, transparent 55%), var(--dark);
+    background: var(--dark);
     border-top: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 40px 40px 0 0;
     margin-top: -50px;
@@ -631,12 +601,10 @@ html {
 }
 
 .about-intro-card {
-    background: rgba(21, 28, 46, 0.7);
+    background: var(--dark-light);
     border-radius: 20px;
     padding: 40px;
     border: 1px solid rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -688,12 +656,10 @@ html {
 
 /* Strengths Card */
 .about-strengths-card {
-    background: rgba(21, 28, 46, 0.7);
+    background: var(--dark-light);
     border-radius: 20px;
     padding: 40px;
     border: 1px solid rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -778,12 +744,10 @@ html {
 }
 
 .info-card {
-    background: rgba(21, 28, 46, 0.7);
+    background: var(--dark-light);
     border-radius: 18px;
     padding: 25px;
     border: 1px solid rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -964,9 +928,8 @@ html {
     }
 }
 
-/* ===== EDUCATION MODERN ===== */
 .education-modern {
-    background: radial-gradient(circle at 82% 28%, rgba(56, 189, 248, 0.08) 0%, transparent 55%), var(--dark);
+    background: var(--dark);
 }
 
 .education-grid {
@@ -976,13 +939,11 @@ html {
 }
 
 .education-card-modern {
-    background: rgba(21, 28, 46, 0.7);
+    background: var(--dark-light);
     padding: 35px;
     border-radius: 20px;
     border: 1px solid rgba(255, 255, 255, 0.08);
-    border-left: 4px solid var(--primary);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    border-left: 4px solid var(--primary-fill);
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -1011,9 +972,8 @@ html {
     margin-bottom: 5px;
 }
 
-/* ===== SKILLS COMPETENCY LIST ===== */
 .skills-circular {
-    background: radial-gradient(circle at 50% 35%, rgba(168, 85, 247, 0.08) 0%, transparent 60%), var(--dark);
+    background: var(--dark);
 }
 
 .skills-panels {
@@ -1118,7 +1078,7 @@ html {
 }
 
 .skills-panel--soft .skill-bar-fill {
-    background: linear-gradient(90deg, #7c3aed, #a855f7);
+    background: var(--primary-fill);
 }
 
 .skill-empty {
@@ -1133,9 +1093,8 @@ html {
     }
 }
 
-/* ===== GALLERY MASONRY ===== */
 .gallery-masonry {
-    background: radial-gradient(circle at 80% 40%, rgba(168, 85, 247, 0.08) 0%, transparent 55%), var(--dark);
+    background: var(--dark);
 }
 
 .masonry-grid {
@@ -1149,12 +1108,10 @@ html {
 }
 
 .project-card-modern {
-    background: rgba(21, 28, 46, 0.7);
+    background: var(--dark-light);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 20px;
     overflow: hidden;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
     transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -1207,10 +1164,9 @@ html {
     color: var(--gray);
 }
 
-/* ===== EXPERIENCE SECTION (2x2 GRID) ===== */
 .experience-section,
 .experience-horizontal {
-    background: radial-gradient(circle at 30% 50%, rgba(56, 189, 248, 0.08) 0%, transparent 50%), var(--dark);
+    background: var(--dark);
 }
 
 .experience-grid-2x2 {
@@ -1241,7 +1197,7 @@ html {
     left: 0;
     width: 4px;
     height: 100%;
-    background: linear-gradient(180deg, var(--primary) 0%, #a855f7 100%);
+    background: var(--primary-fill);
     opacity: 0.8;
     transition: opacity 0.3s ease;
 }
@@ -1318,10 +1274,9 @@ html {
     }
 }
 
-/* ===== TESTIMONIALS CAROUSEL ===== */
 .testimonials-carousel {
     padding: 90px 0 80px;
-    background: radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.09) 0%, transparent 60%), var(--dark);
+    background: var(--dark);
 }
 
 .testimonials-slider {
@@ -1356,12 +1311,10 @@ html {
 }
 
 .testimonial-card-modern {
-    background: rgba(21, 28, 46, 0.7);
+    background: var(--dark-light);
     padding: 40px;
     border-radius: 20px;
     border: 1px solid rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -1429,7 +1382,7 @@ html {
     transform: translateY(-50%);
     width: 50px;
     height: 50px;
-    background: var(--primary);
+    background: var(--primary-fill);
     border: none;
     border-radius: 50%;
     color: white;
@@ -1447,7 +1400,6 @@ html {
 .prev-btn { left: -25px; }
 .next-btn { right: -25px; }
 
-/* ===== FORMS ===== */
 .testimonial-form-section,
 .modern-form {
     max-width: 700px;
@@ -1493,8 +1445,14 @@ html {
 .form-group input:focus,
 .form-group textarea:focus,
 .form-group select:focus {
-    outline: none;
     border-color: var(--primary);
+}
+
+.form-group input:focus-visible,
+.form-group textarea:focus-visible,
+.form-group select:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
 }
 
 .btn-submit {
@@ -1515,7 +1473,6 @@ html {
     box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
 }
 
-/* ===== GUESTBOOK CHAT ===== */
 .guestbook-chat {
     padding: 100px 0;
     background: var(--dark);
@@ -1527,10 +1484,8 @@ html {
 }
 
 .chat-messages {
-    background: rgba(21, 28, 46, 0.7);
+    background: var(--dark-light);
     border: 1px solid rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
     border-radius: 20px;
     padding: 30px;
     max-height: 600px;
@@ -1617,7 +1572,6 @@ html {
     box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
 }
 
-/* ===== MODAL ===== */
 .modal-overlay {
     position: fixed;
     inset: 0;
@@ -1683,7 +1637,6 @@ html {
     margin-bottom: 30px;
 }
 
-/* ===== FOOTER ===== */
 .footer-modern {
     background: var(--dark);
     padding: 80px 0 30px;
@@ -1822,13 +1775,7 @@ html {
 }
 
 .made-with i {
-    color: #ec4899;
-    animation: heartbeat 1.5s ease-in-out infinite;
-}
-
-@keyframes heartbeat {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.2); }
+    color: var(--primary);
 }
 
 /* Download CV Button in Hero */
@@ -1889,7 +1836,6 @@ html {
     font-size: 18px;
 }
 
-/* ===== RESPONSIVE ===== */
 @media (max-width: 1400px) {
     .hero-name {
         font-size: 60px;
@@ -2270,7 +2216,6 @@ html {
     
 }
 
-/* ===== ALERTS ===== */
 .alert {
     padding: 15px 20px;
     border-radius: 12px;
@@ -2308,7 +2253,6 @@ html {
 }
 
 
-/* ===== SCROLL ANIMATIONS & UTILITIES ===== */
 .fade-in {
     opacity: 0;
     transform: translateY(30px);
@@ -2341,7 +2285,7 @@ html {
 
 /* Selection color */
 ::selection {
-    background: var(--primary);
+    background: var(--primary-fill);
     color: white;
 }
 
@@ -2404,9 +2348,8 @@ html {
 }
 
 
-/* ===== CODING PROJECTS SECTION ===== */
 .projects-section {
-    background: radial-gradient(circle at 20% 30%, rgba(99, 102, 241, 0.09) 0%, transparent 55%), var(--dark);
+    background: var(--dark);
 }
 
 .section-subtitle {
@@ -2424,12 +2367,10 @@ html {
 }
 
 .project-card-new {
-    background: rgba(21, 28, 46, 0.7);
+    background: var(--dark-light);
     border-radius: 18px;
     overflow: hidden;
     border: 1px solid rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
     transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     display: flex;
     flex-direction: column;
@@ -2629,7 +2570,6 @@ html {
 }
 
 
-/* ===== FOOTER RESPONSIVE ===== */
 @media (max-width: 992px) {
     .footer-content {
         grid-template-columns: 1fr 1fr;
@@ -2700,9 +2640,6 @@ html {
 }
 
 
-/* ============================================================
-   LIGHT THEME
-   ============================================================ */
 [data-theme="light"] {
     --dark: #f8fafc;
     --dark-light: #ffffff;
@@ -2729,11 +2666,10 @@ html {
 
 /* Hero Section */
 [data-theme="light"] .hero-fullscreen {
-    background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 50%, #faf5ff 100%);
+    background: var(--light-page, #f3f6ff);
 }
 [data-theme="light"] .hero-fullscreen::before {
-    background: radial-gradient(circle, rgba(99, 102, 241, 0.12) 0%, transparent 70%);
-    filter: blur(50px);
+    display: none;
 }
 [data-theme="light"] .hero-fullscreen::after {
     display: none;
@@ -2742,10 +2678,9 @@ html {
     background: transparent;
 }
 [data-theme="light"] .hero-name {
-    background: linear-gradient(135deg, #0f172a 0%, #3730a3 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: var(--light-text, #172554);
+    background: none;
+    -webkit-text-fill-color: initial;
 }
 [data-theme="light"] .hero-greeting {
     color: #4f46e5;
@@ -2767,7 +2702,7 @@ html {
     background: rgba(99, 102, 241, 0.06);
 }
 [data-theme="light"] .btn-secondary-custom:hover {
-    background: #6366f1;
+    background: var(--primary-fill);
     color: #ffffff;
     box-shadow: 0 10px 25px rgba(99, 102, 241, 0.25);
 }
@@ -3141,6 +3076,8 @@ html {
     --light-accent: #4f46e5;
     --light-accent-strong: #4338ca;
     --light-accent-soft: #e0e7ff;
+    --primary: var(--light-accent);
+    --primary-fill: var(--light-accent);
     --dark: var(--light-page);
     --dark-light: var(--light-surface);
     --gray: var(--light-text-muted);
@@ -3230,7 +3167,7 @@ html {
 }
 
 [data-theme="light"] .btn-primary-custom {
-    background: linear-gradient(135deg, #6366f1 0%, #7c3aed 100%);
+    background: var(--primary-fill);
     box-shadow: 0 8px 18px rgba(79, 70, 229, 0.2);
 }
 
@@ -3262,9 +3199,6 @@ html {
     border-top-color: var(--light-border);
 }
 
-/* ============================================================
-   THEME TOGGLE BUTTON
-   ============================================================ */
 .theme-toggle-btn {
     margin-top: 20px;
     width: 44px;
@@ -3286,9 +3220,6 @@ html {
     transform: rotate(20deg) scale(1.1);
 }
 
-/* ============================================================
-   BLOG SECTION
-   ============================================================ */
 .blog-section {
     padding: 100px 0;
     background: var(--dark);
@@ -3389,9 +3320,6 @@ html {
 .blog-modal-content code { background: var(--dark); padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px; color: #a5b4fc; }
 .blog-modal-content pre { background: var(--dark); padding: 16px; border-radius: 10px; overflow-x: auto; margin: 16px 0; }
 
-/* ============================================================
-   PROJECT DETAIL MODAL
-   ============================================================ */
 .project-detail-overlay {
     position: fixed;
     inset: 0;
@@ -3505,12 +3433,11 @@ html {
 
 /* Detail button */
 .detail-btn {
-    background: linear-gradient(135deg, #7c3aed, #4f46e5);
+    background: var(--primary-fill);
     color: white;
 }
 .detail-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(124,58,237,0.4); color: white; }
 
-/* ===== MOBILE BOTTOM NAVIGATION & RESPONSIVE BREAKPOINTS ===== */
 .mobile-bottom-nav {
     display: none;
     position: fixed;
@@ -3573,11 +3500,6 @@ html {
     }
 }
 
-/* ============================================================
-   MOBILE HERO COMPOSITION REPAIR
-   The desktop split hero intentionally remains untouched. On a phone the
-   content needs to read as one composed story instead of a shrunken split.
-   ============================================================ */
 @media (max-width: 768px) {
     /* Mobile hero: turn the existing portrait into a subdued dossier-cover
        watermark rather than a second, detached circular section. */
@@ -3911,9 +3833,7 @@ body.mobile-more-open {
     align-items: flex-end;
     justify-content: center;
     padding: 16px 16px calc(78px + env(safe-area-inset-bottom));
-    background: rgba(2, 6, 23, 0.46);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
+    background: rgba(2, 6, 23, 0.72);
     opacity: 0;
     pointer-events: none;
     transition: opacity 220ms ease;
@@ -4356,11 +4276,6 @@ body.mobile-more-open {
     }
 }
 
-/* ============================================================
-   TABLET HERO COMPOSITION
-   A tablet has the width for a generous dossier-cover hero, but not for
-   a fixed sidebar plus the desktop's two competing columns.
-   ============================================================ */
 @media (min-width: 769px) and (max-width: 1199px) {
     html {
         scroll-padding-bottom: 76px;
@@ -4386,6 +4301,7 @@ body.mobile-more-open {
 
     .hero-fullscreen {
         height: min(100vh, 820px);
+        height: min(100dvh, 820px);
         min-height: 650px;
         overflow: clip;
     }
@@ -4522,9 +4438,6 @@ body.mobile-more-open {
     }
 }
 
-/* ==========================================================================
-   EXPANDABLE SECTIONS (GALLERY & MY PROJECTS)
-   ========================================================================== */
 .expand-controls-wrapper {
     display: flex;
     justify-content: center;
@@ -4549,8 +4462,6 @@ body.mobile-more-open {
     font-size: 0.95rem;
     font-weight: 600;
     cursor: pointer;
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.28);
     transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     min-height: 48px;
@@ -4559,7 +4470,7 @@ body.mobile-more-open {
 }
 
 .btn-expand-toggle:hover {
-    background: linear-gradient(135deg, rgba(99, 102, 241, 0.25) 0%, rgba(168, 85, 247, 0.25) 100%);
+    background: rgba(79, 70, 229, 0.18);
     border-color: rgba(99, 102, 241, 0.5);
     color: #ffffff;
     transform: translateY(-2px);
@@ -4630,9 +4541,6 @@ body.mobile-more-open {
     }
 }
 
-/* ===========================================================================
-   HOMEPAGE ORIENTATION: SPLASH, SECTION MOTION, AND SIDEBAR RAIL
-   ========================================================================== */
 .portfolio-splash {
     position: fixed;
     inset: 0;
@@ -5645,7 +5553,6 @@ a.contact-item:hover {
     }
 }
 
-/* ===== PHASE 7: SKILLS RESPONSIVE HARDENING ===== */
 .skills-panel,
 .skill-row,
 .skill-row-meta,

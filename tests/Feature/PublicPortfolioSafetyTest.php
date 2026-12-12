@@ -28,15 +28,18 @@ class PublicPortfolioSafetyTest extends TestCase
     public function test_post_content_removes_scripts_event_handlers_and_unsafe_links(): void
     {
         $post = new Post([
-            'content' => '<p onclick="alert(1)"><strong>Aman</strong> <a href="javascript:alert(1)">bad</a> <a href="https://example.com">good</a></p><script>alert(1)</script>',
+            'content' => '<p onclick="alert(1)"/onmouseover="alert(2)"><strong>Aman</strong> <a href="javascript:alert(1)">bad</a> <a href="java&#09;script:alert(3)">tab</a> <a href="https://example.com">good</a></p><script>alert(1)</script>',
         ]);
 
         $content = $post->safe_content;
 
         $this->assertStringContainsString('<strong>Aman</strong>', $content);
-        $this->assertStringContainsString('href="https://example.com" rel="noopener noreferrer"', $content);
+        $this->assertStringContainsString('href="https://example.com"', $content);
+        $this->assertStringContainsString('rel="noopener noreferrer"', $content);
         $this->assertStringNotContainsString('onclick=', $content);
+        $this->assertStringNotContainsString('onmouseover=', $content);
         $this->assertStringNotContainsString('javascript:', $content);
+        $this->assertStringNotContainsString('alert(3)', $content);
         $this->assertStringNotContainsString('<script>', $content);
     }
 
@@ -104,12 +107,49 @@ class PublicPortfolioSafetyTest extends TestCase
         $this->assertStringContainsString('overflow-wrap: anywhere', $portfolioStyles);
     }
 
+    public function test_legacy_subpages_redirect_to_homepage_sections(): void
+    {
+        $this->get('/about')->assertRedirect('/#about')->assertStatus(301);
+        $this->get('/skills')->assertRedirect('/#skills')->assertStatus(301);
+        $this->get('/experience')->assertRedirect('/#experience')->assertStatus(301);
+    }
+
+    public function test_contact_details_come_from_a_single_profile_config_on_every_page(): void
+    {
+        config()->set('profile.email', 'single-source@example.test');
+
+        $this->get(route('portfolio.home'))->assertOk()->assertSee('single-source@example.test');
+        $this->get(route('portfolio.guestbook'))->assertOk()->assertSee('single-source@example.test')
+            ->assertDontSee('data-lucide', false)
+            ->assertDontSee('unpkg.com/lucide', false);
+    }
+
     public function test_public_write_routes_are_rate_limited(): void
     {
-        $this->assertContains('throttle:5,1', Route::getRoutes()->getByName('testimonial.store')->gatherMiddleware());
-        $this->assertContains('throttle:5,1', Route::getRoutes()->getByName('guestbook.store')->gatherMiddleware());
+        $this->assertContains('throttle:public-submissions', Route::getRoutes()->getByName('public-api.testimonials.store')->gatherMiddleware());
+        $this->assertContains('throttle:public-submissions', Route::getRoutes()->getByName('public-api.guestbook.store')->gatherMiddleware());
+        $this->assertNull(Route::getRoutes()->getByName('testimonial.store'));
+        $this->assertNull(Route::getRoutes()->getByName('guestbook.store'));
         $this->get('/api/v1/ping')->assertNotFound();
         $this->get('/admin/mock-apis')->assertNotFound();
+    }
+
+    public function test_public_pages_include_security_headers_seo_metadata_and_sitemap(): void
+    {
+        $home = $this->get(route('portfolio.home'));
+        $home->assertOk()
+            ->assertHeader('X-Content-Type-Options', 'nosniff')
+            ->assertHeader('X-Frame-Options', 'DENY')
+            ->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin')
+            ->assertSee('property="og:title"', false)
+            ->assertSee('rel="canonical"', false)
+            ->assertSee('application/ld+json', false);
+
+        $this->get(route('portfolio.sitemap'))
+            ->assertOk()
+            ->assertHeader('Content-Type', 'application/xml; charset=UTF-8')
+            ->assertSee('<urlset', false)
+            ->assertSee('/guestbook</loc>', false);
     }
 
     public function test_coding_project_upload_uses_supabase_when_configured(): void

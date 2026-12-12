@@ -50,9 +50,10 @@ class PublicSitePublisher
                 'source' => $source,
                 'status' => $response->status(),
             ]);
-        } catch (\Throwable) {
+        } catch (\Throwable $exception) {
             Log::warning('Public-site deploy hook could not be reached.', [
                 'source' => $source,
+                'error' => $exception->getMessage(),
             ]);
         }
 

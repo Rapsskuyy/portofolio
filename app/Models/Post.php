@@ -2,11 +2,23 @@
 
 namespace App\Models;
 
+use DOMDocument;
+use DOMElement;
+use DOMNode;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
 class Post extends Model
 {
+    private const ALLOWED_TAGS = [
+        'p', 'br', 'strong', 'b', 'em', 'i', 'ul', 'ol', 'li',
+        'a', 'h2', 'h3', 'h4', 'blockquote', 'pre', 'code',
+    ];
+
+    private const DROP_WITH_CONTENT_TAGS = [
+        'script', 'style', 'iframe', 'object', 'embed', 'svg', 'math', 'noscript', 'template', 'head', 'title',
+    ];
+
     protected $fillable = [
         'title',
         'slug',
@@ -47,33 +59,102 @@ class Post extends Model
         return $slug;
     }
 
-    /**
-     * Get excerpt from content
-     */
     public function getExcerptAttribute(): string
     {
-        return Str::limit(strip_tags($this->content), 150);
+        return Str::limit(strip_tags((string) $this->content), 150);
     }
 
     public function getSafeContentAttribute(): string
     {
-        $content = strip_tags($this->content, '<p><br><strong><b><em><i><ul><ol><li><a><h2><h3><h4><blockquote><pre><code>');
-        $content = preg_replace('/(?:[\s\/]+)on[a-z]+\s*=\s*(?:"[^"]*"|\'[^\']*\'|[^\s>]+)/i', '', $content) ?? '';
+        $raw = trim((string) $this->content);
+        if ($raw === '') {
+            return '';
+        }
 
-        return preg_replace_callback(
-            '/(?:[\s\/]+)href\s*=\s*(?:"([^"]*)"|\'([^\']*)\'|([^\s>]+))/i',
-            function (array $matches): string {
-                $rawHref = html_entity_decode($matches[1] ?: $matches[2] ?: $matches[3], ENT_QUOTES | ENT_HTML5, 'UTF-8');
-                $href = preg_replace('/[\x00-\x20\x7f]+/', '', trim($rawHref)) ?? '';
-                $scheme = strtolower((string) parse_url($href, PHP_URL_SCHEME));
+        $dom = new DOMDocument('1.0', 'UTF-8');
+        $previous = libxml_use_internal_errors(true);
+        $wrapped = '<!DOCTYPE html><html><body><div id="__root">'.$raw.'</div></body></html>';
+        $loaded = $dom->loadHTML('<?xml encoding="UTF-8">' . $wrapped, LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD | LIBXML_NONET);
+        libxml_clear_errors();
+        libxml_use_internal_errors($previous);
 
-                if ($scheme !== '' && ! in_array($scheme, ['http', 'https', 'mailto'], true)) {
-                    return '';
+        if (! $loaded) {
+            return e(strip_tags($raw));
+        }
+
+        $root = $dom->getElementById('__root');
+        if (! $root) {
+            return e(strip_tags($raw));
+        }
+
+        $this->sanitizeNode($root);
+
+        $output = '';
+        foreach ($root->childNodes as $child) {
+            $output .= $dom->saveHTML($child);
+        }
+
+        return $output;
+    }
+
+    private function sanitizeNode(DOMNode $parent): void
+    {
+        $children = [];
+        foreach ($parent->childNodes as $child) {
+            $children[] = $child;
+        }
+
+        foreach ($children as $node) {
+            if ($node instanceof DOMElement) {
+                $tag = strtolower($node->tagName);
+
+                if (in_array($tag, self::DROP_WITH_CONTENT_TAGS, true)) {
+                    $parent->removeChild($node);
+                    continue;
                 }
 
-                return ' href="'.e($rawHref).'" rel="noopener noreferrer"';
-            },
-            $content,
-        ) ?? '';
+                $this->sanitizeNode($node);
+
+                if (! in_array($tag, self::ALLOWED_TAGS, true)) {
+                    while ($node->firstChild) {
+                        $parent->insertBefore($node->firstChild, $node);
+                    }
+                    $parent->removeChild($node);
+                    continue;
+                }
+
+                $this->sanitizeAttributes($node, $tag);
+            } elseif ($node->nodeType === XML_COMMENT_NODE || $node->nodeType === XML_PI_NODE) {
+                $parent->removeChild($node);
+            }
+        }
+    }
+
+    private function sanitizeAttributes(DOMElement $element, string $tag): void
+    {
+        $attrNames = [];
+        foreach ($element->attributes as $attr) {
+            $attrNames[] = $attr->name;
+        }
+
+        $safeHref = null;
+        if ($tag === 'a' && $element->hasAttribute('href')) {
+            $candidate = trim($element->getAttribute('href'));
+            $normalized = preg_replace('/[\x00-\x20\x7f]+/', '', $candidate) ?? '';
+            $scheme = strtolower((string) parse_url($normalized, PHP_URL_SCHEME));
+
+            if ($normalized !== '' && ($scheme === '' || in_array($scheme, ['http', 'https', 'mailto'], true)) && ! str_starts_with($normalized, '//')) {
+                $safeHref = $candidate;
+            }
+        }
+
+        foreach ($attrNames as $name) {
+            $element->removeAttribute($name);
+        }
+
+        if ($safeHref !== null) {
+            $element->setAttribute('href', $safeHref);
+            $element->setAttribute('rel', 'noopener noreferrer');
+        }
     }
 }

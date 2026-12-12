@@ -31,6 +31,18 @@ trait HandlesOptimizedImages
                     imagesavealpha($image, true);
                 }
 
+                if (imagesx($image) > 1600) {
+                    $scaled = imagescale($image, 1600);
+                    if ($scaled !== false) {
+                        if ($extension === 'png') {
+                            imagealphablending($scaled, false);
+                            imagesavealpha($scaled, true);
+                        }
+                        imagedestroy($image);
+                        $image = $scaled;
+                    }
+                }
+
                 $tempPath = tempnam(sys_get_temp_dir(), 'webp_');
                 if ($tempPath !== false && imagewebp($image, $tempPath, 82)) {
                     imagedestroy($image);

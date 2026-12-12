@@ -97,6 +97,11 @@
                 </tbody>
             </table>
         </div>
+        @if($posts->hasPages())
+            <div class="p-3 border-top border-secondary border-opacity-25">
+                {{ $posts->links() }}
+            </div>
+        @endif
     </div>
 
     <div class="modal fade" id="editPostModal" tabindex="-1" aria-labelledby="editPostLabel" aria-hidden="true">

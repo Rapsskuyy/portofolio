@@ -91,5 +91,10 @@
                 </tbody>
             </table>
         </div>
+        @if($testimonials->hasPages())
+            <div class="p-3 border-top border-secondary border-opacity-25">
+                {{ $testimonials->links() }}
+            </div>
+        @endif
     </div>
 @endsection

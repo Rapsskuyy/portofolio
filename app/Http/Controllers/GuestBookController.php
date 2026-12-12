@@ -3,36 +3,40 @@
 namespace App\Http\Controllers;
 
 use App\Models\GuestBook;
-use App\Services\PublicSitePublisher;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class GuestBookController extends Controller
 {
-    // USER submit
-    public function store(Request $request)
+    public function adminIndex(Request $request): View
     {
-        $validated = $request->validate([
-            'name' => 'required|string|max:100',
-            'email' => 'nullable|email|max:100',
-            'message' => 'required|string|max:1000',
-        ]);
+        $messages = GuestBook::latest()->paginate(20);
+        $unreadCount = GuestBook::whereNull('read_at')->count();
 
-        GuestBook::create($validated);
-
-        return back()->with('success_guestbook', 'Thank you for your message! It has been received.');
+        return view('admin.guestbook', compact('messages', 'unreadCount'));
     }
 
-    // ADMIN lihat
-    public function adminIndex(Request $request)
+    public function markRead(GuestBook $guestbook): RedirectResponse
     {
-        $messages = GuestBook::latest()->get();
-        return view('admin.guestbook', compact('messages'));
+        if ($guestbook->read_at === null) {
+            $guestbook->update(['read_at' => now()]);
+        }
+
+        return back()->with('success', 'Pesan ditandai sudah dibaca.');
     }
 
-    // ADMIN hapus
-    public function destroy(Request $request, GuestBook $guestbook, PublicSitePublisher $publisher)
+    public function markAllRead(): RedirectResponse
+    {
+        GuestBook::whereNull('read_at')->update(['read_at' => now()]);
+
+        return back()->with('success', 'Semua pesan buku tamu ditandai sudah dibaca.');
+    }
+
+    public function destroy(GuestBook $guestbook): RedirectResponse
     {
         $guestbook->delete();
-        return back()->with('success', $publisher->markUnpublished());
+
+        return back()->with('success', 'Pesan buku tamu berhasil dihapus.');
     }
 }

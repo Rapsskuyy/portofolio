@@ -65,14 +65,36 @@ The admin area supports the operational side of the portfolio. It includes prote
 ## Repository structure
 
 ```text
-app/                    Controllers, models, middleware, and services
+app/                    Controllers, form requests, models, middleware, and services
+config/profile.php      Single source of truth for public contact links and CV asset path
 database/               Migrations, factories, and seeders
-public/                 CSS, JavaScript, images, icons, and public files
-resources/lang/         English and Indonesian translation files
-resources/views/        Portfolio, admin, and layout Blade templates
+public/                 CSS, JavaScript, WebP images, icons, robots.txt, and CV PDF
+resources/lang/         Synchronized English and Indonesian translation dictionaries
+resources/views/        Public portfolio, lightweight admin panel, and custom error views
 routes/                 Web and console route definitions
-scripts/                Project utility and build-related scripts
-tests/                  Laravel feature/unit tests and browser-oriented suites
+scripts/                Translation parity check and Vercel runtime bundler
+static-site/            Static CDN HTML snapshot builder for Vercel
+tests/Feature/          Automated PHPUnit feature and security test suites
 ```
+
+## Administration & operations
+
+- **Provision / reset administrator account** (never store plaintext passwords in Git):
+  ```bash
+  php artisan admin:reset --username="Raffa Nur Musyaffa" --email="admin@raffanm17.my.id"
+  ```
+- **Backup database records to JSON** (`database/backup/`, excluded from Git):
+  ```bash
+  php artisan portfolio:export-data
+  ```
+- **Publishing changes to the static CDN site**:
+  Content edits in `/admin/*` invalidate Laravel's application cache immediately. When deploying with the separate `static-site/` Vercel project, click **Publish website** in the admin sidebar after completing a batch of edits to trigger the Vercel deploy hook.
+- **Verification commands**:
+  ```bash
+  composer audit
+  php scripts/validate-portfolio-translations.php
+  php vendor/bin/phpunit
+  npm run build
+  ```
 
 This project represents both a personal portfolio and an ongoing engineering exercise: the content communicates who Raffa is, while the application architecture demonstrates how he approaches interfaces, backend workflows, data organization, and maintainable web development.

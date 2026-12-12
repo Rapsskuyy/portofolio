@@ -31,7 +31,7 @@ class CodingProjectController extends Controller
             'title' => 'required|string|max:200',
             'description' => 'required|string',
             'image_url' => 'nullable|string|max:500',
-            'image_file' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
+            'image_file' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120|dimensions:max_width=6000,max_height=6000',
             'demo_url' => 'nullable|url|max:500',
             'github_url' => 'nullable|url|max:500',
             'technologies' => 'nullable|string',
@@ -54,7 +54,6 @@ class CodingProjectController extends Controller
             );
         }
 
-        // Convert comma-separated technologies to array
         if (!empty($validated['technologies'])) {
             $validated['technologies'] = array_map('trim', explode(',', $validated['technologies']));
         }
@@ -73,7 +72,7 @@ class CodingProjectController extends Controller
             'title' => 'required|string|max:200',
             'description' => 'required|string',
             'image_url' => 'nullable|string|max:500',
-            'image_file' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
+            'image_file' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120|dimensions:max_width=6000,max_height=6000',
             'demo_url' => 'nullable|url|max:500',
             'github_url' => 'nullable|url|max:500',
             'technologies' => 'nullable|string',

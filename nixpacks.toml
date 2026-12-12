@@ -1,25 +1,27 @@
 [phases.setup]
 nixPkgs = [
-    "php82",
-    "php82Extensions.mbstring",
-    "php82Extensions.xml",
-    "php82Extensions.tokenizer",
-    "php82Extensions.pdo",
-    "php82Extensions.pdo_mysql",
-    "php82Extensions.curl",
-    "php82Extensions.fileinfo",
+    "php84",
+    "php84Extensions.mbstring",
+    "php84Extensions.xml",
+    "php84Extensions.dom",
+    "php84Extensions.tokenizer",
+    "php84Extensions.pdo",
+    "php84Extensions.pdo_mysql",
+    "php84Extensions.pdo_pgsql",
+    "php84Extensions.gd",
+    "php84Extensions.curl",
+    "php84Extensions.fileinfo",
     "composer",
-    "nodejs"
+    "nodejs_22"
 ]
 
 [phases.build]
 cmds = [
-    "composer install --no-dev --optimize-autoloader",
-    "npm install",
+    "composer install --no-dev --optimize-autoloader --no-interaction",
+    "npm ci",
     "npm run build",
     "php artisan storage:link"
 ]
 
 [start]
 cmd = "php artisan migrate --force && php artisan serve --host=0.0.0.0 --port=$PORT"
-

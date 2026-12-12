@@ -2,17 +2,15 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Education;
-use App\Models\Skill;
-use App\Models\Project;
 use App\Models\CodingProject;
-use App\Models\Testimonial;
+use App\Models\Education;
 use App\Models\Post;
+use App\Models\Project;
+use App\Models\Skill;
+use App\Models\Testimonial;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\View\View;
-use Illuminate\Http\Request;
-use Illuminate\Http\RedirectResponse;
 
 class PortfolioController extends Controller
 {
@@ -20,7 +18,7 @@ class PortfolioController extends Controller
     {
         $data = Cache::remember('portfolio.home.data', now()->addMinutes(5), static function (): array {
             return [
-                'educations' => Education::all(),
+                'educations' => Education::orderBy('id')->get(),
                 'softSkills' => Skill::where('type', 'soft')->get(),
                 'hardSkills' => Skill::where('type', 'hard')->get(),
                 'projects' => Project::whereRaw('is_visible IS TRUE')->orderBy('order')->orderBy('id', 'asc')->get(),
@@ -32,45 +30,39 @@ class PortfolioController extends Controller
             ->header('Cache-Control', 'public, max-age=0, s-maxage=60, stale-while-revalidate=300');
     }
 
-    public function about(): View
-    {
-        $educations = Education::all();
-        return view('portfolio.about', compact('educations'));
-    }
-
-    public function skills(): View
-    {
-        $softSkills = Skill::where('type', 'soft')->get();
-        $hardSkills = Skill::where('type', 'hard')->get();
-        return view('portfolio.skills', compact('softSkills', 'hardSkills'));
-    }
-
-    public function experience(): View
-    {
-        $projects = Project::whereRaw('is_visible IS TRUE')->orderBy('order')->orderBy('id', 'asc')->get();
-        $codingProjects = CodingProject::with('projectDetail')->orderBy('order')->orderBy('year', 'desc')->get();
-        return view('portfolio.experience', compact('projects', 'codingProjects'));
-    }
-
     public function guestbook(): View
     {
         $testimonials = Testimonial::whereRaw('is_approved IS TRUE')->latest()->take(6)->get();
         $posts = Post::whereRaw('is_published IS TRUE')->latest()->get();
+
         return view('portfolio.guestbook', compact('testimonials', 'posts'));
     }
 
-    public function storeTestimonial(Request $request): RedirectResponse
+    public function sitemap(): Response
     {
-        $validated = $request->validate([
-            'name' => 'required|string|max:100',
-            'email' => 'required|email|max:100',
-            'position' => 'nullable|string|max:100',
-            'message' => 'required|string|min:10|max:1000',
-            'rating' => 'required|integer|min:1|max:5',
-        ]);
+        $baseUrl = rtrim((string) config('public-site.public_url', url('/')), '/');
+        $lastMod = now()->toAtomString();
 
-        Testimonial::create($validated);
+        $xml = <<<XML
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url>
+        <loc>{$baseUrl}/</loc>
+        <lastmod>{$lastMod}</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>1.0</priority>
+    </url>
+    <url>
+        <loc>{$baseUrl}/guestbook</loc>
+        <lastmod>{$lastMod}</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+</urlset>
+XML;
 
-        return redirect()->back()->with('success', 'Terima kasih! Testimoni Anda sedang diproses.');
+        return response($xml, 200)
+            ->header('Content-Type', 'application/xml; charset=UTF-8')
+            ->header('Cache-Control', 'public, max-age=3600');
     }
 }

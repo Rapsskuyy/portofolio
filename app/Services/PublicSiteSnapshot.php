@@ -114,9 +114,6 @@ class PublicSiteSnapshot
         return [
             '/' => view('portfolio.index', compact('educations', 'softSkills', 'hardSkills', 'projects', 'codingProjects'))->render(),
             '/portfolio' => view('portfolio.index', compact('educations', 'softSkills', 'hardSkills', 'projects', 'codingProjects'))->render(),
-            '/about' => view('portfolio.about', compact('educations'))->render(),
-            '/skills' => view('portfolio.skills', compact('softSkills', 'hardSkills'))->render(),
-            '/experience' => view('portfolio.experience', compact('projects', 'codingProjects'))->render(),
             '/guestbook' => view('portfolio.guestbook', compact('testimonials', 'posts'))->render(),
         ];
     }

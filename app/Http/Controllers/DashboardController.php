@@ -15,7 +15,7 @@ class DashboardController extends Controller
 
     public function index(Request $request): View
     {
-        $testimonials = Testimonial::latest()->get();
+        $testimonials = Testimonial::latest()->paginate(20);
         return view('admin.dashboard', compact('testimonials'));
     }
 

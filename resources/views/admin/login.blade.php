@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Login — Raffa Portfolio</title>
+    <title>Admin Login | Raffa Portfolio</title>
     <meta name="robots" content="noindex,nofollow">
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}">
@@ -11,6 +11,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}">
     <style>
         *, *::before, *::after { box-sizing: border-box; }
+        [hidden] { display: none !important; }
 
         :root {
             color-scheme: dark;
@@ -143,7 +144,7 @@
             transition: border-color 0.15s ease, box-shadow 0.15s ease;
         }
 
-        .input-control::placeholder { color: #52525b; }
+        .input-control::placeholder { color: #9ca3af; }
 
         .input-control:focus {
             outline: none;

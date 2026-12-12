@@ -1,3 +1,19 @@
+function safeStorageGet(storage, key, fallback = null) {
+    try {
+        return storage.getItem(key);
+    } catch (error) {
+        return fallback;
+    }
+}
+
+function safeStorageSet(storage, key, value) {
+    try {
+        storage.setItem(key, value);
+    } catch (error) {
+        // Storage can be unavailable in privacy-restricted browser sessions.
+    }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     const prefersReducedMotion = () => motionQuery.matches;
@@ -22,7 +38,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     navLinks.forEach((link) => {
         link.addEventListener('click', (event) => {
-            const target = document.querySelector(link.getAttribute('href'));
+            const href = link.getAttribute('href') || '';
+            if (!href.startsWith('#')) return;
+            const target = document.querySelector(href);
             if (!target) return;
             event.preventDefault();
             target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
@@ -181,7 +199,8 @@ function initHeroProfileRotation(prefersReducedMotion) {
     let imageSources;
     try {
         imageSources = JSON.parse(profileImage.dataset.heroImages || '[]');
-    } catch (_) {
+    } catch (error) {
+        console.warn('Invalid hero image list JSON.', error);
         return;
     }
 
@@ -237,11 +256,7 @@ function initPortfolioSplash(prefersReducedMotion) {
         return;
     }
 
-    try {
-        if (window.sessionStorage.getItem(splashKey) === 'true') return;
-    } catch (_) {
-        // Storage can be unavailable in privacy-restricted browser sessions.
-    }
+    if (safeStorageGet(window.sessionStorage, splashKey) === 'true') return;
 
     let dismissed = false;
     let dismissTimer;
@@ -261,11 +276,7 @@ function initPortfolioSplash(prefersReducedMotion) {
             element.inert = wasInert;
         });
 
-        try {
-            window.sessionStorage.setItem(splashKey, 'true');
-        } catch (_) {
-            // The portfolio stays functional even when session storage is unavailable.
-        }
+        safeStorageSet(window.sessionStorage, splashKey, 'true');
 
         document.removeEventListener('keydown', handleSplashKeydown);
         window.setTimeout(() => splash.remove(), 300);
@@ -462,12 +473,7 @@ function initLanguageToggle() {
 
     const getValue = (language, key) => key.split('.').reduce((value, part) => value?.[part], translations[language]);
     const buttons = [document.getElementById('languageToggle'), document.getElementById('mobileLanguageToggle')].filter(Boolean);
-    let language = 'en';
-    try {
-        language = window.localStorage.getItem('portfolio-language') === 'id' ? 'id' : 'en';
-    } catch (_) {
-        language = 'en';
-    }
+    let language = safeStorageGet(window.localStorage, 'portfolio-language') === 'id' ? 'id' : 'en';
 
     const applyLanguage = (nextLanguage) => {
         language = nextLanguage === 'id' ? 'id' : 'en';
@@ -501,11 +507,7 @@ function initLanguageToggle() {
             button.title = labelText;
         });
 
-        try {
-            window.localStorage.setItem('portfolio-language', language);
-        } catch (_) {
-            // Storage can be unavailable in private browsing; the current page still updates.
-        }
+        safeStorageSet(window.localStorage, 'portfolio-language', language);
         window.portfolioI18n = { get: (key) => getValue(language, key), language };
         window.dispatchEvent(new CustomEvent('portfolio:language-changed', {
             detail: { language, roles: getValue(language, 'hero.roles') },

@@ -36,17 +36,6 @@ if (getenv('SESSION_DRIVER') === 'file' || getenv('SESSION_DRIVER') === false) {
     $_SERVER['SESSION_DRIVER'] = 'cookie';
 }
 
-$dbHost = getenv('DB_HOST');
-$dbUser = getenv('DB_USERNAME');
-if ($dbHost && str_contains($dbHost, 'supabase.com')) {
-    if ($dbUser === 'postgres' || $dbUser === false) {
-        $projectRef = 'xsghzynmfdkofjrwepbd';
-        putenv("DB_USERNAME=postgres.{$projectRef}");
-        $_ENV['DB_USERNAME'] = "postgres.{$projectRef}";
-        $_SERVER['DB_USERNAME'] = "postgres.{$projectRef}";
-    }
-}
-
 putenv('DB_EMULATE_PREPARES=false');
 $_ENV['DB_EMULATE_PREPARES'] = 'false';
 $_SERVER['DB_EMULATE_PREPARES'] = 'false';

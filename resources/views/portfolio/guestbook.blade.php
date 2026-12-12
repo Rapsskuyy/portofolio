@@ -1,195 +1,166 @@
 @extends('layouts.portfolio')
 
-@section('title', 'Guestbook & Interaction - Raffa Nur Musyaffa Portfolio')
+@section('title', 'Connect - Raffa Nur Musyaffa')
 
 @section('content')
-<!-- Blog & Catatan Section -->
-<section id="blog" class="blog-section animate-on-scroll">
-    <div class="container-fluid px-4">
-        <h2 class="section-title-modern">
-            <span class="title-number">01.</span>
-            <span class="title-text">Blog & Catatan</span>
-        </h2>
-        <p class="section-subtitle">Artikel singkat tentang apa yang sedang saya pelajari dan kerjakan</p>
+<div class="site-container">
+
+    <section id="blog" class="gb-section">
+        <p class="section-label">01 / Blog</p>
+        <h1 class="section-title">Blog &amp; Catatan</h1>
+        <p class="gb-lead">Artikel singkat tentang apa yang sedang saya pelajari dan kerjakan.</p>
 
         @if($posts->count() > 0)
-        <div class="blog-grid">
-            @foreach($posts->take(6) as $post)
-            <article class="blog-card glass-card" onclick="openBlogModal({{ $post->id }})">
-                <div class="blog-card-body">
-                    <div class="blog-meta">
-                        @if($post->category)
-                        <span class="blog-category">{{ $post->category }}</span>
-                        @endif
-                        <span class="blog-date">{{ $post->created_at->format('d M Y') }}</span>
-                    </div>
-                    <h3 class="blog-title">{{ $post->title }}</h3>
-                    <p class="blog-excerpt">{{ $post->excerpt }}</p>
-                </div>
-                <div class="blog-card-footer">
-                    <span class="blog-read-more">Baca Selengkapnya <i class="fas fa-arrow-right ms-1"></i></span>
-                </div>
-            </article>
-            @endforeach
-        </div>
-        @else
-        <div class="col-12 py-5 text-center empty-state-box glass-card">
-            <h5 class="text-white-50 fw-semibold mb-1">Belum Ada Artikel</h5>
-            <p class="text-muted small">Catatan dan artikel teknis terbaru sedang disiapkan. Nantikan segera!</p>
-        </div>
-        @endif
-    </div>
-</section>
-
-<!-- Testimonials Section - Carousel -->
-<section id="testimonials" class="testimonials-carousel animate-on-scroll mt-5">
-    <div class="container-fluid px-4">
-        <h2 class="section-title-modern">
-            <span class="title-number">02.</span>
-            <span class="title-text">Testimonials</span>
-        </h2>
-
-        <div class="testimonials-slider">
-            <div class="testimonials-track">
-                @forelse($testimonials as $testimonial)
-                <div class="testimonial-slide">
-                    <div class="testimonial-card-modern glass-card">
-                        <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
-                        <p class="testimonial-text">{{ $testimonial->message }}</p>
-                        <div class="testimonial-rating">
-                            @for($i = 0; $i < $testimonial->rating; $i++)
-                                <i class="fas fa-star"></i>
-                            @endfor
-                            @for($i = $testimonial->rating; $i < 5; $i++)
-                                <i class="far fa-star"></i>
-                            @endfor
-                        </div>
-                        <div class="testimonial-author">
-                            @if($testimonial->image_url)
-                                @php
-                                    $imagePath = $testimonial->image_url;
-                                    if (strpos($imagePath, 'storage/') === 0 || strpos($imagePath, 'images/') === 0) {
-                                        $imageUrl = asset($imagePath);
-                                    } elseif (strpos($imagePath, 'testimonials/') === 0) {
-                                        $imageUrl = asset('images/' . $imagePath);
-                                    } else {
-                                        $imageUrl = asset('images/testimonials/' . $imagePath);
-                                    }
-                                @endphp
-                                <img src="{{ $imageUrl }}" alt="{{ $testimonial->name }}">
-                            @else
-                                <div class="author-avatar">{{ substr($testimonial->name, 0, 1) }}</div>
-                            @endif
-                            <div class="author-info">
-                                <h4>{{ $testimonial->name }}</h4>
-                                <p>{{ $testimonial->position }}</p>
+            <div class="blog-grid">
+                @foreach($posts->take(6) as $post)
+                    <article class="blog-card" onclick="openBlogModal({{ $post->id }})" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openBlogModal({{ $post->id }});}">
+                        <div class="blog-card-body">
+                            <div class="blog-meta">
+                                @if($post->category)
+                                    <span class="blog-category">{{ $post->category }}</span>
+                                @endif
+                                <span class="blog-date">{{ $post->created_at->format('d M Y') }}</span>
                             </div>
+                            <h2 class="blog-title">{{ $post->title }}</h2>
+                            <p class="blog-excerpt">{{ $post->excerpt }}</p>
                         </div>
-                    </div>
-                </div>
-                @empty
-                <p class="text-muted text-center py-4">Belum ada testimoni</p>
-                @endforelse
+                        <div class="blog-card-footer">
+                            <span class="blog-read-more">Baca selengkapnya &rarr;</span>
+                        </div>
+                    </article>
+                @endforeach
             </div>
-            <button class="slider-btn prev-btn"><i class="fas fa-chevron-left"></i></button>
-            <button class="slider-btn next-btn"><i class="fas fa-chevron-right"></i></button>
-        </div>
+        @else
+            <div class="gb-empty">
+                <strong>Belum ada artikel</strong>
+                <span>Catatan dan artikel teknis terbaru sedang disiapkan.</span>
+            </div>
+        @endif
+    </section>
 
-        <!-- Testimonial Form (Glassmorphic) -->
-        <div class="testimonial-form-section glass-card p-5 rounded-4 mt-5">
-            <h3 class="form-section-title text-white mb-4"><i class="far fa-comment-dots text-primary me-2"></i>Share Your Experience</h3>
-            <form action="{{ route('public-api.testimonials.store') }}" method="POST" class="modern-form" data-public-form>
+    <section id="testimonials" class="gb-section">
+        <p class="section-label">02 / Testimonials</p>
+        <h2 class="section-title">Testimonials</h2>
+
+        @if($testimonials->count() > 0)
+            <div class="gb-testimonials">
+                @foreach($testimonials as $testimonial)
+                    <figure class="gb-card">
+                        <div class="gb-stars" role="img" aria-label="Rating {{ $testimonial->rating }} dari 5">
+                            @for($i = 1; $i <= 5; $i++)
+                                <span class="{{ $i <= $testimonial->rating ? 'is-on' : '' }}" aria-hidden="true">&#9733;</span>
+                            @endfor
+                        </div>
+                        <blockquote class="gb-quote">{{ $testimonial->message }}</blockquote>
+                        <figcaption class="gb-author">
+                            <span class="gb-avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr($testimonial->name, 0, 1)) }}</span>
+                            <span>
+                                <strong>{{ $testimonial->name }}</strong>
+                                @if($testimonial->position)
+                                    <small>{{ $testimonial->position }}</small>
+                                @endif
+                            </span>
+                        </figcaption>
+                    </figure>
+                @endforeach
+            </div>
+        @else
+            <div class="gb-empty">
+                <strong>Belum ada testimoni</strong>
+                <span>Jadilah yang pertama membagikan pengalaman Anda.</span>
+            </div>
+        @endif
+
+        <div class="gb-panel">
+            <h3 class="gb-panel-title">Share Your Experience</h3>
+            <form action="{{ route('public-api.testimonials.store') }}" method="POST" class="gb-form" data-public-form>
                 @csrf
-                <div class="form-row">
-                    <div class="form-group mb-3">
-                        <input type="text" class="form-control bg-dark border-secondary text-white" name="name" placeholder="Your Name *" required value="{{ old('name') }}">
-                    </div>
-                    <div class="form-group mb-3">
-                        <input type="email" class="form-control bg-dark border-secondary text-white" name="email" placeholder="Your Email *" required value="{{ old('email') }}">
-                    </div>
+                <div class="gb-hp" aria-hidden="true">
+                    <label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
                 </div>
-                <div class="form-group mb-3">
-                    <input type="text" class="form-control bg-dark border-secondary text-white" name="position" placeholder="Your Position (contoh: Guru, Pengunjung)" value="{{ old('position') }}">
+                <div class="gb-form-row">
+                    <label class="gb-field">
+                        <span>Nama *</span>
+                        <input type="text" name="name" class="gb-input" required maxlength="100" autocomplete="name" value="{{ old('name') }}">
+                    </label>
+                    <label class="gb-field">
+                        <span>Email *</span>
+                        <input type="email" name="email" class="gb-input" required maxlength="100" autocomplete="email" value="{{ old('email') }}">
+                    </label>
                 </div>
-                <div class="form-group mb-3">
-                    <textarea class="form-control bg-dark border-secondary text-white" name="message" rows="4" placeholder="Your Testimonial *" required>{{ old('message') }}</textarea>
-                </div>
-                <div class="form-group mb-4">
-                    <select class="form-select bg-dark border-secondary text-white" name="rating" required>
-                        <option value="">Select Rating *</option>
-                        <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
-                        <option value="4">⭐⭐⭐⭐ Good</option>
-                        <option value="3">⭐⭐⭐ Average</option>
-                        <option value="2">⭐⭐ Below Average</option>
-                        <option value="1">⭐ Poor</option>
+                <label class="gb-field">
+                    <span>Posisi / Peran</span>
+                    <input type="text" name="position" class="gb-input" maxlength="100" placeholder="Contoh: Guru, Pengunjung" value="{{ old('position') }}">
+                </label>
+                <label class="gb-field">
+                    <span>Testimoni *</span>
+                    <textarea name="message" class="gb-input" rows="4" required minlength="10" maxlength="1000">{{ old('message') }}</textarea>
+                </label>
+                <label class="gb-field">
+                    <span>Rating *</span>
+                    <select name="rating" class="gb-input" required>
+                        <option value="">Pilih rating</option>
+                        <option value="5">5 - Excellent</option>
+                        <option value="4">4 - Good</option>
+                        <option value="3">3 - Average</option>
+                        <option value="2">2 - Below Average</option>
+                        <option value="1">1 - Poor</option>
                     </select>
-                </div>
-                <button type="submit" class="btn-primary-custom border-0 w-100 py-3">Submit Testimonial</button>
+                </label>
+                <button type="submit" class="btn-primary gb-submit">Kirim Testimoni</button>
                 <p class="public-form-status" data-form-status role="status" aria-live="polite"></p>
             </form>
         </div>
-    </div>
-</section>
+    </section>
 
-<!-- Guestbook Section - Chat Style -->
-<section id="guestbook" class="guestbook-chat animate-on-scroll mt-5 mb-5">
-    <div class="container-fluid px-4">
-        <h2 class="section-title-modern">
-            <span class="title-number">03.</span>
-            <span class="title-text">Guestbook</span>
-        </h2>
+    <section id="guestbook" class="gb-section">
+        <p class="section-label">03 / Guestbook</p>
+        <h2 class="section-title">Guestbook</h2>
 
-        <div class="chat-container glass-card p-4 rounded-4 text-center">
-            <div class="chat-messages py-5">
-                <div class="empty-state">
-                    <i class="fas fa-lock text-primary fa-3x mb-3"></i>
-                    <p class="text-white fs-5 fw-semibold">Messages are private and only visible to admin.</p>
-                    <p class="text-muted">Feel free to leave a private message below!</p>
-                </div>
-            </div>
-
-            <button class="btn-primary-custom border-0 px-5 py-3 rounded-pill" onclick="openGuestbookModal()">
-                <i class="fas fa-pen me-2"></i> Write a Message
-            </button>
+        <div class="gb-panel gb-center">
+            <p class="gb-lead"><strong>Pesan bersifat pribadi</strong> dan hanya dapat dilihat oleh admin.</p>
+            <button type="button" class="btn-primary" onclick="openGuestbookModal()">Tulis Pesan</button>
         </div>
-    </div>
-</section>
+    </section>
+</div>
 
-<!-- Guestbook Modal (Glassmorphic) -->
-<div class="modal-overlay" id="guestbookModal">
-    <div class="modal-container glass-card">
-        <button class="modal-close" onclick="closeGuestbookModal()"><i class="fas fa-times"></i></button>
-        <h3 class="modal-title text-white mb-4"><i class="fas fa-envelope-open-text text-primary me-2"></i>Leave a Private Message</h3>
-        <form action="{{ route('public-api.guestbook.store') }}" method="POST" class="modern-form" data-public-form>
+<div class="modal-overlay" id="guestbookModal" role="dialog" aria-modal="true" aria-labelledby="guestbookModalTitle">
+    <div class="modal-container">
+        <button type="button" class="modal-close" onclick="closeGuestbookModal()" aria-label="Tutup form pesan">&times;</button>
+        <h3 class="modal-title" id="guestbookModalTitle">Kirim Pesan Pribadi</h3>
+        <form action="{{ route('public-api.guestbook.store') }}" method="POST" class="gb-form" data-public-form>
             @csrf
-            <div class="form-group mb-3">
-                <input type="text" class="form-control bg-dark border-secondary text-white" name="name" placeholder="Your Name *" required value="{{ old('name') }}">
+            <div class="gb-hp" aria-hidden="true">
+                <label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
             </div>
-            <div class="form-group mb-3">
-                <input type="email" class="form-control bg-dark border-secondary text-white" name="email" placeholder="Your Email (Optional)" value="{{ old('email') }}">
-            </div>
-            <div class="form-group mb-4">
-                <textarea class="form-control bg-dark border-secondary text-white" name="message" rows="5" placeholder="Your Message *" required maxlength="1000">{{ old('message') }}</textarea>
-            </div>
-            <button type="submit" class="btn-primary-custom border-0 w-100 py-3">Send Message</button>
+            <label class="gb-field">
+                <span>Nama *</span>
+                <input type="text" name="name" class="gb-input" required maxlength="100" autocomplete="name">
+            </label>
+            <label class="gb-field">
+                <span>Email (opsional)</span>
+                <input type="email" name="email" class="gb-input" maxlength="100" autocomplete="email">
+            </label>
+            <label class="gb-field">
+                <span>Pesan *</span>
+                <textarea name="message" class="gb-input" rows="5" required maxlength="1000"></textarea>
+            </label>
+            <button type="submit" class="btn-primary gb-submit">Kirim Pesan</button>
             <p class="public-form-status" data-form-status role="status" aria-live="polite"></p>
         </form>
     </div>
 </div>
 
-<!-- Blog Modals -->
 @foreach($posts as $post)
-<div class="blog-modal-overlay" id="blogModal{{ $post->id }}">
-    <div class="blog-modal-container glass-card">
-        <button class="blog-modal-close" onclick="closeBlogModal({{ $post->id }})"><i class="fas fa-times"></i></button>
+<div class="blog-modal-overlay" id="blogModal{{ $post->id }}" role="dialog" aria-modal="true" aria-labelledby="blogModalTitle{{ $post->id }}">
+    <div class="blog-modal-container">
+        <button type="button" class="blog-modal-close" onclick="closeBlogModal({{ $post->id }})" aria-label="Tutup artikel">&times;</button>
         @if($post->category)
-        <span class="blog-category mb-2 d-inline-block">{{ $post->category }}</span>
+            <span class="blog-category">{{ $post->category }}</span>
         @endif
-        <h2 class="blog-modal-title text-white">{{ $post->title }}</h2>
-        <div class="blog-modal-meta text-muted mb-4">
-            <span><i class="fas fa-calendar me-2"></i>{{ $post->created_at->format('d M Y') }}</span>
-        </div>
-        <div class="blog-modal-content text-white-50">{!! $post->safe_content !!}</div>
+        <h2 class="blog-modal-title" id="blogModalTitle{{ $post->id }}">{{ $post->title }}</h2>
+        <div class="blog-modal-meta">{{ $post->created_at->format('d M Y') }}</div>
+        <div class="blog-modal-content">{!! $post->safe_content !!}</div>
     </div>
 </div>
 @endforeach
@@ -214,7 +185,7 @@
         document.getElementById('guestbookModal')?.classList.remove('active');
     }
 
-    document.addEventListener('DOMContentLoaded', function() {
+    document.addEventListener('DOMContentLoaded', function () {
         document.addEventListener('keydown', (event) => {
             if (event.key === 'Escape') {
                 closeGuestbookModal();
@@ -230,6 +201,5 @@
             });
         });
     });
-
 </script>
 @endsection

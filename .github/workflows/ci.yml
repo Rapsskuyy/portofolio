@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP 8.4
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, dom, xml, pdo_sqlite, gd
+          coverage: none
+
+      - name: Install Composer dependencies
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Security audit (Composer)
+        run: composer audit
+
+      - name: Validate EN/ID translation parity
+        run: php scripts/validate-portfolio-translations.php
+
+      - name: Run PHPUnit test suite
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+          php vendor/bin/phpunit
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install Node dependencies and build assets
+        run: |
+          npm ci
+          npm run build
