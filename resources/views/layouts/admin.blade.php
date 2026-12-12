@@ -168,7 +168,7 @@
         }
     </style>
     @stack('styles')
-    <link rel="stylesheet" href="{{ asset('css/admin.css') }}?v={{ filemtime(public_path('css/admin.css')) ?: 'dev' }}">
+    <link rel="stylesheet" href="{{ asset('css/admin.css') }}?v={{ substr((string) @md5_file(public_path('css/admin.css')), 0, 10) ?: 'dev' }}">
 </head>
 <body>
     @include('admin.partials.mobile-navigation')

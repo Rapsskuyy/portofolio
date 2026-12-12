@@ -529,8 +529,9 @@ function openProjectDetails(card, trigger) {
         if (element) element.textContent = value;
     };
     const currentLanguage = window.portfolioI18n?.language || 'en';
+    const dynamicTitle = getData(`title-${currentLanguage}`);
     const dynamicDesc = getData(`desc-${currentLanguage}`);
-    setText('modal-proj-title', getLocalizedData('title'));
+    setText('modal-proj-title', dynamicTitle || getLocalizedData('title'));
     setText('modal-proj-desc', dynamicDesc || getLocalizedData('desc'));
 
     const techContainer = document.getElementById('modal-proj-tech');

@@ -8,6 +8,7 @@ class CodingProject extends Model
 {
     protected $fillable = [
         'title',
+        'title_id',
         'description',
         'description_id',
         'image_url',

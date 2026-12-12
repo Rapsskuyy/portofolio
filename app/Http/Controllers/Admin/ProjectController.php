@@ -25,7 +25,9 @@ class ProjectController extends Controller
     {
         $validated = $request->validate([
             'title' => 'required|string|max:255',
+            'title_id' => 'nullable|string|max:255',
             'description' => 'required|string',
+            'description_id' => 'nullable|string',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120|dimensions:max_width=6000,max_height=6000',
             'image_url' => 'nullable|string|max:500',
             'project_url' => 'nullable|url|max:255',
@@ -59,7 +61,9 @@ class ProjectController extends Controller
     {
         $validated = $request->validate([
             'title' => 'required|string|max:255',
+            'title_id' => 'nullable|string|max:255',
             'description' => 'required|string',
+            'description_id' => 'nullable|string',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120|dimensions:max_width=6000,max_height=6000',
             'image_url' => 'nullable|string|max:500',
             'project_url' => 'nullable|url|max:255',

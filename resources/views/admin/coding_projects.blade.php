@@ -84,6 +84,7 @@
                                         data-bs-target="#editCodingProjectModal"
                                         data-action="{{ route('admin.coding_projects.update', $project->id) }}"
                                         data-title="{{ $project->title }}"
+                                        data-title-id="{{ $project->title_id }}"
                                         data-category="{{ $project->category }}"
                                         data-type="{{ $project->type ?? 'school' }}"
                                         data-year="{{ $project->year }}"
@@ -138,6 +139,7 @@
         document.getElementById('editCodingProjectForm').action = trigger.dataset.action || '';
         document.getElementById('editCodingProjectLabel').innerHTML = '<i class="fas fa-edit text-primary me-2" aria-hidden="true"></i>Edit Project: ' + (trigger.dataset.title || '');
         document.getElementById('editCpTitle').value = trigger.dataset.title || '';
+        document.getElementById('editCpTitleId').value = trigger.dataset.titleId || '';
         document.getElementById('editCpCategory').value = trigger.dataset.category || 'web';
         document.getElementById('editCpType').value = trigger.dataset.type || 'school';
         document.getElementById('editCpYear').value = trigger.dataset.year || '';

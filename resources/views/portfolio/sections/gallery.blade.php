@@ -27,8 +27,20 @@
                                 <img src="{{ $project->formatted_image_url }}" alt="{{ $project->title }}" class="project-image" loading="lazy" decoding="async">
                                 <div class="project-overlay">
                                     <div class="project-info">
-                                        <h3 class="project-title" @if($galleryTranslationKey) data-i18n="gallery.{{ $galleryTranslationKey }}.title" @endif>{{ $project->title }}</h3>
-                                        <p class="project-description" @if($galleryTranslationKey) data-i18n="gallery.{{ $galleryTranslationKey }}.desc" @endif>{{ $project->description }}</p>
+                                        <h3 class="project-title"
+                                            @if($project->title_id)
+                                            data-i18n-en="{{ $project->title }}"
+                                            data-i18n-id="{{ $project->title_id }}"
+                                            @elseif($galleryTranslationKey)
+                                            data-i18n="gallery.{{ $galleryTranslationKey }}.title"
+                                            @endif>{{ $project->title }}</h3>
+                                        <p class="project-description"
+                                           @if($project->description_id)
+                                           data-i18n-en="{{ $project->description }}"
+                                           data-i18n-id="{{ $project->description_id }}"
+                                           @elseif($galleryTranslationKey)
+                                           data-i18n="gallery.{{ $galleryTranslationKey }}.desc"
+                                           @endif>{{ $project->description }}</p>
                                     </div>
                                 </div>
                             </div>

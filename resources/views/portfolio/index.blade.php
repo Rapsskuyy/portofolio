@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
     @php
-        $portfolioCssVersion = filemtime(public_path('css/portfolio.css')) ?: 'dev';
-        $portfolioJsVersion = filemtime(public_path('js/portfolio.js')) ?: 'dev';
+        $portfolioCssVersion = substr((string) @md5_file(public_path('css/portfolio.css')), 0, 10) ?: 'dev';
+        $portfolioJsVersion = substr((string) @md5_file(public_path('js/portfolio.js')), 0, 10) ?: 'dev';
         $portfolioTranslations = [
             'en' => require resource_path('lang/en/portfolio.php'),
             'id' => require resource_path('lang/id/portfolio.php'),

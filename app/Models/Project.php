@@ -8,7 +8,9 @@ class Project extends Model
 {
     protected $fillable = [
         'title',
+        'title_id',
         'description',
+        'description_id',
         'image_url',
         'project_url',
         'github_url',

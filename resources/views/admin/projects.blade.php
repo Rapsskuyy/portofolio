@@ -93,8 +93,10 @@
                                         data-bs-target="#editProjectModal"
                                         data-action="{{ route('admin.projects.update', $project->id) }}"
                                         data-title="{{ $project->title }}"
+                                        data-title-id="{{ $project->title_id }}"
                                         data-order="{{ $project->order }}"
                                         data-description="{{ $project->description }}"
+                                        data-description-id="{{ $project->description_id }}"
                                         data-image-url="{{ $project->image_url }}"
                                         data-project-url="{{ $project->project_url }}"
                                         data-github-url="{{ $project->github_url }}"
@@ -137,17 +139,25 @@
                     </div>
                     <div class="modal-body p-4" style="overflow-y: auto; max-height: calc(100dvh - 12rem);">
                         <div class="row g-3">
-                            <div class="col-md-8">
-                                <label for="editProjectTitle" class="form-label small text-secondary">Judul Item / Event</label>
+                            <div class="col-md-5">
+                                <label for="editProjectTitle" class="form-label small text-secondary">Judul Item / Event (English)</label>
                                 <input type="text" name="title" id="editProjectTitle" class="form-control" required>
                             </div>
-                            <div class="col-md-4">
-                                <label for="editProjectOrder" class="form-label small text-secondary">Urutan Tampil</label>
+                            <div class="col-md-5">
+                                <label for="editProjectTitleId" class="form-label small text-secondary">Judul (Indonesia - Opsional)</label>
+                                <input type="text" name="title_id" id="editProjectTitleId" class="form-control" placeholder="Opsional...">
+                            </div>
+                            <div class="col-md-2">
+                                <label for="editProjectOrder" class="form-label small text-secondary">Urutan</label>
                                 <input type="number" name="order" id="editProjectOrder" class="form-control">
                             </div>
-                            <div class="col-12">
-                                <label for="editProjectDescription" class="form-label small text-secondary">Deskripsi Ringkas</label>
+                            <div class="col-md-6">
+                                <label for="editProjectDescription" class="form-label small text-secondary">Deskripsi Ringkas (English)</label>
                                 <textarea name="description" id="editProjectDescription" class="form-control" rows="3" required></textarea>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="editProjectDescriptionId" class="form-label small text-secondary">Deskripsi Ringkas (Indonesia - Opsional)</label>
+                                <textarea name="description_id" id="editProjectDescriptionId" class="form-control" rows="3" placeholder="Opsional..."></textarea>
                             </div>
                             <div class="col-md-6">
                                 <label for="editProjectImage" class="form-label small text-secondary">Ganti Gambar (Upload File)</label>
@@ -194,17 +204,25 @@
                     </div>
                     <div class="modal-body p-4" style="overflow-y: auto; max-height: calc(100dvh - 12rem);">
                         <div class="row g-3">
-                            <div class="col-md-8">
-                                <label class="form-label small text-secondary">Judul Item / Event</label>
+                            <div class="col-md-5">
+                                <label class="form-label small text-secondary">Judul Item / Event (English)</label>
                                 <input type="text" name="title" class="form-control" placeholder="Contoh: Bulan Bahasa 2025" required>
                             </div>
-                            <div class="col-md-4">
-                                <label class="form-label small text-secondary">Urutan Tampil</label>
+                            <div class="col-md-5">
+                                <label class="form-label small text-secondary">Judul (Indonesia - Opsional)</label>
+                                <input type="text" name="title_id" class="form-control" placeholder="Opsional...">
+                            </div>
+                            <div class="col-md-2">
+                                <label class="form-label small text-secondary">Urutan</label>
                                 <input type="number" name="order" class="form-control" value="0">
                             </div>
-                            <div class="col-12">
-                                <label class="form-label small text-secondary">Deskripsi Ringkas</label>
-                                <textarea name="description" class="form-control" rows="3" placeholder="Deskripsi peran atau kegiatan..." required></textarea>
+                            <div class="col-md-6">
+                                <label class="form-label small text-secondary">Deskripsi Ringkas (English)</label>
+                                <textarea name="description" class="form-control" rows="3" placeholder="Role or activity description..." required></textarea>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small text-secondary">Deskripsi Ringkas (Indonesia - Opsional)</label>
+                                <textarea name="description_id" class="form-control" rows="3" placeholder="Opsional..."></textarea>
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label small text-secondary">Upload Gambar</label>
@@ -250,8 +268,10 @@
         document.getElementById('editProjectForm').action = trigger.dataset.action || '';
         document.getElementById('editProjectLabel').textContent = 'Edit Item Galeri: ' + (trigger.dataset.title || '');
         document.getElementById('editProjectTitle').value = trigger.dataset.title || '';
+        document.getElementById('editProjectTitleId').value = trigger.dataset.titleId || '';
         document.getElementById('editProjectOrder').value = trigger.dataset.order || '0';
         document.getElementById('editProjectDescription').value = trigger.dataset.description || '';
+        document.getElementById('editProjectDescriptionId').value = trigger.dataset.descriptionId || '';
         document.getElementById('editProjectImage').value = '';
         document.getElementById('editProjectImageUrl').value = trigger.dataset.imageUrl || '';
         document.getElementById('editProjectUrl').value = trigger.dataset.projectUrl || '';

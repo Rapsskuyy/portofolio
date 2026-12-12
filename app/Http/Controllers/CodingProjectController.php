@@ -29,6 +29,7 @@ class CodingProjectController extends Controller
     {
         $validated = $request->validate([
             'title' => 'required|string|max:200',
+            'title_id' => 'nullable|string|max:200',
             'description' => 'required|string',
             'description_id' => 'nullable|string',
             'image_url' => 'nullable|string|max:500',
@@ -73,6 +74,7 @@ class CodingProjectController extends Controller
     {
         $validated = $request->validate([
             'title' => 'required|string|max:200',
+            'title_id' => 'nullable|string|max:200',
             'description' => 'required|string',
             'description_id' => 'nullable|string',
             'image_url' => 'nullable|string|max:500',

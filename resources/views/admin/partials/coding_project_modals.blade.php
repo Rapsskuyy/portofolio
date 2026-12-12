@@ -10,15 +10,19 @@
                     @method('PUT')
                     <div class="modal-body p-4" style="overflow-y: auto; max-height: calc(100dvh - 12rem);">
                         <div class="row g-3">
-                            <div class="col-md-4">
-                                <label for="editCpTitle" class="form-label">Judul Project</label>
+                            <div class="col-md-6">
+                                <label for="editCpTitle" class="form-label">Judul Project (English)</label>
                                 <input type="text" name="title" id="editCpTitle" class="form-control" required>
                             </div>
-                            <div class="col-md-2">
+                            <div class="col-md-6">
+                                <label for="editCpTitleId" class="form-label">Judul Project (Indonesia - Opsional)</label>
+                                <input type="text" name="title_id" id="editCpTitleId" class="form-control" placeholder="Kosongkan jika judul sama...">
+                            </div>
+                            <div class="col-md-3">
                                 <label for="editCpCategory" class="form-label">Kategori</label>
                                 <input type="text" name="category" id="editCpCategory" class="form-control" required>
                             </div>
-                            <div class="col-md-2">
+                            <div class="col-md-3">
                                 <label for="editCpType" class="form-label">Tipe</label>
                                 <select name="type" id="editCpType" class="form-select bg-dark text-white border-secondary">
                                     <option value="school">School</option>
@@ -26,11 +30,11 @@
                                     <option value="personal">Personal</option>
                                 </select>
                             </div>
-                            <div class="col-md-2">
+                            <div class="col-md-3">
                                 <label for="editCpYear" class="form-label">Tahun</label>
                                 <input type="number" name="year" id="editCpYear" class="form-control">
                             </div>
-                            <div class="col-md-2">
+                            <div class="col-md-3">
                                 <label for="editCpOrder" class="form-label">Urutan</label>
                                 <input type="number" name="order" id="editCpOrder" class="form-control" min="0" value="0">
                             </div>
@@ -99,15 +103,19 @@
                     @csrf
                     <div class="modal-body p-4" style="overflow-y: auto; max-height: calc(100dvh - 12rem);">
                         <div class="row g-3">
-                            <div class="col-md-4">
-                                <label class="form-label">Judul Project</label>
+                            <div class="col-md-6">
+                                <label class="form-label">Judul Project (English)</label>
                                 <input type="text" name="title" class="form-control" placeholder="Contoh: E-Commerce REST API" required>
                             </div>
-                            <div class="col-md-2">
+                            <div class="col-md-6">
+                                <label class="form-label">Judul Project (Indonesia - Opsional)</label>
+                                <input type="text" name="title_id" class="form-control" placeholder="Kosongkan jika judul sama...">
+                            </div>
+                            <div class="col-md-3">
                                 <label class="form-label">Kategori</label>
                                 <input type="text" name="category" class="form-control" value="web" required>
                             </div>
-                            <div class="col-md-2">
+                            <div class="col-md-3">
                                 <label class="form-label">Tipe</label>
                                 <select name="type" class="form-select bg-dark text-white border-secondary">
                                     <option value="school" selected>School</option>
@@ -115,11 +123,11 @@
                                     <option value="personal">Personal</option>
                                 </select>
                             </div>
-                            <div class="col-md-2">
+                            <div class="col-md-3">
                                 <label class="form-label">Tahun</label>
                                 <input type="number" name="year" class="form-control" value="{{ date('Y') }}">
                             </div>
-                            <div class="col-md-2">
+                            <div class="col-md-3">
                                 <label class="form-label">Urutan</label>
                                 <input type="number" name="order" class="form-control" min="0" value="0">
                             </div>

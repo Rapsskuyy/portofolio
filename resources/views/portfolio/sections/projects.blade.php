@@ -33,6 +33,10 @@
                     @endphp
                     <article class="project-card-new"
                          data-title="{{ $codingProject->title }}"
+                         @if($codingProject->title_id)
+                         data-title-en="{{ $codingProject->title }}"
+                         data-title-id="{{ $codingProject->title_id }}"
+                         @endif
                          data-desc="{{ $codingProject->description }}"
                          @if($codingProject->description_id)
                          data-desc-en="{{ $codingProject->description }}"
@@ -56,7 +60,13 @@
 
                         <div class="project-content-new">
                             <div class="project-header-new">
-                                <h3 class="project-title-new" @if($projectTranslationKey) data-i18n="projects.items.{{ $projectTranslationKey }}.title" @endif>{{ $codingProject->title }}</h3>
+                                <h3 class="project-title-new"
+                                    @if($codingProject->title_id)
+                                    data-i18n-en="{{ $codingProject->title }}"
+                                    data-i18n-id="{{ $codingProject->title_id }}"
+                                    @elseif($projectTranslationKey)
+                                    data-i18n="projects.items.{{ $projectTranslationKey }}.title"
+                                    @endif>{{ $codingProject->title }}</h3>
                                 @if($codingProject->category)
                                 <span class="project-category">{{ ucfirst($codingProject->category) }}</span>
                                 @endif
