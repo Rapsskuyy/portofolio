@@ -31,11 +31,9 @@
         </ul>
         <div class="social-links-sidebar">
             <a href="{{ config('profile.github_url') }}" target="_blank" rel="noopener noreferrer" aria-label="Open Raffa's GitHub profile"><i class="fab fa-github" aria-hidden="true"></i></a>
+            <a href="{{ config('profile.linkedin_url') }}" target="_blank" rel="noopener noreferrer" aria-label="Open Raffa's LinkedIn profile"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
             <a href="{{ config('profile.instagram_url') }}" target="_blank" rel="noopener noreferrer" aria-label="Open Raffa's Instagram profile"><i class="fab fa-instagram" aria-hidden="true"></i></a>
         </div>
-        <button class="theme-toggle-btn" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="Toggle Theme" title="Toggle Theme" data-i18n-label="meta.themeToggle">
-            <i class="fas fa-sun" id="themeIcon"></i>
-        </button>
         <button class="language-toggle-btn" id="languageToggle" type="button" aria-label="Switch language" title="Switch language">
             <span id="languageToggleLabel">ID</span>
         </button>

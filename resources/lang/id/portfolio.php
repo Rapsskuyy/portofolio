@@ -5,7 +5,6 @@ return [
         'title' => 'Raffa Nur Musyaffa - Portofolio & Berkas Beasiswa',
         'skipIntro' => 'Lewati intro',
         'menu' => 'Menu',
-        'themeToggle' => 'Ganti Tema',
     ],
     'nav' => [
         'home' => 'Beranda',

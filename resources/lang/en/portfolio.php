@@ -5,7 +5,6 @@ return [
         'title' => 'Raffa Nur Musyaffa - Portfolio & Scholarship Dossier',
         'skipIntro' => 'Skip intro',
         'menu' => 'Menu',
-        'themeToggle' => 'Toggle Theme',
     ],
     'nav' => [
         'home' => 'Home',

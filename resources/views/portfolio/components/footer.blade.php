@@ -27,6 +27,10 @@
                     <span class="c-label">GitHub</span>
                     <span class="c-value">{{ preg_replace('#^https?://#', '', config('profile.github_url')) }}</span>
                 </a>
+                <a href="{{ config('profile.linkedin_url') }}" target="_blank" rel="noopener noreferrer" class="contact-row">
+                    <span class="c-label">LinkedIn</span>
+                    <span class="c-value">{{ preg_replace('#^https?://(www\.)?#', '', config('profile.linkedin_url')) }}</span>
+                </a>
                 <a href="{{ config('profile.instagram_url') }}" target="_blank" rel="noopener noreferrer" class="contact-row">
                     <span class="c-label">Instagram</span>
                     <span class="c-value">{{ '@'.trim(parse_url(config('profile.instagram_url'), PHP_URL_PATH) ?? '', '/') }}</span>

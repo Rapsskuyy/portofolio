@@ -26,6 +26,7 @@
             ],
             'sameAs' => array_values(array_filter([
                 config('profile.github_url'),
+                config('profile.linkedin_url'),
                 config('profile.instagram_url'),
             ])),
         ];

@@ -11,6 +11,7 @@ return [
     'phone_e164' => env('PROFILE_PHONE_E164', '6281584760025'),
     'github_url' => env('PROFILE_GITHUB_URL', 'https://github.com/Rapsskuyy'),
     'instagram_url' => env('PROFILE_INSTAGRAM_URL', 'https://www.instagram.com/rrapskuy/'),
+    'linkedin_url' => env('PROFILE_LINKEDIN_URL', 'https://www.linkedin.com/in/raffa-nur'),
     'cv_path' => 'files/raffa-nur-musyaffa-cv.pdf',
     'location' => 'Depok, West Java, Indonesia',
 ];

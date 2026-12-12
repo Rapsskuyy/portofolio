@@ -32,6 +32,9 @@
                                 <a href="{{ config('profile.github_url') }}" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Open Raffa's GitHub profile">
                                     <i class="fab fa-github" aria-hidden="true"></i>
                                 </a>
+                                <a href="{{ config('profile.linkedin_url') }}" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Open Raffa's LinkedIn profile">
+                                    <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+                                </a>
                                 <a href="{{ config('profile.instagram_url') }}" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Open Raffa's Instagram profile">
                                     <i class="fab fa-instagram" aria-hidden="true"></i>
                                 </a>

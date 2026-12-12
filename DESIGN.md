@@ -16,8 +16,8 @@
 
 ## 2. Visual Theme & Surface
 
-- **Theme Mode:** Dark Mode default dengan Working Light Mode Toggle (`[data-theme="light"]`) di homepage; Dark Mode terfokus di Blog, Guestbook, dan Admin Portal.
-  - *Rationale:* Pengunjung teknis dan peninjau proyek sering membaca di kondisi cahaya rendah, sementara toggle light mode memberi fleksibilitas baca di siang hari.
+- **Theme Mode:** Dark Mode terfokus di seluruh halaman publik (Homepage, Blog, Guestbook) dan Admin Portal.
+  - *Rationale:* Konsistensi visual di seluruh situs serta kenyamanan baca bagi peninjau teknis dan perekrut.
 - **Visual Motif:** Editorial technical dossier dengan kartu datar terstruktur, hairline border `1px`, dan tipografi monospace untuk metadata teknis.
 - **Surface Treatment:** Flat matte surfaces dengan `1px solid` border. `backdrop-filter` dibatasi maksimal 2 elemen per layar (navigasi/header + backdrop modal). Hindari multi-stop AI gradient (`#667eea -> #764ba2`, `#ec4899`) sebagai dekorasi generik.
 
@@ -32,16 +32,9 @@
 - **Surface / Card:** `#18181b` (Blog/Guestbook/Login) | `#1e293b` (Homepage/Admin)
 - **Primary Text:** `#fafafa` / `#ffffff` (`17.85:1` – `19.06:1` PASS)
 - **Secondary / Muted Text:** `#a1a1aa` (`6.91:1` – `7.76:1` PASS) | `#94a3b8` (`5.71:1` – `6.96:1` PASS)
-- **Accent (Indigo — 1 aksen terkalibrasi):**
+- **Accent (Indigo, 1 aksen terkalibrasi):**
   - **Accent Fill (Buttons / Badges with `#ffffff` text):** `#4f46e5` (`6.29:1` PASS)
   - **Accent Text / Links on Dark Surface:** `#818cf8` (`4.90:1` on `#1e293b`, `5.98:1` on `#0f172a` PASS)
-
-### Light Mode (Homepage `[data-theme="light"]`)
-- **Background (Canvas):** `#f3f6ff`
-- **Surface / Card:** `#ffffff`
-- **Primary Text:** `#172554` (`13.60:1` PASS)
-- **Muted Text:** `#52627a` (`5.74:1` – `6.20:1` PASS)
-- **Accent Text & Fill:** `#4f46e5` (`5.82:1` on `#f3f6ff`, `6.29:1` with `#ffffff` PASS)
 
 ---
 

@@ -463,10 +463,6 @@ function openProjectDetail(id, trigger) {
     openModal(document.getElementById(`projectDetailModal${id}`), trigger);
 }
 
-function initTheme() {
-    applyTheme(localStorage.getItem('portfolio-theme') || 'dark');
-}
-
 function initLanguageToggle() {
     const translations = window.portfolioTranslations;
     if (!translations?.en || !translations?.id) return;
@@ -516,18 +512,6 @@ function initLanguageToggle() {
 
     buttons.forEach((button) => button.addEventListener('click', () => applyLanguage(language === 'en' ? 'id' : 'en')));
     applyLanguage(language);
-}
-
-function toggleTheme() {
-    const nextTheme = (document.body.getAttribute('data-theme') || 'dark') === 'dark' ? 'light' : 'dark';
-    applyTheme(nextTheme);
-    localStorage.setItem('portfolio-theme', nextTheme);
-}
-
-function applyTheme(theme) {
-    document.body.setAttribute('data-theme', theme);
-    const icon = document.getElementById('themeIcon');
-    if (icon) icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
 }
 
 function openProjectDetails(card, trigger) {
