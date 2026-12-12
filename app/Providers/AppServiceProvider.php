@@ -75,26 +75,37 @@ class AppServiceProvider extends ServiceProvider
             $modelClass::deleted($invalidatePortfolioCache);
         }
 
+        $invalidateAdminSidebarCache = static function (): void {
+            Cache::forget('admin.sidebar.counts');
+        };
+
+        foreach ([Testimonial::class, GuestBook::class] as $sidebarModelClass) {
+            $sidebarModelClass::saved($invalidateAdminSidebarCache);
+            $sidebarModelClass::deleted($invalidateAdminSidebarCache);
+        }
+
         Paginator::useBootstrapFive();
 
         View::composer('admin.partials.sidebar', static function (\Illuminate\View\View $view): void {
-            $pendingTestimonials = 0;
-            $unreadGuestbook = 0;
+            $counts = Cache::remember('admin.sidebar.counts', 300, static function (): array {
+                $pendingTestimonials = 0;
+                $unreadGuestbook = 0;
 
-            try {
-                $pendingTestimonials = Testimonial::whereRaw('is_approved IS FALSE')->count();
-                if (Schema::hasColumn('guest_books', 'read_at')) {
+                try {
+                    $pendingTestimonials = Testimonial::whereRaw('is_approved IS FALSE')->count();
                     $unreadGuestbook = GuestBook::whereNull('read_at')->count();
+                } catch (QueryException $exception) {
+                    // Keep sidebar resilient before migrations run, while surfacing unexpected query errors.
+                    Log::debug('Sidebar counts unavailable.', ['error' => $exception->getMessage()]);
                 }
-            } catch (QueryException $exception) {
-                // Keep sidebar resilient before migrations run, while surfacing unexpected query errors.
-                Log::debug('Sidebar counts unavailable.', ['error' => $exception->getMessage()]);
-            }
 
-            $view->with([
-                'pendingTestimonialsCount' => $pendingTestimonials,
-                'unreadGuestbookCount' => $unreadGuestbook,
-            ]);
+                return [
+                    'pendingTestimonialsCount' => $pendingTestimonials,
+                    'unreadGuestbookCount' => $unreadGuestbook,
+                ];
+            });
+
+            $view->with($counts);
         });
     }
 }
