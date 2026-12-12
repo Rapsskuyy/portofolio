@@ -157,7 +157,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     window.addEventListener('resize', adjustMasonry, { passive: true });
     adjustMasonry();
-    initTheme();
     initExpandableSections();
 
     document.querySelectorAll('[data-project-modal-trigger]').forEach((button) => {
