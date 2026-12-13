@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\Achievement;
 use App\Models\CodingProject;
 use App\Models\Education;
 use App\Models\GuestBook;
@@ -63,6 +64,7 @@ class AppServiceProvider extends ServiceProvider
         };
 
         foreach ([
+            Achievement::class,
             Education::class,
             Skill::class,
             Project::class,

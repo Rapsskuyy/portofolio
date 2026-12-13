@@ -19,7 +19,6 @@
                             <li class="skill-row">
                                 <div class="skill-row-meta">
                                     <span class="skill-row-name">{{ $skill->name }}</span>
-                                    <span class="skill-row-pct" aria-hidden="true">{{ $skill->proficiency }}%</span>
                                 </div>
                                 <div class="skill-bar-track">
                                     <div class="skill-bar-fill"
@@ -50,7 +49,6 @@
                             <li class="skill-row">
                                 <div class="skill-row-meta">
                                     <span class="skill-row-name">{{ $skill->name }}</span>
-                                    <span class="skill-row-pct" aria-hidden="true">{{ $skill->proficiency }}%</span>
                                 </div>
                                 <div class="skill-bar-track">
                                     <div class="skill-bar-fill"
@@ -79,6 +77,15 @@
                 </h2>
 
                 <div class="experience-grid-2x2">
+                    <div class="experience-card-2x2 timeline-item-h">
+                        <div class="experience-meta-row">
+                            <span class="experience-year-badge"><i class="fas fa-calendar-alt" aria-hidden="true"></i> 2025</span>
+                            <span class="experience-org-badge"><i class="fas fa-briefcase" aria-hidden="true"></i> PT INDI Technology</span>
+                        </div>
+                        <h3 class="experience-title" data-i18n="experience.expIntern.role">Full Stack Developer Intern</h3>
+                        <p class="experience-desc" data-i18n="experience.expIntern.desc">Built client-side and server-side web application features in a production engineering team alongside mentors and peers.</p>
+                    </div>
+
                     <div class="experience-card-2x2 timeline-item-h">
                         <div class="experience-meta-row">
                             <span class="experience-year-badge"><i class="fas fa-calendar-alt" aria-hidden="true"></i> 2022-2023</span>

@@ -1,0 +1,67 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Achievement;
+use App\Services\PublicSitePublisher;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
+
+class AchievementController extends Controller
+{
+    public function __construct(private readonly PublicSitePublisher $publisher) {}
+
+    public function index(): View
+    {
+        $achievements = Achievement::orderBy('order')->orderByDesc('id')->get();
+
+        return view('admin.achievements', compact('achievements'));
+    }
+
+    public function store(Request $request): RedirectResponse
+    {
+        $validated = $this->validatePayload($request, true);
+        Achievement::create($validated);
+
+        return back()->with('success', $this->publisher->markUnpublished());
+    }
+
+    public function update(Request $request, Achievement $achievement): RedirectResponse
+    {
+        $validated = $this->validatePayload($request, false);
+        $achievement->update($validated);
+
+        return back()->with('success', $this->publisher->markUnpublished());
+    }
+
+    public function destroy(Achievement $achievement): RedirectResponse
+    {
+        $achievement->delete();
+
+        return back()->with('success', $this->publisher->markUnpublished());
+    }
+
+    /** @return array<string, mixed> */
+    private function validatePayload(Request $request, bool $defaultVisible): array
+    {
+        $validated = $request->validate([
+            'title' => 'required|string|max:200',
+            'title_id' => 'nullable|string|max:200',
+            'issuer' => 'required|string|max:150',
+            'category' => 'required|string|in:olympiad,internship,recommendation,certification',
+            'issued_date' => 'nullable|string|max:40',
+            'description' => 'nullable|string|max:1000',
+            'description_id' => 'nullable|string|max:1000',
+            'credential_url' => 'nullable|url|max:500',
+            'order' => 'nullable|integer|min:0',
+            'is_visible' => 'nullable|boolean',
+        ]);
+
+        $validated['order'] = (int) ($validated['order'] ?? 0);
+        $validated['is_visible'] = $request->boolean('is_visible', $defaultVisible);
+
+        return $validated;
+    }
+}

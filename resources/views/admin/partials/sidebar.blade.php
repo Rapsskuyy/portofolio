@@ -4,6 +4,7 @@
         ['key' => 'dashboard', 'route' => 'admin.dashboard', 'icon' => 'fa-comments', 'label' => 'Testimoni', 'badge' => $pendingTestimonialsCount ?? 0],
         ['key' => 'guestbook', 'route' => 'admin.guestbook.index', 'icon' => 'fa-book', 'label' => 'Buku Tamu', 'badge' => $unreadGuestbookCount ?? 0],
         ['key' => 'educations', 'route' => 'admin.educations.index', 'icon' => 'fa-graduation-cap', 'label' => 'Pendidikan', 'badge' => 0],
+        ['key' => 'achievements', 'route' => 'admin.achievements.index', 'icon' => 'fa-award', 'label' => 'Sertifikat & Prestasi', 'badge' => 0],
         ['key' => 'skills', 'route' => 'admin.skills.index', 'icon' => 'fa-chart-bar', 'label' => 'Skills', 'badge' => 0],
         ['key' => 'projects', 'route' => 'admin.projects.index', 'icon' => 'fa-images', 'label' => 'Galeri Project', 'badge' => 0],
         ['key' => 'coding-projects', 'route' => 'admin.coding_projects.index', 'icon' => 'fa-laptop-code', 'label' => 'Project Coding', 'badge' => 0],

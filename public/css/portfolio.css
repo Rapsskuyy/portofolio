@@ -5200,3 +5200,99 @@ a.contact-item:hover {
         transition: none;
     }
 }
+
+.achievements-section {
+    padding: 90px 0 80px;
+    background: var(--dark);
+}
+
+.achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+}
+
+.achievement-card {
+    background: var(--dark-light);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.achievement-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(129, 140, 248, 0.45);
+}
+
+.achievement-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.achievement-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--primary-fill);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.achievement-date {
+    font-size: 13px;
+    color: var(--gray);
+    font-weight: 500;
+}
+
+.achievement-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.4;
+}
+
+.achievement-issuer {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.achievement-desc {
+    margin: 0;
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.65;
+    flex: 1;
+}
+
+.achievement-doc-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    align-self: flex-start;
+    min-height: 40px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(129, 140, 248, 0.35);
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.achievement-doc-link:hover,
+.achievement-doc-link:focus-visible {
+    background: rgba(79, 70, 229, 0.16);
+    border-color: var(--primary);
+    color: #ffffff;
+}

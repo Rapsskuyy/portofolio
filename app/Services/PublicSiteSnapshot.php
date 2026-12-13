@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Achievement;
 use App\Models\CodingProject;
 use App\Models\Education;
 use App\Models\Post;
@@ -108,12 +109,13 @@ class PublicSiteSnapshot
         $hardSkills = Skill::query()->where('type', 'hard')->orderBy('id')->get();
         $projects = Project::query()->visible()->orderBy('order')->orderBy('id')->get();
         $codingProjects = CodingProject::query()->with('projectDetail')->orderBy('order')->orderByDesc('year')->get();
+        $achievements = Achievement::query()->visible()->orderBy('order')->orderByDesc('id')->get();
         $testimonials = Testimonial::query()->whereRaw('is_approved IS TRUE')->latest()->take(6)->get();
         $posts = Post::query()->whereRaw('is_published IS TRUE')->latest()->get();
 
         return [
-            '/' => view('portfolio.index', compact('educations', 'softSkills', 'hardSkills', 'projects', 'codingProjects'))->render(),
-            '/portfolio' => view('portfolio.index', compact('educations', 'softSkills', 'hardSkills', 'projects', 'codingProjects'))->render(),
+            '/' => view('portfolio.index', compact('educations', 'softSkills', 'hardSkills', 'projects', 'codingProjects', 'achievements'))->render(),
+            '/portfolio' => view('portfolio.index', compact('educations', 'softSkills', 'hardSkills', 'projects', 'codingProjects', 'achievements'))->render(),
             '/guestbook' => view('portfolio.guestbook', compact('testimonials', 'posts'))->render(),
         ];
     }

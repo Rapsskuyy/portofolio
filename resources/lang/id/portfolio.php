@@ -13,6 +13,7 @@ return [
         'skills' => 'Keahlian',
         'gallery' => 'Galeri',
         'projects' => 'Proyek',
+        'achievements' => 'Sertifikat',
         'experience' => 'Pengalaman',
         'contact' => 'Kontak',
         'connect' => 'Buku Tamu',
@@ -41,7 +42,7 @@ return [
         'bio1' => 'Saya Raffa Nur Musyaffa, siswa kelas 11 di SMKN 1 Depok jurusan Pengembangan Perangkat Lunak dan GIM (PPLG).',
         'bio2' => 'Saya memiliki dedikasi tinggi dalam pemrograman, khususnya di bidang Backend Engineering dan Arsitektur Sistem. Di luar bidang akademik, saya aktif di organisasi kesiswaan (MPK & OSIS), mengasah kepemimpinan, komunikasi publik, serta kemampuan kolaboratif.',
         'studyGoalTitle' => 'Target Studi',
-        'studyGoalDesc' => 'Saya berharap dapat meraih beasiswa perguruan tinggi untuk menempuh studi Ilmu Komputer atau Rekayasa Perangkat Lunak, guna berkarier sebagai Backend Systems Engineer.',
+        'studyGoalDesc' => 'Menempuh pendidikan sarjana Ilmu Komputer atau Rekayasa Perangkat Lunak untuk memperdalam sistem backend terdistribusi, keandalan basis data, dan arsitektur perangkat lunak yang aman bagi teknologi pendidikan dan layanan publik.',
     ],
     'education' => [
         'sectionNum' => '02.',
@@ -95,11 +96,24 @@ return [
     ],
     'experience' => [
         'sectionNum' => '04.',
-        'sectionTitle' => 'Pengalaman Organisasi',
+        'sectionTitle' => 'Pengalaman',
+        'expIntern' => ['year' => '2025', 'org' => 'PT INDI Technology', 'role' => 'Magang Full Stack Developer', 'desc' => 'Membangun fitur aplikasi web di sisi klien maupun server dalam tim engineering bersama mentor dan rekan tim.'],
         'exp1' => ['year' => '2022-2023', 'org' => 'SMP Student Council (OSIS)', 'role' => 'Anggota Seksi Bidang Politik & Demokrasi', 'desc' => 'Menyelenggarakan program sosial dan pembinaan wawasan kebangsaan siswa untuk mendorong partisipasi aktif di sekolah.'],
         'exp2' => ['year' => '2023-2024', 'org' => 'SMP Student Council (OSIS)', 'role' => 'Wakil Ketua II OSIS', 'desc' => 'Mendampingi Ketua OSIS dalam mengarahkan program kerja, mengelola aspirasi siswa, serta mengawasi koordinasi antar seksi bidang.'],
         'exp3' => ['year' => '2024-2025', 'org' => 'MPK SMKN 1 Depok', 'role' => 'Anggota Komisi B MPK', 'desc' => 'Menjalankan fungsi legislasi, evaluasi program kerja strategis, dan pengawasan aspirasi kesiswaan.'],
         'exp4' => ['year' => '2025-2026', 'org' => 'MPK SMKN 1 Depok', 'role' => 'Anggota Senior Komisi B MPK', 'desc' => 'Menjalankan fungsi mentoring bagi kader junior, mengevaluasi efektivitas program kerja, dan menjaga kesinambungan organisasi.'],
+    ],
+    'achievements' => [
+        'sectionNum' => '07.',
+        'sectionTitle' => 'Prestasi & Sertifikat',
+        'subtitle' => 'Sertifikat olimpiade, surat keterangan selesai magang, dan surat rekomendasi resmi.',
+        'viewDoc' => 'Lihat Dokumen',
+        'categories' => [
+            'olympiad' => 'Olimpiade',
+            'internship' => 'Magang',
+            'recommendation' => 'Rekomendasi',
+            'certification' => 'Sertifikasi',
+        ],
     ],
     'footer' => [
         'name' => 'Raffa Nur Musyaffa',

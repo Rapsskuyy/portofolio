@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AchievementController as AdminAchievementController;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\EducationController as AdminEducationController;
 use App\Http\Controllers\Admin\ProjectController as AdminProjectController;
@@ -60,6 +61,12 @@ Route::prefix('admin')->name('admin.')->middleware(AdminAuthMiddleware::class)->
     Route::post('/educations', [AdminEducationController::class, 'store'])->name('educations.store');
     Route::put('/educations/{education}', [AdminEducationController::class, 'update'])->name('educations.update');
     Route::delete('/educations/{education}', [AdminEducationController::class, 'destroy'])->name('educations.delete');
+
+    // Achievements & Certifications
+    Route::get('/achievements', [AdminAchievementController::class, 'index'])->name('achievements.index');
+    Route::post('/achievements', [AdminAchievementController::class, 'store'])->name('achievements.store');
+    Route::put('/achievements/{achievement}', [AdminAchievementController::class, 'update'])->name('achievements.update');
+    Route::delete('/achievements/{achievement}', [AdminAchievementController::class, 'destroy'])->name('achievements.delete');
 
     // Gallery Projects
     Route::get('/projects', [AdminProjectController::class, 'index'])->name('projects.index');

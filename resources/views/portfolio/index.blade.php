@@ -78,6 +78,7 @@
         @include('portfolio.sections.projects')
         @include('portfolio.sections.project-modals')
         @include('portfolio.sections.gallery')
+        @include('portfolio.sections.achievements')
         @include('portfolio.sections.footer')
 
     <script>

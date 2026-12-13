@@ -13,6 +13,7 @@ return [
         'skills' => 'Skills',
         'gallery' => 'Gallery',
         'projects' => 'Projects',
+        'achievements' => 'Credentials',
         'experience' => 'Experience',
         'contact' => 'Contact',
         'connect' => 'Connect',
@@ -45,7 +46,7 @@ return [
         'bio1' => 'I am Raffa Nur Musyaffa, an 11th-grade student at SMKN 1 Depok majoring in Software Engineering and Game Development (PPLG).',
         'bio2' => 'I have a deep commitment to programming, particularly in Backend Engineering and Systems Architecture. Beyond academic coursework, I actively serve in school governance organizations (MPK & OSIS), cultivating strong leadership, public communication, and collaborative problem-solving skills.',
         'studyGoalTitle' => 'Study Goal',
-        'studyGoalDesc' => 'I hope to earn a university scholarship to study Computer Science or Software Engineering and work toward becoming a Backend Systems Engineer.',
+        'studyGoalDesc' => 'Pursuing an undergraduate degree in Computer Science or Software Engineering to deepen my foundation in distributed backend systems, database reliability, and secure software architecture for scalable public-sector and educational technology.',
     ],
     'education' => [
         'sectionNum' => '02.',
@@ -100,10 +101,23 @@ return [
     'experience' => [
         'sectionNum' => '04.',
         'sectionTitle' => 'Experience',
+        'expIntern' => ['year' => '2025', 'org' => 'PT INDI Technology', 'role' => 'Full Stack Developer Intern', 'desc' => 'Built client-side and server-side web application features in a production engineering team alongside mentors and peers.'],
         'exp1' => ['year' => '2022-2023', 'org' => 'SMP Student Council (OSIS)', 'role' => 'Political & Civic Affairs Commission Member', 'desc' => 'Organized student social and civic engagement programs, fostering school community participation.'],
         'exp2' => ['year' => '2023-2024', 'org' => 'SMP Student Council (OSIS)', 'role' => 'Vice President II', 'desc' => 'Assisted the President in directing council initiatives, managing student welfare programs, and overseeing departmental task forces.'],
         'exp3' => ['year' => '2024-2025', 'org' => 'MPK SMKN 1 Depok', 'role' => 'Commission B Member', 'desc' => 'Executed legislative oversight, strategic program planning, and student aspiration governance.'],
         'exp4' => ['year' => '2025-2026', 'org' => 'MPK SMKN 1 Depok', 'role' => 'Senior Member, Commission B', 'desc' => 'Exercising sustained leadership, mentoring junior council delegates, and auditing student body program effectiveness.'],
+    ],
+    'achievements' => [
+        'sectionNum' => '07.',
+        'sectionTitle' => 'Achievements & Credentials',
+        'subtitle' => 'Verified competition certificates, internship completion records, and recommendation letters.',
+        'viewDoc' => 'View Document',
+        'categories' => [
+            'olympiad' => 'Olympiad',
+            'internship' => 'Internship',
+            'recommendation' => 'Recommendation',
+            'certification' => 'Certification',
+        ],
     ],
     'footer' => [
         'name' => 'Raffa Nur Musyaffa',

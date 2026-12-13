@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Achievement;
 use App\Models\CodingProject;
 use App\Models\Education;
 use App\Models\Post;
@@ -23,6 +24,7 @@ class PortfolioController extends Controller
                 'hardSkills' => Skill::where('type', 'hard')->get(),
                 'projects' => Project::whereRaw('is_visible IS TRUE')->orderBy('order')->orderBy('id', 'asc')->get(),
                 'codingProjects' => CodingProject::with('projectDetail')->orderBy('order')->orderBy('year', 'desc')->get(),
+                'achievements' => Achievement::visible()->orderBy('order')->orderByDesc('id')->get(),
             ];
         });
 
