@@ -21,9 +21,12 @@ class Post extends Model
 
     protected $fillable = [
         'title',
+        'title_id',
         'slug',
         'content',
+        'content_id',
         'category',
+        'category_id',
         'is_published',
         'views_count',
     ];
@@ -64,9 +67,28 @@ class Post extends Model
         return Str::limit(strip_tags((string) $this->content), 150);
     }
 
+    public function getExcerptIdAttribute(): string
+    {
+        $source = trim((string) $this->content_id) !== '' ? (string) $this->content_id : (string) $this->content;
+
+        return Str::limit(strip_tags($source), 150);
+    }
+
     public function getSafeContentAttribute(): string
     {
-        $raw = trim((string) $this->content);
+        return $this->sanitizeHtml((string) $this->content);
+    }
+
+    public function getSafeContentIdAttribute(): string
+    {
+        $source = trim((string) $this->content_id) !== '' ? (string) $this->content_id : (string) $this->content;
+
+        return $this->sanitizeHtml($source);
+    }
+
+    private function sanitizeHtml(string $content): string
+    {
+        $raw = trim($content);
         if ($raw === '') {
             return '';
         }

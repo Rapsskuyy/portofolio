@@ -76,19 +76,21 @@ class PublicPortfolioSafetyTest extends TestCase
             ->assertDontSee('Software Engineering student at SMKN 1 Depok with a dedicated focus on Backend Architecture.', false);
     }
 
-    public function test_homepage_skills_use_accessible_progress_bars_without_circular_chart_logic(): void
+    public function test_homepage_skills_render_clean_bilingual_list_without_percentage_bars(): void
     {
-        Skill::create(['name' => 'Communication', 'type' => 'soft', 'proficiency' => 87]);
-        Skill::create(['name' => 'Laravel', 'type' => 'hard', 'proficiency' => 65]);
+        Skill::create(['name' => 'Communication', 'name_id' => 'Komunikasi', 'type' => 'soft', 'proficiency' => 100]);
+        Skill::create(['name' => 'Laravel', 'type' => 'hard', 'proficiency' => 100]);
 
         $this->get(route('portfolio.home'))
             ->assertOk()
-            ->assertSee('class="skill-bar-fill"', false)
-            ->assertSee('role="progressbar"', false)
-            ->assertSee('aria-valuenow="', false)
-            ->assertSee('aria-valuemin="0"', false)
-            ->assertSee('aria-valuemax="100"', false)
-            ->assertSee('aria-label="', false)
+            ->assertSee('skills-list--clean', false)
+            ->assertSee('skill-list-item', false)
+            ->assertSee('data-i18n-en="Communication"', false)
+            ->assertSee('data-i18n-id="Komunikasi"', false)
+            ->assertSee('data-i18n-en="Laravel"', false)
+            ->assertSee('data-i18n-id="Laravel"', false)
+            ->assertDontSee('skill-bar-fill', false)
+            ->assertDontSee('role="progressbar"', false)
             ->assertDontSee('circle-progress', false);
 
         $portfolioScript = file_get_contents(public_path('js/portfolio.js'));
@@ -96,11 +98,12 @@ class PublicPortfolioSafetyTest extends TestCase
 
         $this->assertIsString($portfolioScript);
         $this->assertIsString($portfolioStyles);
-        $this->assertStringContainsString("document.querySelectorAll('.skill-bar-fill')", $portfolioScript);
+        $this->assertStringNotContainsString('.skill-bar-fill', $portfolioScript);
         $this->assertStringContainsString('new IntersectionObserver', $portfolioScript);
         $this->assertStringNotContainsString('circumference', $portfolioScript);
         $this->assertStringNotContainsString('strokeDashoffset', $portfolioScript);
         $this->assertStringNotContainsString('.circle-progress', $portfolioStyles);
+        $this->assertStringContainsString('.skills-list--clean', $portfolioStyles);
         $this->assertStringContainsString('@media (max-width: 768px)', $portfolioStyles);
         $this->assertStringContainsString('@media (min-width: 769px) and (max-width: 1100px)', $portfolioStyles);
         $this->assertStringContainsString('@media (min-width: 1101px) and (max-width: 1199px)', $portfolioStyles);

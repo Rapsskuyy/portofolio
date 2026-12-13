@@ -86,6 +86,7 @@
                                         data-title="{{ $achievement->title }}"
                                         data-title-id="{{ $achievement->title_id }}"
                                         data-issuer="{{ $achievement->issuer }}"
+                                        data-issuer-id="{{ $achievement->issuer_id }}"
                                         data-category="{{ $achievement->category }}"
                                         data-issued-date="{{ $achievement->issued_date }}"
                                         data-description="{{ $achievement->description }}"
@@ -132,6 +133,7 @@
         document.getElementById('editAchTitle').value = trigger.dataset.title || '';
         document.getElementById('editAchTitleId').value = trigger.dataset.titleId || '';
         document.getElementById('editAchIssuer').value = trigger.dataset.issuer || '';
+        document.getElementById('editAchIssuerId').value = trigger.dataset.issuerId || '';
         document.getElementById('editAchCategory').value = trigger.dataset.category || 'certification';
         document.getElementById('editAchDate').value = trigger.dataset.issuedDate || '';
         document.getElementById('editAchOrder').value = trigger.dataset.order ?? '0';

@@ -10,6 +10,14 @@
 
                 <div class="achievements-grid">
                     @foreach($achievements as $achievement)
+                    @php
+                        $achTitleEn = $achievement->title;
+                        $achTitleId = $achievement->title_id ?: $achievement->title;
+                        $achIssuerEn = $achievement->issuer;
+                        $achIssuerId = $achievement->issuer_id ?: $achievement->issuer;
+                        $achDescEn = $achievement->description ?: $achievement->description_id;
+                        $achDescId = $achievement->description_id ?: $achievement->description;
+                    @endphp
                     <article class="achievement-card">
                         <div class="achievement-meta">
                             <span class="achievement-badge" data-i18n="achievements.categories.{{ $achievement->category }}">{{ ucfirst($achievement->category) }}</span>
@@ -18,20 +26,12 @@
                             @endif
                         </div>
 
-                        <h3 class="achievement-title"
-                            @if($achievement->title_id)
-                            data-i18n-en="{{ $achievement->title }}"
-                            data-i18n-id="{{ $achievement->title_id }}"
-                            @endif>{{ $achievement->title }}</h3>
+                        <h3 class="achievement-title" data-i18n-en="{{ $achTitleEn }}" data-i18n-id="{{ $achTitleId }}">{{ $achTitleEn }}</h3>
 
-                        <p class="achievement-issuer">{{ $achievement->issuer }}</p>
+                        <p class="achievement-issuer" data-i18n-en="{{ $achIssuerEn }}" data-i18n-id="{{ $achIssuerId }}">{{ $achIssuerEn }}</p>
 
-                        @if($achievement->description)
-                        <p class="achievement-desc"
-                           @if($achievement->description_id)
-                           data-i18n-en="{{ $achievement->description }}"
-                           data-i18n-id="{{ $achievement->description_id }}"
-                           @endif>{{ $achievement->description }}</p>
+                        @if($achDescEn)
+                        <p class="achievement-desc" data-i18n-en="{{ $achDescEn }}" data-i18n-id="{{ $achDescId }}">{{ $achDescEn }}</p>
                         @endif
 
                         @if($achievement->credential_url)

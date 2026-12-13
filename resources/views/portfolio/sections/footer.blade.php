@@ -47,7 +47,7 @@
                 </div>
 
                 <div class="footer-bottom">
-                    <p class="copyright">&copy; {{ date('Y') }} Raffa Nur Musyaffa. All rights reserved.</p>
+                    <p class="copyright" data-i18n="footer.copyright">&copy; {{ date('Y') }} Raffa Nur Musyaffa. All rights reserved.</p>
                 </div>
             </div>
         </footer>
@@ -62,29 +62,29 @@
 
             <div class="modal-scroll-body">
                 <div class="modal-section mb-4">
-                    <h4 class="modal-sec-title"><i class="fas fa-align-left me-2"></i> Description</h4>
+                    <h4 class="modal-sec-title"><i class="fas fa-align-left me-2"></i> <span data-i18n="projects.modal.description">Description</span></h4>
                     <p id="modal-proj-desc" class="modal-sec-content">Project description goes here...</p>
                 </div>
 
                 <div class="modal-section mb-4 d-none" id="sec-architecture">
-                    <h4 class="modal-sec-title"><i class="fas fa-network-wired me-2"></i> System Architecture</h4>
+                    <h4 class="modal-sec-title"><i class="fas fa-network-wired me-2"></i> <span data-i18n="projects.modal.sysArch">System Architecture</span></h4>
                     <pre class="modal-sec-content text-box-spec" id="modal-proj-arch"></pre>
                 </div>
 
                 <div class="modal-section mb-4 d-none" id="sec-schema">
-                    <h4 class="modal-sec-title"><i class="fas fa-database me-2"></i> Database Schema</h4>
+                    <h4 class="modal-sec-title"><i class="fas fa-database me-2"></i> <span data-i18n="projects.modal.dbSchema">Database Schema</span></h4>
                     <pre class="modal-sec-content text-box-spec" id="modal-proj-schema"></pre>
                 </div>
 
                 <div class="modal-section mb-4 d-none" id="sec-snippet">
-                    <h4 class="modal-sec-title"><i class="fas fa-code me-2"></i> Featured Code Snippet</h4>
+                    <h4 class="modal-sec-title"><i class="fas fa-code me-2"></i> <span data-i18n="projects.modal.codeSnippet">Featured Code Snippet</span></h4>
                     <pre class="modal-sec-content code-box-spec"><code id="modal-proj-snippet"></code></pre>
                 </div>
 
                 <div class="modal-section mb-4 d-none" id="sec-github-link">
-                    <h4 class="modal-sec-title"><i class="fab fa-github me-2"></i> Source Code Repository</h4>
+                    <h4 class="modal-sec-title"><i class="fab fa-github me-2"></i> <span data-i18n="projects.modal.sourceRepo">Source Code Repository</span></h4>
                     <a id="modal-proj-github" href="#" target="_blank" rel="noopener noreferrer" class="project-link-btn github-btn d-inline-flex align-items-center" style="padding: 10px 20px; font-size: 15px;">
-                        <i class="fab fa-github me-2"></i> View on GitHub
+                        <i class="fab fa-github me-2"></i> <span data-i18n="projects.modal.viewGithub">View on GitHub</span>
                     </a>
                 </div>
             </div>

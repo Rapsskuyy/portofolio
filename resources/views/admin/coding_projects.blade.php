@@ -86,6 +86,7 @@
                                         data-title="{{ $project->title }}"
                                         data-title-id="{{ $project->title_id }}"
                                         data-category="{{ $project->category }}"
+                                        data-category-id="{{ $project->category_id }}"
                                         data-type="{{ $project->type ?? 'school' }}"
                                         data-year="{{ $project->year }}"
                                         data-order="{{ $project->order ?? 0 }}"
@@ -96,6 +97,7 @@
                                         data-demo-url="{{ $project->demo_url }}"
                                         data-github-url="{{ $project->github_url }}"
                                         data-arch="{{ $project->architecture_diagram }}"
+                                        data-arch-id="{{ $project->architecture_diagram_id }}"
                                         data-schema="{{ $project->database_schema }}"
                                         data-snippet="{{ $project->code_snippet }}"
                                     >
@@ -141,6 +143,7 @@
         document.getElementById('editCpTitle').value = trigger.dataset.title || '';
         document.getElementById('editCpTitleId').value = trigger.dataset.titleId || '';
         document.getElementById('editCpCategory').value = trigger.dataset.category || 'web';
+        document.getElementById('editCpCategoryId').value = trigger.dataset.categoryId || '';
         document.getElementById('editCpType').value = trigger.dataset.type || 'school';
         document.getElementById('editCpYear').value = trigger.dataset.year || '';
         document.getElementById('editCpOrder').value = trigger.dataset.order ?? '0';
@@ -152,6 +155,7 @@
         document.getElementById('editCpDemoUrl').value = trigger.dataset.demoUrl || '';
         document.getElementById('editCpGithubUrl').value = trigger.dataset.githubUrl || '';
         document.getElementById('editCpArch').value = trigger.dataset.arch || '';
+        document.getElementById('editCpArchId').value = trigger.dataset.archId || '';
         document.getElementById('editCpSchema').value = trigger.dataset.schema || '';
         document.getElementById('editCpSnippet').value = trigger.dataset.snippet || '';
     });

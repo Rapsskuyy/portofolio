@@ -42,17 +42,21 @@ class EducationController extends Controller
     }
 
     /**
-     * @return array{institution: string, degree: string, field_of_study: string, start_year: string, end_year: ?string, description: ?string}
+     * @return array<string, mixed>
      */
     private function validated(Request $request): array
     {
         return $request->validate([
             'institution' => ['required', 'string', 'max:150'],
+            'institution_id' => ['nullable', 'string', 'max:150'],
             'degree' => ['required', 'string', 'max:150'],
+            'degree_id' => ['nullable', 'string', 'max:150'],
             'field_of_study' => ['required', 'string', 'max:150'],
+            'field_of_study_id' => ['nullable', 'string', 'max:150'],
             'start_year' => ['required', 'string', 'max:30'],
             'end_year' => ['nullable', 'string', 'max:30'],
             'description' => ['nullable', 'string', 'max:1000'],
+            'description_id' => ['nullable', 'string', 'max:1000'],
         ]);
     }
 }

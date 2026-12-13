@@ -55,8 +55,17 @@
                 <i class="fas fa-project-diagram"></i> System Architecture
             </div>
             <div class="p-4">
-                <p class="text-secondary small mb-3">Jelaskan alur sistem project ini (Client → Controller → Model → Database → Response).</p>
-                <textarea name="system_architecture" class="form-control" rows="5" placeholder="1. User membuka halaman&#10;2. Request dikirim ke Backend Controller...">{{ old('system_architecture', $detail->system_architecture ?? '') }}</textarea>
+                <p class="text-secondary small mb-3">Jelaskan alur sistem project ini dalam bahasa Inggris &amp; Indonesia (opsional).</p>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">System Architecture (English)</label>
+                        <textarea name="system_architecture" class="form-control" rows="5" placeholder="1. User opens page&#10;2. Request handled by Controller...">{{ old('system_architecture', $detail->system_architecture ?? '') }}</textarea>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">System Architecture (Indonesia - Opsional)</label>
+                        <textarea name="system_architecture_id" class="form-control" rows="5" placeholder="1. User membuka halaman&#10;2. Request dikirim ke Backend Controller...">{{ old('system_architecture_id', $detail->system_architecture_id ?? '') }}</textarea>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -171,8 +180,17 @@
         <div class="card-custom">
             <div class="card-header-dark text-info"><i class="fas fa-cogs me-2"></i>Technical Specs</div>
             <div class="p-4">
-                <p class="text-secondary small mb-3">Info teknis tambahan: server, dependencies khusus, dll.</p>
-                <textarea name="technical_specs" class="form-control" rows="4" placeholder="- PHP 8.2 + Laravel 11&#10;- SQLite / MySQL Database">{{ old('technical_specs', $detail->technical_specs ?? '') }}</textarea>
+                <p class="text-secondary small mb-3">Info teknis tambahan: server, dependencies khusus, dll. (English &amp; Indonesia opsional).</p>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Technical Specs (English)</label>
+                        <textarea name="technical_specs" class="form-control" rows="4" placeholder="- PHP 8.2 + Laravel 12&#10;- PostgreSQL Database">{{ old('technical_specs', $detail->technical_specs ?? '') }}</textarea>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Technical Specs (Indonesia - Opsional)</label>
+                        <textarea name="technical_specs_id" class="form-control" rows="4" placeholder="- PHP 8.2 + Laravel 12&#10;- Basis Data PostgreSQL">{{ old('technical_specs_id', $detail->technical_specs_id ?? '') }}</textarea>
+                    </div>
+                </div>
             </div>
         </div>
 

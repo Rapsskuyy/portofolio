@@ -17,8 +17,8 @@
 @section('content')
     <div class="admin-page-header mb-4">
         <div>
-            <h3 class="fw-bold mb-1">Manajemen Blog & Artikel</h3>
-            <p class="text-secondary small mb-0">Tulis artikel teknis dan pengumuman untuk ditampilkan di portfolio.</p>
+            <h3 class="fw-bold mb-1">Manajemen Blog &amp; Artikel</h3>
+            <p class="text-secondary small mb-0">Tulis artikel teknis bilingual (English &amp; Indonesia) untuk ditampilkan di halaman Connect.</p>
         </div>
         <button class="btn btn-primary px-3 py-2 rounded-3" data-bs-toggle="modal" data-bs-target="#addModal" style="background: var(--primary); border: none;">
             <i class="fas fa-plus me-2"></i> Tulis Artikel Baru
@@ -50,9 +50,10 @@
                         <tr>
                             <td class="admin-table-primary" data-label="Judul">
                                 <div class="fw-bold">{{ $post->title }}</div>
+                                @if($post->title_id)<div class="text-info small">{{ $post->title_id }}</div>@endif
                                 <div class="text-secondary small text-truncate" style="max-width: 250px;">{{ $post->excerpt }}</div>
                             </td>
-                            <td data-label="Kategori"><span class="badge bg-indigo text-indigo bg-opacity-20 border border-indigo px-2 py-1 rounded-2" style="background: rgba(99,102,241,0.15); color: #a5b4fc;">{{ $post->category ?? 'Umum' }}</span></td>
+                            <td data-label="Kategori"><span class="badge bg-indigo text-indigo bg-opacity-20 border border-indigo px-2 py-1 rounded-2" style="background: rgba(99,102,241,0.15); color: #a5b4fc;">{{ $post->category ?? 'General' }}</span></td>
                             <td data-label="Status">
                                 @if($post->is_published)
                                     <span class="badge bg-success bg-opacity-20 text-success border border-success border-opacity-30 px-2 py-1 rounded-2">Published</span>
@@ -66,13 +67,16 @@
                                 <div class="admin-row-actions">
                                     <button
                                         type="button"
-                                        class="btn btn-sm btn-outline-light rounded-2 me-1"
+                                        class="btn btn-sm btn-outline-light rounded-2"
                                         data-bs-toggle="modal"
                                         data-bs-target="#editPostModal"
                                         data-action="{{ route('admin.posts.update', $post->id) }}"
                                         data-title="{{ $post->title }}"
+                                        data-title-id="{{ $post->title_id }}"
                                         data-category="{{ $post->category }}"
+                                        data-category-id="{{ $post->category_id }}"
                                         data-content="{{ $post->content }}"
+                                        data-content-id="{{ $post->content_id }}"
                                         data-published="{{ $post->is_published ? '1' : '0' }}"
                                     >
                                         <i class="fas fa-edit me-1"></i> Edit
@@ -104,85 +108,7 @@
         @endif
     </div>
 
-    <div class="modal fade" id="editPostModal" tabindex="-1" aria-labelledby="editPostLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
-            <div class="modal-content modal-content-dark">
-                <div class="modal-header modal-header-dark">
-                    <h2 class="modal-title h5 fw-bold" id="editPostLabel">Edit Artikel</h2>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup form edit artikel"></button>
-                </div>
-                <form id="editPostForm" method="POST" class="d-flex flex-column flex-grow-1 overflow-hidden" style="min-height: 0;">
-                    @csrf @method('PUT')
-                    <div class="modal-body p-4" style="overflow-y: auto; max-height: calc(100dvh - 12rem);">
-                        <div class="row g-3">
-                            <div class="col-md-8">
-                                <label for="editPostTitle" class="form-label">Judul Artikel</label>
-                                <input type="text" name="title" id="editPostTitle" class="form-control" required>
-                            </div>
-                            <div class="col-md-4">
-                                <label for="editPostCategory" class="form-label">Kategori</label>
-                                <input type="text" name="category" id="editPostCategory" class="form-control">
-                            </div>
-                            <div class="col-12">
-                                <label for="editPostContent" class="form-label">Konten Artikel</label>
-                                <textarea name="content" id="editPostContent" class="form-control summernote-lazy" rows="8" required></textarea>
-                            </div>
-                            <div class="col-12">
-                                <div class="form-check form-switch mt-2">
-                                    <input class="form-check-input" type="checkbox" name="is_published" value="1" id="editPostPublished">
-                                    <label class="form-check-label" for="editPostPublished">Publikasikan Langsung</label>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="modal-footer modal-footer-dark flex-shrink-0">
-                        <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Batal</button>
-                        <button type="submit" class="btn btn-primary px-4">Simpan Perubahan</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-
-    <div class="modal fade" id="addModal" tabindex="-1" aria-labelledby="addPostLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
-            <div class="modal-content modal-content-dark">
-                <div class="modal-header modal-header-dark">
-                    <h2 class="modal-title h5 fw-bold" id="addPostLabel">Tulis Artikel Baru</h2>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup form tambah artikel"></button>
-                </div>
-                <form action="{{ route('admin.posts.store') }}" method="POST" class="d-flex flex-column flex-grow-1 overflow-hidden" style="min-height: 0;">
-                    @csrf
-                    <div class="modal-body p-4" style="overflow-y: auto; max-height: calc(100dvh - 12rem);">
-                        <div class="row g-3">
-                            <div class="col-md-8">
-                                <label class="form-label">Judul Artikel</label>
-                                <input type="text" name="title" class="form-control" placeholder="Judul artikel..." required>
-                            </div>
-                            <div class="col-md-4">
-                                <label class="form-label">Kategori</label>
-                                <input type="text" name="category" class="form-control" placeholder="Laravel / Backend / Tips">
-                            </div>
-                            <div class="col-12">
-                                <label class="form-label">Konten Artikel</label>
-                                <textarea name="content" id="addPostContent" class="form-control summernote-lazy" rows="8" required></textarea>
-                            </div>
-                            <div class="col-12">
-                                <div class="form-check form-switch mt-2">
-                                    <input class="form-check-input" type="checkbox" name="is_published" value="1" id="publishCheckAdd" checked>
-                                    <label class="form-check-label" for="publishCheckAdd">Publikasikan Langsung</label>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="modal-footer modal-footer-dark flex-shrink-0">
-                        <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Batal</button>
-                        <button type="submit" class="btn btn-primary px-4">Simpan Artikel</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
+    @include('admin.partials.post_modals')
 @endsection
 
 @push('scripts')
@@ -191,15 +117,15 @@
 <script>
     document.addEventListener('DOMContentLoaded', function () {
         function ensureEditor(textarea) {
-            if (typeof window.jQuery === 'undefined' || typeof window.jQuery.fn.summernote !== 'function') {
+            if (!textarea || typeof window.jQuery === 'undefined' || typeof window.jQuery.fn.summernote !== 'function') {
                 return false;
             }
             const $el = window.jQuery(textarea);
             if (!$el.data('summernote')) {
                 $el.summernote({
-                    placeholder: 'Tulis isi artikel lengkap di sini...',
+                    placeholder: 'Tulis isi artikel di sini...',
                     tabsize: 2,
-                    height: 200
+                    height: 180
                 });
             }
             return true;
@@ -208,6 +134,7 @@
         const addModal = document.getElementById('addModal');
         addModal?.addEventListener('shown.bs.modal', function () {
             ensureEditor(document.getElementById('addPostContent'));
+            ensureEditor(document.getElementById('addPostContentId'));
         });
 
         const editModal = document.getElementById('editPostModal');
@@ -216,23 +143,35 @@
             if (!trigger) return;
 
             const content = trigger.dataset.content || '';
+            const contentId = trigger.dataset.contentId || '';
             document.getElementById('editPostForm').action = trigger.dataset.action || '';
             document.getElementById('editPostLabel').textContent = 'Edit Artikel: ' + (trigger.dataset.title || '');
             document.getElementById('editPostTitle').value = trigger.dataset.title || '';
+            document.getElementById('editPostTitleId').value = trigger.dataset.titleId || '';
             document.getElementById('editPostCategory').value = trigger.dataset.category || '';
+            document.getElementById('editPostCategoryId').value = trigger.dataset.categoryId || '';
             document.getElementById('editPostPublished').checked = trigger.dataset.published === '1';
 
             const textarea = document.getElementById('editPostContent');
+            const textareaId = document.getElementById('editPostContentId');
             textarea.value = content;
+            textareaId.value = contentId;
             if (typeof window.jQuery !== 'undefined' && window.jQuery(textarea).data('summernote')) {
                 window.jQuery(textarea).summernote('code', content);
+            }
+            if (typeof window.jQuery !== 'undefined' && window.jQuery(textareaId).data('summernote')) {
+                window.jQuery(textareaId).summernote('code', contentId);
             }
         });
 
         editModal?.addEventListener('shown.bs.modal', function () {
             const textarea = document.getElementById('editPostContent');
+            const textareaId = document.getElementById('editPostContentId');
             if (ensureEditor(textarea)) {
                 window.jQuery(textarea).summernote('code', textarea.value);
+            }
+            if (ensureEditor(textareaId)) {
+                window.jQuery(textareaId).summernote('code', textareaId.value);
             }
         });
     });

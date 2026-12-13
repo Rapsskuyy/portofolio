@@ -41,13 +41,18 @@ class SkillController extends Controller
         return redirect()->route('admin.skills.index')->with('success', $this->publisher->markUnpublished());
     }
 
-    /** @return array{name: string, type: string, proficiency: int} */
+    /** @return array{name: string, name_id: ?string, type: string, proficiency: int} */
     private function validated(Request $request): array
     {
-        return $request->validate([
+        $validated = $request->validate([
             'name' => 'required|string|max:100',
+            'name_id' => 'nullable|string|max:100',
             'type' => 'required|in:soft,hard',
-            'proficiency' => 'required|integer|min:0|max:100',
+            'proficiency' => 'nullable|integer|min:0|max:100',
         ]);
+
+        $validated['proficiency'] = (int) ($validated['proficiency'] ?? 100);
+
+        return $validated;
     }
 }

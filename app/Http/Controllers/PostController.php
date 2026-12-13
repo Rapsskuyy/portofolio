@@ -26,8 +26,11 @@ class PostController extends Controller
     {
         $validated = $request->validate([
             'title' => 'required|string|max:200',
+            'title_id' => 'nullable|string|max:200',
             'content' => 'required|string',
+            'content_id' => 'nullable|string',
             'category' => 'nullable|string|max:100',
+            'category_id' => 'nullable|string|max:100',
             'is_published' => 'nullable|boolean',
         ]);
 
@@ -45,8 +48,11 @@ class PostController extends Controller
     {
         $validated = $request->validate([
             'title' => 'required|string|max:200',
+            'title_id' => 'nullable|string|max:200',
             'content' => 'required|string',
+            'content_id' => 'nullable|string',
             'category' => 'nullable|string|max:100',
+            'category_id' => 'nullable|string|max:100',
             'is_published' => 'nullable|boolean',
         ]);
 

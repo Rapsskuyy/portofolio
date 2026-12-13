@@ -8,51 +8,33 @@
                 <p class="section-subtitle" data-i18n="projects.subtitle">Applied portfolio showcasing Backend Systems, Fullstack Web Applications, Mobile Tools, and 3D Modeling from Grade 10 to Present</p>
 
                 <div class="projects-grid" id="projectsGrid">
-                    @php
-                        $projectTranslationKeys = [
-                            'System E-vote' => 'evote',
-                            '3D Classroom Environment' => 'classroom3d',
-                            '3D Fantasy Sword Asset' => 'sword3d',
-                            'Portfolio UI/UX Concept' => 'portoUi',
-                            'Course Platform UI/UX - PT Komari' => 'komariUi',
-                            "McDonald's Landing Page Clone" => 'mcdClone',
-                            'SMKN 1 Depok School Canteen App' => 'canteenApp',
-                            'Wandek Airlines Ticketing System' => 'wandekAirlines',
-                            'PT Komari Online Learning Portal' => 'komariPortal',
-                            'Sarpras School Asset Borrowing System' => 'sarpras',
-                            'Notes Management RESTful API' => 'notesApi',
-                            'Interactive Laravel AI Chatbot' => 'chatbot',
-                            'Student Academic Assessment & CRUD System' => 'assessmentCrud',
-                        ];
-                    @endphp
                     @forelse($codingProjects as $codingProject)
                     @php
-                        $normalizedProjectTitle = str_replace("\u{2014}", '-', $codingProject->title);
-                        $normalizedProjectTitle = str_replace(' - ', ' - ', preg_replace('/\s*-\s*/', ' - ', $normalizedProjectTitle));
-                        $projectTranslationKey = $projectTranslationKeys[$normalizedProjectTitle] ?? $projectTranslationKeys[$codingProject->title] ?? null;
+                        $cpTitleEn = $codingProject->title;
+                        $cpTitleId = $codingProject->title_id ?: $codingProject->title;
+                        $cpDescEn = $codingProject->description;
+                        $cpDescId = $codingProject->description_id ?: $codingProject->description;
+                        $cpCatEn = ucfirst((string) $codingProject->category);
+                        $cpCatId = $codingProject->category_id ? ucfirst((string) $codingProject->category_id) : $cpCatEn;
+                        $cpArchEn = (string) $codingProject->architecture_diagram;
+                        $cpArchId = $codingProject->architecture_diagram_id ?: $cpArchEn;
                     @endphp
                     <article class="project-card-new"
-                         data-title="{{ $codingProject->title }}"
-                         @if($codingProject->title_id)
-                         data-title-en="{{ $codingProject->title }}"
-                         data-title-id="{{ $codingProject->title_id }}"
-                         @endif
-                         data-desc="{{ $codingProject->description }}"
-                         @if($codingProject->description_id)
-                         data-desc-en="{{ $codingProject->description }}"
-                         data-desc-id="{{ $codingProject->description_id }}"
-                         @endif
-                         @if($projectTranslationKey)
-                         data-i18n-title-key="projects.items.{{ $projectTranslationKey }}.title"
-                         data-i18n-desc-key="projects.items.{{ $projectTranslationKey }}.desc"
-                         @endif
+                         data-title="{{ $cpTitleEn }}"
+                         data-title-en="{{ $cpTitleEn }}"
+                         data-title-id="{{ $cpTitleId }}"
+                         data-desc="{{ $cpDescEn }}"
+                         data-desc-en="{{ $cpDescEn }}"
+                         data-desc-id="{{ $cpDescId }}"
                          data-tech="{{ is_array($codingProject->technologies) ? implode(',', $codingProject->technologies) : '' }}"
-                         data-arch="{{ $codingProject->architecture_diagram }}"
+                         data-arch="{{ $cpArchEn }}"
+                         data-arch-en="{{ $cpArchEn }}"
+                         data-arch-id="{{ $cpArchId }}"
                          data-schema="{{ $codingProject->database_schema }}"
                          data-snippet="{{ $codingProject->code_snippet }}"
                          data-github="{{ $codingProject->github_url }}">
                         <div class="project-image-container">
-                            <img src="{{ $codingProject->formatted_image_url }}" alt="{{ $codingProject->title }}" class="project-img" loading="lazy" decoding="async">
+                            <img src="{{ $codingProject->formatted_image_url }}" alt="{{ $cpTitleEn }}" class="project-img" loading="lazy" decoding="async">
                             @if($codingProject->year)
                             <div class="project-year-badge">{{ $codingProject->year }}</div>
                             @endif
@@ -60,25 +42,13 @@
 
                         <div class="project-content-new">
                             <div class="project-header-new">
-                                <h3 class="project-title-new"
-                                    @if($codingProject->title_id)
-                                    data-i18n-en="{{ $codingProject->title }}"
-                                    data-i18n-id="{{ $codingProject->title_id }}"
-                                    @elseif($projectTranslationKey)
-                                    data-i18n="projects.items.{{ $projectTranslationKey }}.title"
-                                    @endif>{{ $codingProject->title }}</h3>
+                                <h3 class="project-title-new" data-i18n-en="{{ $cpTitleEn }}" data-i18n-id="{{ $cpTitleId }}">{{ $cpTitleEn }}</h3>
                                 @if($codingProject->category)
-                                <span class="project-category">{{ ucfirst($codingProject->category) }}</span>
+                                <span class="project-category" data-i18n-en="{{ $cpCatEn }}" data-i18n-id="{{ $cpCatId }}">{{ $cpCatEn }}</span>
                                 @endif
                             </div>
 
-                            <p class="project-description-new"
-                               @if($codingProject->description_id)
-                               data-i18n-en="{{ $codingProject->description }}"
-                               data-i18n-id="{{ $codingProject->description_id }}"
-                               @elseif($projectTranslationKey)
-                               data-i18n="projects.items.{{ $projectTranslationKey }}.desc"
-                               @endif>{{ $codingProject->description }}</p>
+                            <p class="project-description-new" data-i18n-en="{{ $cpDescEn }}" data-i18n-id="{{ $cpDescId }}">{{ $cpDescEn }}</p>
 
                             @if($codingProject->technologies && count($codingProject->getTechnologiesArray()) > 0)
                             <div class="project-tech-stack">
@@ -89,12 +59,12 @@
                             @endif
 
                             <div class="project-links-new">
-                                <button type="button" class="project-link-btn detail-btn project-card-open" data-project-modal-trigger aria-label="Open project summary for {{ $codingProject->title }}">
+                                <button type="button" class="project-link-btn detail-btn project-card-open" data-project-modal-trigger aria-label="Open project summary for {{ $cpTitleEn }}">
                                     <i class="fas fa-eye" aria-hidden="true"></i> <span data-i18n="projects.quickView">Quick View</span>
                                 </button>
                                 @if($codingProject->demo_url)
                                 <a href="{{ $codingProject->demo_url }}" target="_blank" rel="noopener noreferrer" class="project-link-btn demo-btn">
-                                    <i class="fas fa-external-link-alt"></i> Live Demo
+                                    <i class="fas fa-external-link-alt"></i> <span data-i18n="projects.liveDemo">Live Demo</span>
                                 </a>
                                 @endif
                                 @if($codingProject->github_url)
@@ -104,7 +74,7 @@
                                 @endif
                                 @if($codingProject->projectDetail)
                                 <button type="button" class="project-link-btn detail-btn" data-project-detail-trigger="{{ $codingProject->id }}">
-                                    <i class="fas fa-layer-group"></i> View Details
+                                    <i class="fas fa-layer-group"></i> <span data-i18n="projects.viewDetails">View Details</span>
                                 </button>
                                 @endif
                             </div>
@@ -113,7 +83,7 @@
                     @empty
                     <div class="empty-projects">
                         <i class="fas fa-code fa-4x"></i>
-                        <p>No projects uploaded yet.</p>
+                        <p data-i18n="projects.empty">No projects uploaded yet.</p>
                     </div>
                     @endforelse
                 </div>

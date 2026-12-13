@@ -10,6 +10,7 @@ class Achievement extends Model
         'title',
         'title_id',
         'issuer',
+        'issuer_id',
         'category',
         'issued_date',
         'description',

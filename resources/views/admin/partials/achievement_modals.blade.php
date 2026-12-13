@@ -18,11 +18,15 @@
                                 <label for="editAchTitleId" class="form-label">Judul (Indonesia - Opsional)</label>
                                 <input type="text" name="title_id" id="editAchTitleId" class="form-control">
                             </div>
-                            <div class="col-md-5">
-                                <label for="editAchIssuer" class="form-label">Penerbit / Instansi</label>
+                            <div class="col-md-6">
+                                <label for="editAchIssuer" class="form-label">Penerbit / Instansi (English)</label>
                                 <input type="text" name="issuer" id="editAchIssuer" class="form-control" required>
                             </div>
-                            <div class="col-md-3">
+                            <div class="col-md-6">
+                                <label for="editAchIssuerId" class="form-label">Penerbit / Instansi (Indonesia - Opsional)</label>
+                                <input type="text" name="issuer_id" id="editAchIssuerId" class="form-control" placeholder="Kosongkan jika sama...">
+                            </div>
+                            <div class="col-md-4">
                                 <label for="editAchCategory" class="form-label">Kategori</label>
                                 <select name="category" id="editAchCategory" class="form-select bg-dark text-white border-secondary">
                                     <option value="olympiad">Olimpiade</option>
@@ -31,11 +35,11 @@
                                     <option value="certification">Sertifikasi Lainnya</option>
                                 </select>
                             </div>
-                            <div class="col-md-2">
+                            <div class="col-md-4">
                                 <label for="editAchDate" class="form-label">Tahun/Tgl</label>
                                 <input type="text" name="issued_date" id="editAchDate" class="form-control" placeholder="2025">
                             </div>
-                            <div class="col-md-2">
+                            <div class="col-md-4">
                                 <label for="editAchOrder" class="form-label">Urutan</label>
                                 <input type="number" name="order" id="editAchOrder" class="form-control" min="0" value="0">
                             </div>
@@ -87,11 +91,15 @@
                                 <label class="form-label">Judul (Indonesia - Opsional)</label>
                                 <input type="text" name="title_id" class="form-control" placeholder="cth: Sertifikat Selesai Magang">
                             </div>
-                            <div class="col-md-5">
-                                <label class="form-label">Penerbit / Instansi</label>
+                            <div class="col-md-6">
+                                <label class="form-label">Penerbit / Instansi (English)</label>
                                 <input type="text" name="issuer" class="form-control" placeholder="e.g. PT INDI Technology / SMKN 1 Depok" required>
                             </div>
-                            <div class="col-md-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Penerbit / Instansi (Indonesia - Opsional)</label>
+                                <input type="text" name="issuer_id" class="form-control" placeholder="Kosongkan jika sama...">
+                            </div>
+                            <div class="col-md-4">
                                 <label class="form-label">Kategori</label>
                                 <select name="category" class="form-select bg-dark text-white border-secondary">
                                     <option value="olympiad">Olimpiade</option>
@@ -100,11 +108,11 @@
                                     <option value="certification" selected>Sertifikasi Lainnya</option>
                                 </select>
                             </div>
-                            <div class="col-md-2">
+                            <div class="col-md-4">
                                 <label class="form-label">Tahun/Tgl</label>
                                 <input type="text" name="issued_date" class="form-control" placeholder="2025">
                             </div>
-                            <div class="col-md-2">
+                            <div class="col-md-4">
                                 <label class="form-label">Urutan</label>
                                 <input type="number" name="order" class="form-control" min="0" value="0">
                             </div>

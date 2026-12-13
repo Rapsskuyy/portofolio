@@ -110,23 +110,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 3400);
     }
 
-    const progressObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            const bar = entry.target;
-            const percent = Math.min(100, Math.max(0, Number(bar.getAttribute('data-percent')) || 0));
-            bar.style.width = prefersReducedMotion() ? `${percent}%` : '0%';
-            if (!prefersReducedMotion()) {
-                window.requestAnimationFrame(() => { bar.style.width = `${percent}%`; });
-            }
-            progressObserver.unobserve(bar);
-        });
-    }, { threshold: 0.3 });
-    document.querySelectorAll('.skill-bar-fill').forEach((bar) => {
-        bar.style.width = '0%';
-        progressObserver.observe(bar);
-    });
-
     const track = document.querySelector('.testimonials-track');
     document.querySelector('.prev-btn')?.addEventListener('click', () => track?.scrollBy({ left: -530, behavior: prefersReducedMotion() ? 'auto' : 'smooth' }));
     document.querySelector('.next-btn')?.addEventListener('click', () => track?.scrollBy({ left: 530, behavior: prefersReducedMotion() ? 'auto' : 'smooth' }));
@@ -546,7 +529,7 @@ function openProjectDetails(card, trigger) {
     }
     [['arch', 'sec-architecture', 'modal-proj-arch'], ['schema', 'sec-schema', 'modal-proj-schema'], ['snippet', 'sec-snippet', 'modal-proj-snippet']]
         .forEach(([dataName, sectionId, contentId]) => {
-            const value = getData(dataName);
+            const value = (dataName === 'arch' ? getData(`arch-${currentLanguage}`) : '') || getData(dataName);
             document.getElementById(sectionId)?.classList.toggle('d-none', !value.trim());
             setText(contentId, value);
         });
@@ -570,7 +553,8 @@ function initExpandableSections() {
             desktopLimit: 9,
             tabletLimit: 2,
             mobileLimit: 2,
-            itemLabel: 'Foto'
+            itemLabelEn: 'Photos',
+            itemLabelId: 'Foto'
         },
         {
             sectionId: 'projects',
@@ -582,7 +566,8 @@ function initExpandableSections() {
             desktopLimit: 3,
             tabletLimit: 2,
             mobileLimit: 2,
-            itemLabel: 'Proyek'
+            itemLabelEn: 'Projects',
+            itemLabelId: 'Proyek'
         }
     ];
 
@@ -630,10 +615,12 @@ function initExpandableSections() {
             }
 
             controls.classList.remove('d-none');
+            const isId = (window.portfolioI18n?.language || document.documentElement.lang || 'en') === 'id';
+            const itemLabel = isId ? config.itemLabelId : config.itemLabelEn;
 
             if (isExpanded) {
                 button.setAttribute('aria-expanded', 'true');
-                if (textSpan) textSpan.textContent = 'Tampilkan Lebih Sedikit';
+                if (textSpan) textSpan.textContent = isId ? 'Tampilkan Lebih Sedikit' : 'Show Less';
                 if (badge) {
                     badge.textContent = '';
                     badge.classList.add('d-none');
@@ -653,9 +640,9 @@ function initExpandableSections() {
                 });
             } else {
                 button.setAttribute('aria-expanded', 'false');
-                if (textSpan) textSpan.textContent = 'Lihat Selengkapnya';
+                if (textSpan) textSpan.textContent = isId ? 'Lihat Selengkapnya' : 'View More';
                 if (badge) {
-                    badge.textContent = `+${hiddenCount} ${config.itemLabel}`;
+                    badge.textContent = `+${hiddenCount} ${itemLabel}`;
                     badge.classList.remove('d-none');
                 }
 
@@ -688,9 +675,17 @@ function initExpandableSections() {
         window.addEventListener('resize', () => {
             clearTimeout(resizeTimer);
             resizeTimer = setTimeout(() => {
-                applyVisibility(false);
+                window.addEventListener('portfolio:language-changed', () => {
+            applyVisibility(false);
+        });
+
+        applyVisibility(false);
             }, 150);
         }, { passive: true });
+
+        window.addEventListener('portfolio:language-changed', () => {
+            applyVisibility(false);
+        });
 
         applyVisibility(false);
     });

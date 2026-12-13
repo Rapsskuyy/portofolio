@@ -19,10 +19,14 @@
                                 <input type="text" name="title_id" id="editCpTitleId" class="form-control" placeholder="Kosongkan jika judul sama...">
                             </div>
                             <div class="col-md-3">
-                                <label for="editCpCategory" class="form-label">Kategori</label>
+                                <label for="editCpCategory" class="form-label">Kategori (EN)</label>
                                 <input type="text" name="category" id="editCpCategory" class="form-control" required>
                             </div>
                             <div class="col-md-3">
+                                <label for="editCpCategoryId" class="form-label">Kategori (ID - Opsional)</label>
+                                <input type="text" name="category_id" id="editCpCategoryId" class="form-control" placeholder="cth: Desain / Model 3D">
+                            </div>
+                            <div class="col-md-2">
                                 <label for="editCpType" class="form-label">Tipe</label>
                                 <select name="type" id="editCpType" class="form-select bg-dark text-white border-secondary">
                                     <option value="school">School</option>
@@ -30,11 +34,11 @@
                                     <option value="personal">Personal</option>
                                 </select>
                             </div>
-                            <div class="col-md-3">
+                            <div class="col-md-2">
                                 <label for="editCpYear" class="form-label">Tahun</label>
                                 <input type="number" name="year" id="editCpYear" class="form-control">
                             </div>
-                            <div class="col-md-3">
+                            <div class="col-md-2">
                                 <label for="editCpOrder" class="form-label">Urutan</label>
                                 <input type="number" name="order" id="editCpOrder" class="form-control" min="0" value="0">
                             </div>
@@ -69,9 +73,13 @@
                             </div>
                             <div class="col-12"><hr class="my-2 border-secondary"></div>
                             <div class="col-12"><h3 class="h6 fw-bold text-indigo"><i class="fas fa-code me-2" aria-hidden="true"></i>Spesifikasi Teknis Backend</h3></div>
-                            <div class="col-12">
-                                <label for="editCpArch" class="form-label">System Architecture</label>
+                            <div class="col-md-6">
+                                <label for="editCpArch" class="form-label">System Architecture (English)</label>
                                 <textarea name="architecture_diagram" id="editCpArch" class="form-control" rows="3"></textarea>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="editCpArchId" class="form-label">System Architecture (Indonesia - Opsional)</label>
+                                <textarea name="architecture_diagram_id" id="editCpArchId" class="form-control" rows="3"></textarea>
                             </div>
                             <div class="col-12">
                                 <label for="editCpSchema" class="form-label">Database Schema</label>
@@ -112,10 +120,14 @@
                                 <input type="text" name="title_id" class="form-control" placeholder="Kosongkan jika judul sama...">
                             </div>
                             <div class="col-md-3">
-                                <label class="form-label">Kategori</label>
+                                <label class="form-label">Kategori (EN)</label>
                                 <input type="text" name="category" class="form-control" value="web" required>
                             </div>
                             <div class="col-md-3">
+                                <label class="form-label">Kategori (ID - Opsional)</label>
+                                <input type="text" name="category_id" class="form-control" placeholder="cth: Desain / Model 3D">
+                            </div>
+                            <div class="col-md-2">
                                 <label class="form-label">Tipe</label>
                                 <select name="type" class="form-select bg-dark text-white border-secondary">
                                     <option value="school" selected>School</option>
@@ -123,11 +135,11 @@
                                     <option value="personal">Personal</option>
                                 </select>
                             </div>
-                            <div class="col-md-3">
+                            <div class="col-md-2">
                                 <label class="form-label">Tahun</label>
                                 <input type="number" name="year" class="form-control" value="{{ date('Y') }}">
                             </div>
-                            <div class="col-md-3">
+                            <div class="col-md-2">
                                 <label class="form-label">Urutan</label>
                                 <input type="number" name="order" class="form-control" min="0" value="0">
                             </div>
@@ -162,9 +174,13 @@
                             </div>
                             <div class="col-12"><hr class="my-2 border-secondary"></div>
                             <div class="col-12"><h6 class="fw-bold text-indigo"><i class="fas fa-code me-2"></i>Spesifikasi Teknis Backend</h6></div>
-                            <div class="col-12">
-                                <label class="form-label">System Architecture</label>
-                                <textarea name="architecture_diagram" class="form-control" rows="3" placeholder="Perancangan arsitektur microservice/monolith..."></textarea>
+                            <div class="col-md-6">
+                                <label class="form-label">System Architecture (English)</label>
+                                <textarea name="architecture_diagram" class="form-control" rows="3" placeholder="Client -> Controller -> Model -> DB..."></textarea>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">System Architecture (Indonesia - Opsional)</label>
+                                <textarea name="architecture_diagram_id" class="form-control" rows="3" placeholder="Perancangan arsitektur sistem..."></textarea>
                             </div>
                             <div class="col-12">
                                 <label class="form-label">Database Schema</label>

@@ -28,9 +28,11 @@ class ProjectDetailController extends Controller
     {
         $validated = $request->validate([
             'system_architecture' => 'nullable|string',
+            'system_architecture_id' => 'nullable|string',
             'database_schema' => 'nullable|array',
             'code_snippets' => 'nullable|array',
             'technical_specs' => 'nullable|string',
+            'technical_specs_id' => 'nullable|string',
         ]);
 
         $detail = $codingProject->projectDetail()->updateOrCreate(
