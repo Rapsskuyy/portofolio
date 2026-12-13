@@ -978,41 +978,68 @@ html {
 
 .skills-panels {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 32px;
-    align-items: start;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    align-items: stretch;
 }
 
 .skills-panel {
-    background: rgba(21, 28, 46, 0.7);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 20px;
-    padding: 36px 32px;
-}
-
-.skills-panel--soft {
-    border-top: 3px solid #a855f7;
-}
-
-.skills-panel--hard {
-    border-top: 3px solid var(--primary);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: var(--dark-light);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    border-radius: 16px;
+    padding: 32px;
 }
 
 .skills-panel-header {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
+    justify-content: space-between;
     gap: 16px;
-    margin-bottom: 32px;
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
 }
 
-.skills-panel-header > i {
-    font-size: 28px;
-    margin-top: 2px;
+.skills-panel-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.skills-panel-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: rgba(79, 70, 229, 0.16);
+    border: 1px solid rgba(129, 140, 248, 0.28);
+    color: #a5b4fc;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
     flex-shrink: 0;
 }
 
-.skills-panel--soft .skills-panel-header > i { color: #a855f7; }
-.skills-panel--hard .skills-panel-header > i { color: var(--primary); }
+.skills-panel-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    color: var(--gray);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
 
 .skills-panel-title {
     font-size: 20px;
@@ -5299,36 +5326,66 @@ a.contact-item:hover {
 
 .skills-list--clean {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
     padding: 0;
     margin: 0;
     list-style: none;
+    flex: 1;
+    align-content: start;
 }
 
 .skill-list-item {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 12px 16px;
-    background: rgba(15, 23, 42, 0.72);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 12px;
+    gap: 12px;
+    min-height: 48px;
+    padding: 10px 14px;
+    background: rgba(15, 23, 42, 0.68);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    border-radius: 10px;
     color: var(--white);
     font-size: 14px;
-    font-weight: 600;
-    transition: border-color 0.2s ease, transform 0.2s ease;
+    font-weight: 500;
+    line-height: 1.3;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.skill-list-item:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
 }
 
 .skill-list-item:hover {
     border-color: rgba(129, 140, 248, 0.45);
-    transform: translateY(-2px);
+    background: rgba(15, 23, 42, 0.92);
 }
 
-.skill-item-bullet {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--primary);
+.skill-item-index {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: rgba(79, 70, 229, 0.16);
+    border: 1px solid rgba(129, 140, 248, 0.24);
+    color: #a5b4fc;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     flex-shrink: 0;
+}
+
+.skill-empty {
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 520px) {
+    .skills-list--clean {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .skill-list-item:last-child:nth-child(odd) {
+        grid-column: auto;
+    }
 }

@@ -8,16 +8,21 @@
                 <div class="skills-panels">
                     <div class="skills-panel skills-panel--soft">
                         <div class="skills-panel-header">
-                            <i class="fas fa-user-tie" aria-hidden="true"></i>
-                            <div>
-                                <h3 class="skills-panel-title" data-i18n="skills.softTitle">Soft Skills &amp; Leadership</h3>
-                                <p class="skills-panel-sub" data-i18n="skills.softSub">Interpersonal &amp; organizational competencies</p>
+                            <div class="skills-panel-heading">
+                                <span class="skills-panel-icon" aria-hidden="true">
+                                    <i class="fas fa-user-tie"></i>
+                                </span>
+                                <div>
+                                    <h3 class="skills-panel-title" data-i18n="skills.softTitle">Soft Skills &amp; Leadership</h3>
+                                    <p class="skills-panel-sub" data-i18n="skills.softSub">Interpersonal &amp; organizational competencies</p>
+                                </div>
                             </div>
+                            <span class="skills-panel-count" aria-hidden="true">{{ str_pad((string) count($softSkills), 2, '0', STR_PAD_LEFT) }}</span>
                         </div>
                         <ul class="skills-list skills-list--clean" role="list">
                             @forelse($softSkills as $skill)
                             <li class="skill-list-item">
-                                <span class="skill-item-bullet" aria-hidden="true"></span>
+                                <span class="skill-item-index" aria-hidden="true">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
                                 <span class="skill-row-name" data-i18n-en="{{ $skill->name }}" data-i18n-id="{{ $skill->name_id ?: $skill->name }}">{{ $skill->name }}</span>
                             </li>
                             @empty
@@ -28,16 +33,21 @@
 
                     <div class="skills-panel skills-panel--hard">
                         <div class="skills-panel-header">
-                            <i class="fas fa-code" aria-hidden="true"></i>
-                            <div>
-                                <h3 class="skills-panel-title" data-i18n="skills.hardTitle">Technical &amp; Engineering Stack</h3>
-                                <p class="skills-panel-sub" data-i18n="skills.hardSub">Languages, frameworks &amp; tools</p>
+                            <div class="skills-panel-heading">
+                                <span class="skills-panel-icon" aria-hidden="true">
+                                    <i class="fas fa-code"></i>
+                                </span>
+                                <div>
+                                    <h3 class="skills-panel-title" data-i18n="skills.hardTitle">Technical &amp; Engineering Stack</h3>
+                                    <p class="skills-panel-sub" data-i18n="skills.hardSub">Languages, frameworks &amp; tools</p>
+                                </div>
                             </div>
+                            <span class="skills-panel-count" aria-hidden="true">{{ str_pad((string) count($hardSkills), 2, '0', STR_PAD_LEFT) }}</span>
                         </div>
                         <ul class="skills-list skills-list--clean" role="list">
                             @forelse($hardSkills as $skill)
                             <li class="skill-list-item">
-                                <span class="skill-item-bullet" aria-hidden="true"></span>
+                                <span class="skill-item-index" aria-hidden="true">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
                                 <span class="skill-row-name" data-i18n-en="{{ $skill->name }}" data-i18n-id="{{ $skill->name_id ?: $skill->name }}">{{ $skill->name }}</span>
                             </li>
                             @empty
