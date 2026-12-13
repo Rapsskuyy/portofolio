@@ -3,7 +3,7 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "build": "vite build",
+        "build": "vite build && npx esbuild public/css/portfolio.css --minify --outfile=public/css/portfolio.min.css && npx esbuild public/js/portfolio.js --minify --outfile=public/js/portfolio.min.js",
         "dev": "vite"
     },
     "devDependencies": {

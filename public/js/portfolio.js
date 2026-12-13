@@ -48,14 +48,27 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    let sectionOffsets = [];
+    let docHeight = 0;
+    let viewportHeight = window.innerHeight;
+
+    function measureLayout() {
+        viewportHeight = window.innerHeight;
+        docHeight = document.documentElement.scrollHeight;
+        sectionOffsets = Array.from(sections).map((section) => ({
+            id: section.id,
+            top: section.offsetTop,
+        }));
+    }
+
     function updateActiveNav() {
         const scrollY = window.pageYOffset;
-        let activeId = sections[0]?.id;
-        if (window.innerHeight + scrollY >= document.documentElement.scrollHeight - 2) {
-            activeId = sections[sections.length - 1]?.id;
+        let activeId = sectionOffsets[0]?.id;
+        if (viewportHeight + scrollY >= docHeight - 2) {
+            activeId = sectionOffsets[sectionOffsets.length - 1]?.id;
         } else {
-            sections.forEach((section) => {
-                if (scrollY >= section.offsetTop - 120) activeId = section.id;
+            sectionOffsets.forEach((section) => {
+                if (scrollY >= section.top - 120) activeId = section.id;
             });
         }
         navLinks.forEach((link) => {
@@ -76,7 +89,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (scrollIndicator) scrollIndicator.style.opacity = window.pageYOffset > 100 ? '0' : '1';
 
             const heroRight = document.querySelector('.hero-right');
-            if (heroRight && !prefersReducedMotion() && window.innerWidth >= 1200 && window.pageYOffset < window.innerHeight) {
+            if (heroRight && !prefersReducedMotion() && window.innerWidth >= 1200 && window.pageYOffset < viewportHeight) {
                 heroRight.style.transform = `translateY(${window.pageYOffset * 0.3}px)`;
             } else if (heroRight) {
                 heroRight.style.removeProperty('transform');
@@ -87,7 +100,14 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
-    updateActiveNav();
+    window.addEventListener('resize', () => {
+        measureLayout();
+        updateActiveNav();
+    }, { passive: true });
+    window.requestAnimationFrame(() => {
+        measureLayout();
+        updateActiveNav();
+    });
 
     let roles = window.portfolioI18n?.get('hero.roles') || ['Backend Engineer', 'Software Engineering Student', 'System Architecture Enthusiast'];
     const roleEl = document.getElementById('roleRotator');

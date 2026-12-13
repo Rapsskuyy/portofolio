@@ -2,8 +2,10 @@
 <html lang="en">
 <head>
     @php
-        $portfolioCssVersion = substr((string) @md5_file(public_path('css/portfolio.css')), 0, 10) ?: 'dev';
-        $portfolioJsVersion = substr((string) @md5_file(public_path('js/portfolio.js')), 0, 10) ?: 'dev';
+        $portfolioCssPath = file_exists(public_path('css/portfolio.min.css')) ? 'css/portfolio.min.css' : 'css/portfolio.css';
+        $portfolioJsPath = file_exists(public_path('js/portfolio.min.js')) ? 'js/portfolio.min.js' : 'js/portfolio.js';
+        $portfolioCssVersion = substr((string) @md5_file(public_path($portfolioCssPath)), 0, 10) ?: 'dev';
+        $portfolioJsVersion = substr((string) @md5_file(public_path($portfolioJsPath)), 0, 10) ?: 'dev';
         $portfolioTranslations = [
             'en' => require resource_path('lang/en/portfolio.php'),
             'id' => require resource_path('lang/id/portfolio.php'),
@@ -57,6 +59,10 @@
     <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('favicon-16x16.png') }}">
     <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}">
     <!-- Keep the hero image discoverable early; Bootstrap and font styles load after first paint. -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="image" href="{{ asset('images/profile/profilrappa_original_raw.webp') }}" fetchpriority="high">
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" media="print" onload="this.onload=null;this.media='all'">
@@ -65,7 +71,7 @@
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" media="print" onload="this.onload=null;this.media='all'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
-    <link rel="stylesheet" href="{{ asset('css/portfolio.css') }}?v={{ $portfolioCssVersion }}">
+    <link rel="stylesheet" href="{{ asset($portfolioCssPath) }}?v={{ $portfolioCssVersion }}">
 </head>
 
 <body>
@@ -84,7 +90,7 @@
     <script>
         window.portfolioTranslations = @json($portfolioTranslations);
     </script>
-    <script src="{{ asset('js/portfolio.js') }}?v={{ $portfolioJsVersion }}" defer></script>
+    <script src="{{ asset($portfolioJsPath) }}?v={{ $portfolioJsVersion }}" defer></script>
 
     @if(session('success') || (isset($errors) && $errors->any()))
     @php

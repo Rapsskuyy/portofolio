@@ -161,8 +161,14 @@ function copyRuntimePublicFiles(destination) {
     fs.copyFileSync(path.join(projectRoot, 'public', 'index.php'), path.join(destination, 'index.php'));
     fs.copyFileSync(path.join(projectRoot, 'public', 'build', 'manifest.json'), path.join(destination, 'build', 'manifest.json'));
     fs.copyFileSync(path.join(projectRoot, 'public', 'css', 'portfolio.css'), path.join(destination, 'css', 'portfolio.css'));
+    if (fs.existsSync(path.join(projectRoot, 'public', 'css', 'portfolio.min.css'))) {
+        fs.copyFileSync(path.join(projectRoot, 'public', 'css', 'portfolio.min.css'), path.join(destination, 'css', 'portfolio.min.css'));
+    }
     fs.copyFileSync(path.join(projectRoot, 'public', 'css', 'admin.css'), path.join(destination, 'css', 'admin.css'));
     fs.copyFileSync(path.join(projectRoot, 'public', 'js', 'portfolio.js'), path.join(destination, 'js', 'portfolio.js'));
+    if (fs.existsSync(path.join(projectRoot, 'public', 'js', 'portfolio.min.js'))) {
+        fs.copyFileSync(path.join(projectRoot, 'public', 'js', 'portfolio.min.js'), path.join(destination, 'js', 'portfolio.min.js'));
+    }
 }
 
 function copyPhpRuntime() {
