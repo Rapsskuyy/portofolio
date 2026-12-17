@@ -162,12 +162,6 @@ document.addEventListener('DOMContentLoaded', () => {
     adjustMasonry();
     initExpandableSections();
 
-    document.querySelectorAll('[data-project-modal-trigger]').forEach((button) => {
-        button.addEventListener('click', () => openProjectDetails(button.closest('.project-card-new'), button));
-    });
-    document.querySelectorAll('[data-project-detail-trigger]').forEach((button) => {
-        button.addEventListener('click', () => openProjectDetail(button.dataset.projectDetailTrigger, button));
-    });
     document.querySelectorAll('[data-close-modal]').forEach((button) => {
         button.addEventListener('click', () => closeModal(button.closest('[role="dialog"]')));
     });
@@ -175,13 +169,6 @@ document.addEventListener('DOMContentLoaded', () => {
         modal.addEventListener('click', (event) => {
             if (event.target === modal) closeModal(modal);
         });
-    });
-    document.querySelectorAll('.project-detail-tabs').forEach((tabList) => {
-        tabList.addEventListener('click', (event) => {
-            const tab = event.target.closest('[role="tab"]');
-            if (tab) switchTab(tab.closest('[role="dialog"]'), tab.dataset.projectTab, tab);
-        });
-        tabList.addEventListener('keydown', (event) => handleTabKeys(event, tabList));
     });
     document.addEventListener('keydown', (event) => {
         const modal = document.querySelector('[role="dialog"].active');
@@ -431,40 +418,6 @@ function trapFocus(event, modal) {
     }
 }
 
-function handleTabKeys(event, tabList) {
-    const tabs = [...tabList.querySelectorAll('[role="tab"]')];
-    const currentIndex = tabs.indexOf(document.activeElement);
-    if (currentIndex < 0) return;
-    let nextIndex = null;
-    if (event.key === 'ArrowRight') nextIndex = (currentIndex + 1) % tabs.length;
-    if (event.key === 'ArrowLeft') nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
-    if (event.key === 'Home') nextIndex = 0;
-    if (event.key === 'End') nextIndex = tabs.length - 1;
-    if (nextIndex === null) return;
-    event.preventDefault();
-    tabs[nextIndex].focus();
-    switchTab(tabList.closest('[role="dialog"]'), tabs[nextIndex].dataset.projectTab, tabs[nextIndex]);
-}
-
-function switchTab(modal, tabName, selectedTab) {
-    if (!modal) return;
-    modal.querySelectorAll('.detail-tab').forEach((tab) => {
-        const selected = tab === selectedTab;
-        tab.classList.toggle('active', selected);
-        tab.setAttribute('aria-selected', String(selected));
-        tab.tabIndex = selected ? 0 : -1;
-    });
-    modal.querySelectorAll('.detail-tab-content').forEach((panel) => {
-        const selected = panel.id.endsWith(`-${tabName}`);
-        panel.classList.toggle('active', selected);
-        panel.hidden = !selected;
-    });
-}
-
-function openProjectDetail(id, trigger) {
-    openModal(document.getElementById(`projectDetailModal${id}`), trigger);
-}
-
 function initLanguageToggle() {
     const translations = window.portfolioTranslations;
     if (!translations?.en || !translations?.id) return;
@@ -518,47 +471,6 @@ function initLanguageToggle() {
 
     buttons.forEach((button) => button.addEventListener('click', () => applyLanguage(language === 'en' ? 'id' : 'en')));
     applyLanguage(language);
-}
-
-function openProjectDetails(card, trigger) {
-    if (!card) return;
-    const getData = (name) => card.getAttribute(`data-${name}`) || '';
-    const getLocalizedData = (name) => {
-        const key = card.getAttribute(`data-i18n-${name}-key`);
-        return key && window.portfolioI18n?.get(key) || getData(name);
-    };
-    const setText = (id, value) => {
-        const element = document.getElementById(id);
-        if (element) element.textContent = value;
-    };
-    const currentLanguage = window.portfolioI18n?.language || 'en';
-    const dynamicTitle = getData(`title-${currentLanguage}`);
-    const dynamicDesc = getData(`desc-${currentLanguage}`);
-    setText('modal-proj-title', dynamicTitle || getLocalizedData('title'));
-    setText('modal-proj-desc', dynamicDesc || getLocalizedData('desc'));
-
-    const techContainer = document.getElementById('modal-proj-tech');
-    if (techContainer) {
-        techContainer.replaceChildren();
-        getData('tech').split(',').filter(Boolean).forEach((technology) => {
-            const badge = document.createElement('span');
-            badge.className = 'tech-badge me-2 mb-2';
-            badge.textContent = technology.trim();
-            techContainer.appendChild(badge);
-        });
-    }
-    [['arch', 'sec-architecture', 'modal-proj-arch'], ['schema', 'sec-schema', 'modal-proj-schema'], ['snippet', 'sec-snippet', 'modal-proj-snippet']]
-        .forEach(([dataName, sectionId, contentId]) => {
-            const value = (dataName === 'arch' ? getData(`arch-${currentLanguage}`) : '') || getData(dataName);
-            document.getElementById(sectionId)?.classList.toggle('d-none', !value.trim());
-            setText(contentId, value);
-        });
-
-    const github = getData('github');
-    document.getElementById('sec-github-link')?.classList.toggle('d-none', !github.trim());
-    const githubButton = document.getElementById('modal-proj-github');
-    if (githubButton) githubButton.href = github || '#';
-    openModal(document.getElementById('projectDetailModal'), trigger);
 }
 
 function initExpandableSections() {

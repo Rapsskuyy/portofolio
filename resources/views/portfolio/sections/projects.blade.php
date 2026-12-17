@@ -19,20 +19,7 @@
                         $cpArchEn = (string) $codingProject->architecture_diagram;
                         $cpArchId = $codingProject->architecture_diagram_id ?: $cpArchEn;
                     @endphp
-                    <article class="project-card-new"
-                         data-title="{{ $cpTitleEn }}"
-                         data-title-en="{{ $cpTitleEn }}"
-                         data-title-id="{{ $cpTitleId }}"
-                         data-desc="{{ $cpDescEn }}"
-                         data-desc-en="{{ $cpDescEn }}"
-                         data-desc-id="{{ $cpDescId }}"
-                         data-tech="{{ is_array($codingProject->technologies) ? implode(',', $codingProject->technologies) : '' }}"
-                         data-arch="{{ $cpArchEn }}"
-                         data-arch-en="{{ $cpArchEn }}"
-                         data-arch-id="{{ $cpArchId }}"
-                         data-schema="{{ $codingProject->database_schema }}"
-                         data-snippet="{{ $codingProject->code_snippet }}"
-                         data-github="{{ $codingProject->github_url }}">
+                    <article class="project-card-new">
                         <div class="project-image-container">
                             <img src="{{ $codingProject->formatted_image_url }}" alt="{{ $cpTitleEn }}" class="project-img" loading="lazy" decoding="async">
                             @if($codingProject->year)
@@ -58,26 +45,6 @@
                             </div>
                             @endif
 
-                            <div class="project-links-new">
-                                <button type="button" class="project-link-btn detail-btn project-card-open" data-project-modal-trigger aria-label="Open project summary for {{ $cpTitleEn }}">
-                                    <i class="fas fa-eye" aria-hidden="true"></i> <span data-i18n="projects.quickView">Quick View</span>
-                                </button>
-                                @if($codingProject->demo_url)
-                                <a href="{{ $codingProject->demo_url }}" target="_blank" rel="noopener noreferrer" class="project-link-btn demo-btn">
-                                    <i class="fas fa-external-link-alt"></i> <span data-i18n="projects.liveDemo">Live Demo</span>
-                                </a>
-                                @endif
-                                @if($codingProject->github_url)
-                                <a href="{{ $codingProject->github_url }}" target="_blank" rel="noopener noreferrer" class="project-link-btn github-btn">
-                                    <i class="fab fa-github"></i> <span data-i18n="projects.repo">Repository</span>
-                                </a>
-                                @endif
-                                @if($codingProject->projectDetail)
-                                <button type="button" class="project-link-btn detail-btn" data-project-detail-trigger="{{ $codingProject->id }}">
-                                    <i class="fas fa-layer-group"></i> <span data-i18n="projects.viewDetails">View Details</span>
-                                </button>
-                                @endif
-                            </div>
                         </div>
                     </article>
                     @empty
