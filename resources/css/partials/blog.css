@@ -34,25 +34,28 @@
     align-items: center;
     justify-content: center;
     padding: 1rem;
-    background: rgba(9, 9, 11, .85);
+    background: rgba(9, 9, 11, 0.92);
     opacity: 0;
+    visibility: hidden;
     pointer-events: none;
     transition: opacity .2s ease;
 }
 
 .modal-overlay.active,
-.blog-modal-overlay.active { opacity: 1; pointer-events: auto; }
+.blog-modal-overlay.active { opacity: 1; visibility: visible; pointer-events: auto; }
 
 .modal-container,
 .blog-modal-container {
     position: relative;
+    z-index: 1;
+    isolation: isolate;
     width: min(100%, 46rem);
     max-height: calc(100dvh - 2rem);
     overflow-y: auto;
     padding: 2rem;
-    border: 1px solid rgba(255, 255, 255, .12);
+    border: 1px solid rgba(255, 255, 255, .14);
     border-radius: 1rem;
-    background: #18181b;
+    background-color: #18181b;
     box-shadow: 0 1.5rem 3.75rem rgba(0, 0, 0, .55);
     transform: translateY(1rem);
     transition: transform .2s ease;

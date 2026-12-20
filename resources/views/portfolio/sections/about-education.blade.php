@@ -15,7 +15,7 @@
 
                             <div class="intro-body">
                                 <p class="intro-text" data-i18n="about.bio1">
-                                    I am Raffa Nur Musyaffa, an 11th-grade student at SMKN 1 Depok majoring in Software Engineering and Game Development (PPLG).
+                                    I am Raffa Nur Musyaffa, a 12th-grade student at SMKN 1 Depok majoring in Software Engineering and Game Development (PPLG).
                                 </p>
 
                                 <p class="intro-text" data-i18n="about.bio2">
@@ -32,7 +32,7 @@
                             </div>
                             <div class="info-card-content">
                                 <h4 data-i18n="about.studyGoalTitle">Study Goal</h4>
-                                <p data-i18n="about.studyGoalDesc">Pursuing an undergraduate degree in Computer Science or Software Engineering to deepen my foundation in distributed backend systems, database reliability, and secure software architecture for scalable public-sector and educational technology.</p>
+                                <p data-i18n="about.studyGoalDesc">Pursuing Computer Engineering in Türkiye (public universities such as METU, İTÜ, and Boğaziçi University), focused on building secure, dependable systems for schools and public services.</p>
                             </div>
                         </div>
                     </div>

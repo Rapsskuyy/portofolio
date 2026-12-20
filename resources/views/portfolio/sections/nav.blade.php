@@ -25,10 +25,8 @@
             <li><a href="#skills" class="nav-dot"><span class="nav-dot-marker" aria-hidden="true"></span><span class="nav-dot-label" data-i18n="nav.skills">Skills</span></a></li>
             <li><a href="#experience" class="nav-dot"><span class="nav-dot-marker" aria-hidden="true"></span><span class="nav-dot-label" data-i18n="nav.experience">Experience</span></a></li>
             <li><a href="#projects" class="nav-dot"><span class="nav-dot-marker" aria-hidden="true"></span><span class="nav-dot-label" data-i18n="nav.projects">Projects</span></a></li>
+            <li><a href="#achievements" class="nav-dot"><span class="nav-dot-marker" aria-hidden="true"></span><span class="nav-dot-label" data-i18n="nav.achievements">Achievements</span></a></li>
             <li><a href="#gallery" class="nav-dot"><span class="nav-dot-marker" aria-hidden="true"></span><span class="nav-dot-label" data-i18n="nav.gallery">Gallery</span></a></li>
-            @if(isset($achievements) && $achievements->isNotEmpty())
-            <li><a href="#achievements" class="nav-dot"><span class="nav-dot-marker" aria-hidden="true"></span><span class="nav-dot-label" data-i18n="nav.achievements">Credentials</span></a></li>
-            @endif
             <li><a href="#contact" class="nav-dot"><span class="nav-dot-marker" aria-hidden="true"></span><span class="nav-dot-label" data-i18n="nav.contact">Contact</span></a></li>
             <li><a href="{{ route('portfolio.guestbook') }}" class="nav-dot"><span class="nav-dot-marker" aria-hidden="true"></span><span class="nav-dot-label" data-i18n="nav.connect">Connect</span></a></li>
         </ul>
@@ -73,10 +71,8 @@
                 <p class="mobile-more-group-label" data-i18n="nav.workGroup">Work</p>
                 <a href="#experience" class="mobile-more-link"><i class="fas fa-users" aria-hidden="true"></i><span data-i18n="nav.experience">Experience</span></a>
                 <a href="#projects" class="mobile-more-link"><i class="fas fa-code" aria-hidden="true"></i><span data-i18n="nav.projects">Projects</span></a>
+                <a href="#achievements" class="mobile-more-link"><i class="fas fa-award" aria-hidden="true"></i><span data-i18n="nav.achievements">Achievements</span></a>
                 <a href="#gallery" class="mobile-more-link"><i class="fas fa-images" aria-hidden="true"></i><span data-i18n="nav.gallery">Gallery</span></a>
-                @if(isset($achievements) && $achievements->isNotEmpty())
-                <a href="#achievements" class="mobile-more-link"><i class="fas fa-award" aria-hidden="true"></i><span data-i18n="nav.achievements">Credentials</span></a>
-                @endif
                 <a href="{{ route('portfolio.guestbook') }}" class="mobile-more-link"><i class="fas fa-comments" aria-hidden="true"></i><span data-i18n="nav.connect">Connect</span></a>
                 <button type="button" class="mobile-language-toggle" id="mobileLanguageToggle" aria-label="Switch language">
                     <i class="fas fa-language" aria-hidden="true"></i><span id="mobileLanguageToggleLabel">ID</span>

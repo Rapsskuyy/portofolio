@@ -51,7 +51,7 @@ class AchievementController extends Controller
             'title_id' => 'nullable|string|max:200',
             'issuer' => 'required|string|max:150',
             'issuer_id' => 'nullable|string|max:150',
-            'category' => 'required|string|in:olympiad,internship,recommendation,certification',
+            'category' => 'required|string|in:olympiad,internship,recommendation,certification,academic',
             'issued_date' => 'nullable|string|max:40',
             'description' => 'nullable|string|max:1000',
             'description_id' => 'nullable|string|max:1000',

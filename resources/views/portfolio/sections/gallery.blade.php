@@ -1,7 +1,7 @@
         <section id="gallery" class="gallery-masonry" data-section-reveal>
             <div class="container-fluid px-4">
                 <h2 class="section-title-modern">
-                    <span class="title-number" data-i18n="gallery.sectionNum">06.</span>
+                    <span class="title-number" data-i18n="gallery.sectionNum">07.</span>
                     <span class="title-text" data-i18n="gallery.sectionTitle">Gallery</span>
                 </h2>
 
@@ -14,9 +14,9 @@
                         $gDescId = $project->description_id ?: $project->description;
                     @endphp
                     <div class="masonry-item" data-aos="fade-up" data-aos-delay="{{ $index * 100 }}">
-                        <div class="project-card-modern">
+                        <div class="project-card-modern" data-gallery-card tabindex="0" role="button" aria-expanded="false" aria-label="Show caption for {{ $gTitleEn }}">
                             <div class="project-image-wrapper">
-                                <img src="{{ $project->formatted_image_url }}" alt="{{ $gTitleEn }}" class="project-image" loading="lazy" decoding="async">
+                                <img src="{{ $project->formatted_image_url }}" alt="{{ $gTitleEn }}" class="project-image" loading="lazy" decoding="async" width="640" height="480">
                                 <div class="project-overlay">
                                     <div class="project-info">
                                         <h3 class="project-title" data-i18n-en="{{ $gTitleEn }}" data-i18n-id="{{ $gTitleId }}">{{ $gTitleEn }}</h3>

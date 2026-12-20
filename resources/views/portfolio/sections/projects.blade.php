@@ -7,6 +7,10 @@
 
                 <p class="section-subtitle" data-i18n="projects.subtitle">Applied portfolio showcasing Backend Systems, Fullstack Web Applications, Mobile Tools, and 3D Modeling from Grade 10 to Present</p>
 
+                @php
+                    $caseStudies = config('project-case-studies', []);
+                @endphp
+
                 <div class="projects-grid" id="projectsGrid">
                     @forelse($codingProjects as $codingProject)
                     @php
@@ -16,18 +20,53 @@
                         $cpDescId = $codingProject->description_id ?: $codingProject->description;
                         $cpCatEn = ucfirst((string) $codingProject->category);
                         $cpCatId = $codingProject->category_id ? ucfirst((string) $codingProject->category_id) : $cpCatEn;
-                        $cpArchEn = (string) $codingProject->architecture_diagram;
-                        $cpArchId = $codingProject->architecture_diagram_id ?: $cpArchEn;
+                        $caseStudy = $caseStudies[strtolower(trim($cpTitleEn))] ?? null;
+                        $isFlagship = !empty($caseStudy['featured']);
+                        $isUpcoming = !empty($caseStudy['is_upcoming']);
+                        $techList = $codingProject->getTechnologiesArray();
+                        $hasDetail = (bool) $codingProject->projectDetail;
                     @endphp
-                    <article class="project-card-new">
+                    <article class="project-card-new project-card--interactive {{ $isFlagship ? 'project-card--flagship' : '' }}"
+                        @if($hasDetail)
+                            data-project-detail-trigger="{{ $codingProject->id }}"
+                        @else
+                            data-project-quick-trigger
+                            data-title-en="{{ $cpTitleEn }}"
+                            data-title-id="{{ $cpTitleId }}"
+                            data-desc-en="{{ $cpDescEn }}"
+                            data-desc-id="{{ $cpDescId }}"
+                            data-year="{{ $codingProject->year }}"
+                            data-cat-en="{{ $cpCatEn }}"
+                            data-cat-id="{{ $cpCatId }}"
+                            data-tech="{{ implode(',', $techList) }}"
+                            data-image="{{ $codingProject->formatted_image_url }}"
+                            data-github="{{ $codingProject->github_url }}"
+                            data-demo="{{ $codingProject->demo_url }}"
+                        @endif>
                         <div class="project-image-container">
-                            <img src="{{ $codingProject->formatted_image_url }}" alt="{{ $cpTitleEn }}" class="project-img" loading="lazy" decoding="async">
+                            @if($isUpcoming && empty($codingProject->image_url))
+                                <div class="project-blueprint-frame" aria-hidden="true">
+                                    <span class="project-blueprint-kicker" data-i18n-en="IN DEVELOPMENT" data-i18n-id="DALAM PENGEMBANGAN">IN DEVELOPMENT</span>
+                                    <strong class="project-blueprint-title">{{ $caseStudy['blueprint_title'] ?? $cpTitleEn }}</strong>
+                                    <span class="project-blueprint-sub" data-i18n-en="{{ $caseStudy['blueprint_subtitle']['en'] ?? 'Target 2027' }}" data-i18n-id="{{ $caseStudy['blueprint_subtitle']['id'] ?? 'Target 2027' }}">{{ $caseStudy['blueprint_subtitle']['en'] ?? 'Target 2027' }}</span>
+                                </div>
+                            @else
+                                <img src="{{ $codingProject->formatted_image_url }}" alt="{{ $cpTitleEn }}" class="project-img" loading="lazy" decoding="async" width="640" height="360">
+                            @endif
                             @if($codingProject->year)
                             <div class="project-year-badge">{{ $codingProject->year }}</div>
                             @endif
                         </div>
 
                         <div class="project-content-new">
+                            @if($caseStudy)
+                            <div class="project-status-row">
+                                <span class="project-status-badge {{ $isUpcoming ? 'project-status-badge--dev' : 'project-status-badge--done' }}"
+                                      data-i18n-en="{{ $caseStudy['status']['en'] }}"
+                                      data-i18n-id="{{ $caseStudy['status']['id'] }}">{{ $caseStudy['status']['en'] }}</span>
+                            </div>
+                            @endif
+
                             <div class="project-header-new">
                                 <h3 class="project-title-new" data-i18n-en="{{ $cpTitleEn }}" data-i18n-id="{{ $cpTitleId }}">{{ $cpTitleEn }}</h3>
                                 @if($codingProject->category)
@@ -35,16 +74,49 @@
                                 @endif
                             </div>
 
+                            @if(!empty($caseStudy['scope']))
+                            <p class="project-scope-line"
+                               data-i18n-en="{{ $caseStudy['scope']['en'] }}"
+                               data-i18n-id="{{ $caseStudy['scope']['id'] }}">{{ $caseStudy['scope']['en'] }}</p>
+                            @endif
+
                             <p class="project-description-new" data-i18n-en="{{ $cpDescEn }}" data-i18n-id="{{ $cpDescId }}">{{ $cpDescEn }}</p>
 
-                            @if($codingProject->technologies && count($codingProject->getTechnologiesArray()) > 0)
+                            @if(count($techList) > 0)
                             <div class="project-tech-stack">
-                                @foreach($codingProject->getTechnologiesArray() as $tech)
+                                @foreach($techList as $tech)
                                 <span class="tech-badge">{{ $tech }}</span>
                                 @endforeach
                             </div>
                             @endif
 
+                            <div class="project-card-action-row">
+                                <button type="button"
+                                        class="project-card-btn"
+                                        @if($hasDetail)
+                                            data-project-detail-trigger="{{ $codingProject->id }}"
+                                            aria-label="Open case study for {{ $cpTitleEn }}"
+                                        @else
+                                            data-project-quick-trigger
+                                            aria-label="Open details for {{ $cpTitleEn }}"
+                                        @endif>
+                                    <i class="fas {{ $isFlagship ? 'fa-folder-open' : 'fa-eye' }}" aria-hidden="true"></i>
+                                    <span data-i18n="{{ $isFlagship ? 'projects.viewCaseStudy' : 'projects.quickView' }}">{{ $isFlagship ? 'View Case Study' : 'View Details' }}</span>
+                                </button>
+
+                                @if($codingProject->github_url)
+                                    <a href="{{ $codingProject->github_url }}" target="_blank" rel="noopener noreferrer" class="project-card-repo-link" aria-label="View {{ $cpTitleEn }} on GitHub">
+                                        <i class="fab fa-github" aria-hidden="true"></i> <span data-i18n="projects.repo">GitHub</span>
+                                    </a>
+                                @elseif(!empty($caseStudy['repo_note']))
+                                    <span class="project-repo-note"
+                                          data-i18n-en="{{ $caseStudy['repo_note']['en'] }}"
+                                          data-i18n-id="{{ $caseStudy['repo_note']['id'] }}">
+                                        <i class="fas fa-lock" aria-hidden="true"></i>
+                                        {{ $caseStudy['repo_note']['en'] }}
+                                    </span>
+                                @endif
+                            </div>
                         </div>
                     </article>
                     @empty

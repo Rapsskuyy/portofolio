@@ -33,6 +33,7 @@
                                     <option value="internship">Sertifikat Magang</option>
                                     <option value="recommendation">Surat Rekomendasi</option>
                                     <option value="certification">Sertifikasi Lainnya</option>
+                                    <option value="academic">Akademik</option>
                                 </select>
                             </div>
                             <div class="col-md-4">
@@ -106,6 +107,7 @@
                                     <option value="internship">Sertifikat Magang</option>
                                     <option value="recommendation">Surat Rekomendasi</option>
                                     <option value="certification" selected>Sertifikasi Lainnya</option>
+                                    <option value="academic">Akademik</option>
                                 </select>
                             </div>
                             <div class="col-md-4">

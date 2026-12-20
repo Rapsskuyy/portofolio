@@ -41,11 +41,14 @@ class PortfolioSeeder extends Seeder
         Education::updateOrCreate(
             ['institution' => 'SMKN 1 Depok'],
             [
-                'degree' => 'Sekolah Menengah Kejuruan',
-                'field_of_study' => 'PPLG (Pengembangan Perangkat Lunak dan Gim)',
-                'start_year' => '2024/2025',
-                'end_year' => '2026/2027',
-                'description' => 'Pendidikan kejuruan fokus pada pengembangan perangkat lunak dan gim',
+                'degree' => 'Vocational High School (Grade 12)',
+                'degree_id' => 'SMK (Kelas 12)',
+                'field_of_study' => 'Software Engineering & Game Development (PPLG)',
+                'field_of_study_id' => 'Pengembangan Perangkat Lunak dan Gim (PPLG)',
+                'start_year' => '2024',
+                'end_year' => '2027 (Expected)',
+                'description' => 'Report card average 88-91/100, Rank #1 in class (Grade 11), consistently Top 10. Focus areas: Fullstack Web Development, Relational Database Design (MySQL), Backend Code Architecture, Laravel.',
+                'description_id' => 'Rata-rata rapor 88-91/100, Peringkat #1 di kelas (Kelas 11), konsisten Top 10. Fokus: Fullstack Web Development, Desain Basis Data Relasional (MySQL), Arsitektur Kode Backend, Laravel.',
             ]
         );
 

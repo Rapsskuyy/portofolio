@@ -160,7 +160,7 @@ class BilingualCmsEndToEndTest extends TestCase
         $this->artisan('portfolio:backfill-bilingual')->assertExitCode(0);
 
         $edu = Education::firstOrFail();
-        $this->assertSame('Sekolah Menengah Kejuruan', $edu->degree_id);
+        $this->assertSame('SMK (Kelas 12)', $edu->degree_id);
         $this->assertSame('Custom ID from Admin', $edu->description_id);
 
         $skill = Skill::firstOrFail();

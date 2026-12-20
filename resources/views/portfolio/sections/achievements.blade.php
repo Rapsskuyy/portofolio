@@ -1,13 +1,13 @@
-        @if(isset($achievements) && $achievements->isNotEmpty())
         <section id="achievements" class="achievements-section" data-section-reveal>
             <div class="container-fluid px-4">
                 <h2 class="section-title-modern">
-                    <span class="title-number" data-i18n="achievements.sectionNum">07.</span>
-                    <span class="title-text" data-i18n="achievements.sectionTitle">Achievements &amp; Credentials</span>
+                    <span class="title-number" data-i18n="achievements.sectionNum">06.</span>
+                    <span class="title-text" data-i18n="achievements.sectionTitle">Achievements &amp; Certifications</span>
                 </h2>
 
-                <p class="section-subtitle" data-i18n="achievements.subtitle">Verified competition certificates, internship completion records, and recommendation letters.</p>
+                <p class="section-subtitle" data-i18n="achievements.subtitle">Verified competition awards, certifications, and academic standing.</p>
 
+                @if(isset($achievements) && $achievements->isNotEmpty())
                 <div class="achievements-grid">
                     @foreach($achievements as $achievement)
                     @php
@@ -43,6 +43,8 @@
                     </article>
                     @endforeach
                 </div>
+                @else
+                <p class="text-muted" data-i18n="achievements.empty">Achievements and certifications are being updated.</p>
+                @endif
             </div>
         </section>
-        @endif

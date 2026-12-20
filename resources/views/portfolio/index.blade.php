@@ -13,7 +13,7 @@
         $canonicalBase = rtrim((string) config('public-site.public_url', url('/')), '/');
         $canonicalUrl = $canonicalBase.'/';
         $ogImage = asset('images/profile/profilrappa_original_raw.webp');
-        $metaDescription = 'Personal portfolio and scholarship dossier of Raffa Nur Musyaffa, Software Engineering student at SMKN 1 Depok focused on Backend Systems, Web Application Architecture, and Parliamentary Leadership.';
+        $metaDescription = 'Personal portfolio and scholarship dossier of Raffa Nur Musyaffa, Grade 12 PPLG student at SMKN 1 Depok focused on Backend Engineering, Laravel systems, and student governance leadership.';
         $personSchema = [
             '@context' => 'https://schema.org',
             '@type' => 'Person',
@@ -21,7 +21,7 @@
             'url' => $canonicalUrl,
             'image' => $ogImage,
             'email' => 'mailto:'.config('profile.email'),
-            'jobTitle' => 'Software Engineering Student & Backend Developer',
+            'jobTitle' => 'Grade 12 Software Engineering Student & Backend Developer',
             'alumniOf' => [
                 '@type' => 'EducationalOrganization',
                 'name' => 'SMKN 1 Depok',
@@ -82,8 +82,9 @@
         @include('portfolio.sections.about-education')
         @include('portfolio.sections.skills-experience')
         @include('portfolio.sections.projects')
-        @include('portfolio.sections.gallery')
+        @include('portfolio.sections.project-modals')
         @include('portfolio.sections.achievements')
+        @include('portfolio.sections.gallery')
         @include('portfolio.sections.footer')
 
     <script>

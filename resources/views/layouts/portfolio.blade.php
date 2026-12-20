@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     @php
         $pageTitle = trim($__env->yieldContent('title', 'Raffa Nur Musyaffa - Portfolio'));
-        $pageDescription = 'Portfolio of Raffa Nur Musyaffa, Software Engineering student at SMKN 1 Depok focused on backend engineering and systems architecture.';
+        $pageDescription = 'Portfolio and scholarship dossier of Raffa Nur Musyaffa, Grade 12 PPLG student at SMKN 1 Depok focused on backend engineering, Laravel systems, and student leadership.';
         $canonicalUrl = rtrim((string) config('public-site.public_url', url('/')), '/').'/'.ltrim(request()->path(), '/');
         $canonicalUrl = rtrim($canonicalUrl, '/');
         $ogImage = asset('images/profile/profilrappa_original_raw.webp');

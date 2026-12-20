@@ -4,132 +4,90 @@
 
 @section('content')
 <div class="site-container">
+    @php
+        $hasPosts = $posts->count() > 0;
+        $hasTestimonials = $testimonials->count() > 0;
+    @endphp
 
+    @if($hasPosts)
     <section id="blog" class="gb-section">
         <p class="section-label" data-i18n="connect.blogLabel">01 / Blog</p>
         <h1 class="section-title" data-i18n="connect.blogTitle">Blog &amp; Technical Notes</h1>
         <p class="gb-lead" data-i18n="connect.blogLead">Short articles on software engineering concepts and projects I am currently building.</p>
 
-        @if($posts->count() > 0)
-            <div class="blog-grid">
-                @foreach($posts->take(6) as $post)
-                    @php
-                        $pTitleEn = $post->title;
-                        $pTitleId = $post->title_id ?: $post->title;
-                        $pCatEn = $post->category;
-                        $pCatId = $post->category_id ?: $post->category;
-                        $pExcerptEn = $post->excerpt;
-                        $pExcerptId = $post->excerpt_id;
-                    @endphp
-                    <article class="blog-card" onclick="openBlogModal({{ $post->id }})" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openBlogModal({{ $post->id }});}">
-                        <div class="blog-card-body">
-                            <div class="blog-meta">
-                                @if($pCatEn)
-                                    <span class="blog-category" data-i18n-en="{{ $pCatEn }}" data-i18n-id="{{ $pCatId }}">{{ $pCatEn }}</span>
-                                @endif
-                                <span class="blog-date">{{ $post->created_at->format('d M Y') }}</span>
-                            </div>
-                            <h2 class="blog-title" data-i18n-en="{{ $pTitleEn }}" data-i18n-id="{{ $pTitleId }}">{{ $pTitleEn }}</h2>
-                            <p class="blog-excerpt" data-i18n-en="{{ $pExcerptEn }}" data-i18n-id="{{ $pExcerptId }}">{{ $pExcerptEn }}</p>
+        <div class="blog-grid">
+            @foreach($posts->take(6) as $post)
+                @php
+                    $pTitleEn = $post->title;
+                    $pTitleId = $post->title_id ?: $post->title;
+                    $pCatEn = $post->category;
+                    $pCatId = $post->category_id ?: $post->category;
+                    $pExcerptEn = $post->excerpt;
+                    $pExcerptId = $post->excerpt_id;
+                @endphp
+                <article class="blog-card" onclick="openBlogModal({{ $post->id }})" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openBlogModal({{ $post->id }});}">
+                    <div class="blog-card-body">
+                        <div class="blog-meta">
+                            @if($pCatEn)
+                                <span class="blog-category" data-i18n-en="{{ $pCatEn }}" data-i18n-id="{{ $pCatId }}">{{ $pCatEn }}</span>
+                            @endif
+                            <span class="blog-date">{{ $post->created_at->format('d M Y') }}</span>
                         </div>
-                        <div class="blog-card-footer">
-                            <span class="blog-read-more" data-i18n="connect.readMore">Read more &rarr;</span>
-                        </div>
-                    </article>
-                @endforeach
-            </div>
-        @else
-            <div class="gb-empty">
-                <strong data-i18n="connect.blogEmptyTitle">No articles published yet</strong>
-                <span data-i18n="connect.blogEmptyDesc">New technical notes and articles are being prepared.</span>
-            </div>
-        @endif
-    </section>
-
-    <section id="testimonials" class="gb-section">
-        <p class="section-label" data-i18n="connect.testimonialsLabel">02 / Testimonials</p>
-        <h2 class="section-title" data-i18n="connect.testimonialsTitle">Testimonials</h2>
-
-        @if($testimonials->count() > 0)
-            <div class="gb-testimonials">
-                @foreach($testimonials as $testimonial)
-                    <figure class="gb-card">
-                        <div class="gb-stars" role="img" aria-label="Rating {{ $testimonial->rating }} of 5">
-                            @for($i = 1; $i <= 5; $i++)
-                                <span class="{{ $i <= $testimonial->rating ? 'is-on' : '' }}" aria-hidden="true">&#9733;</span>
-                            @endfor
-                        </div>
-                        <blockquote class="gb-quote">{{ $testimonial->message }}</blockquote>
-                        <figcaption class="gb-author">
-                            <span class="gb-avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr($testimonial->name, 0, 1)) }}</span>
-                            <span>
-                                <strong>{{ $testimonial->name }}</strong>
-                                @if($testimonial->position)
-                                    <small>{{ $testimonial->position }}</small>
-                                @endif
-                            </span>
-                        </figcaption>
-                    </figure>
-                @endforeach
-            </div>
-        @else
-            <div class="gb-empty">
-                <strong data-i18n="connect.testimonialsEmptyTitle">No testimonials yet</strong>
-                <span data-i18n="connect.testimonialsEmptyDesc">Be the first to share your experience collaborating with me.</span>
-            </div>
-        @endif
-
-        <div class="gb-panel">
-            <h3 class="gb-panel-title" data-i18n="connect.shareTitle">Share Your Experience</h3>
-            <form action="{{ route('public-api.testimonials.store') }}" method="POST" class="gb-form" data-public-form>
-                @csrf
-                <div class="gb-hp" aria-hidden="true">
-                    <label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
-                </div>
-                <div class="gb-form-row">
-                    <label class="gb-field">
-                        <span data-i18n="connect.fieldName">Name *</span>
-                        <input type="text" name="name" class="gb-input" required maxlength="100" autocomplete="name" value="{{ old('name') }}">
-                    </label>
-                    <label class="gb-field">
-                        <span data-i18n="connect.fieldEmail">Email *</span>
-                        <input type="email" name="email" class="gb-input" required maxlength="100" autocomplete="email" value="{{ old('email') }}">
-                    </label>
-                </div>
-                <label class="gb-field">
-                    <span data-i18n="connect.fieldPosition">Role / Position</span>
-                    <input type="text" name="position" class="gb-input" maxlength="100" placeholder="e.g. Teacher, Mentor, Teammate" data-i18n-placeholder="connect.fieldPositionPh" value="{{ old('position') }}">
-                </label>
-                <label class="gb-field">
-                    <span data-i18n="connect.fieldTestimonial">Testimonial *</span>
-                    <textarea name="message" class="gb-input" rows="4" required minlength="10" maxlength="1000">{{ old('message') }}</textarea>
-                </label>
-                <label class="gb-field">
-                    <span data-i18n="connect.fieldRating">Rating *</span>
-                    <select name="rating" class="gb-input" required>
-                        <option value="" data-i18n="connect.ratingSelect">Select rating</option>
-                        <option value="5">5 - Excellent</option>
-                        <option value="4">4 - Good</option>
-                        <option value="3">3 - Average</option>
-                        <option value="2">2 - Below Average</option>
-                        <option value="1">1 - Poor</option>
-                    </select>
-                </label>
-                <button type="submit" class="btn-primary gb-submit" data-i18n="connect.submitTestimonial">Submit Testimonial</button>
-                <p class="public-form-status" data-form-status role="status" aria-live="polite"></p>
-            </form>
+                        <h2 class="blog-title" data-i18n-en="{{ $pTitleEn }}" data-i18n-id="{{ $pTitleId }}">{{ $pTitleEn }}</h2>
+                        <p class="blog-excerpt" data-i18n-en="{{ $pExcerptEn }}" data-i18n-id="{{ $pExcerptId }}">{{ $pExcerptEn }}</p>
+                    </div>
+                    <div class="blog-card-footer">
+                        <span class="blog-read-more" data-i18n="connect.readMore">Read more &rarr;</span>
+                    </div>
+                </article>
+            @endforeach
         </div>
     </section>
+    @endif
 
     <section id="guestbook" class="gb-section">
-        <p class="section-label" data-i18n="connect.guestbookLabel">03 / Guestbook</p>
-        <h2 class="section-title" data-i18n="connect.guestbookTitle">Guestbook</h2>
+        <p class="section-label" data-i18n="connect.guestbookLabel">Connect</p>
+        @if(!$hasPosts)
+            <h1 class="section-title" data-i18n="connect.guestbookTitle">Guestbook</h1>
+        @else
+            <h2 class="section-title" data-i18n="connect.guestbookTitle">Guestbook</h2>
+        @endif
+        <p class="gb-lead" data-i18n="connect.contactPrompt">For scholarship, internship, or collaboration inquiries, send a private message below or use the contact details in the footer.</p>
 
         <div class="gb-panel gb-center">
             <p class="gb-lead" data-i18n="connect.guestbookLead">Messages are private and visible only to the site administrator.</p>
             <button type="button" class="btn-primary" onclick="openGuestbookModal()" data-i18n="connect.writeMessage">Write a Message</button>
         </div>
     </section>
+
+    @if($hasTestimonials)
+    <section id="testimonials" class="gb-section">
+        <p class="section-label">{{ $hasPosts ? '02 / ' : '' }}<span data-i18n="connect.testimonialsTitle">Testimonials</span></p>
+        <h2 class="section-title" data-i18n="connect.testimonialsTitle">Testimonials</h2>
+
+        <div class="gb-testimonials">
+            @foreach($testimonials as $testimonial)
+                <figure class="gb-card">
+                    <div class="gb-stars" role="img" aria-label="Rating {{ $testimonial->rating }} of 5">
+                        @for($i = 1; $i <= 5; $i++)
+                            <span class="{{ $i <= $testimonial->rating ? 'is-on' : '' }}" aria-hidden="true">&#9733;</span>
+                        @endfor
+                    </div>
+                    <blockquote class="gb-quote">{{ $testimonial->message }}</blockquote>
+                    <figcaption class="gb-author">
+                        <span class="gb-avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr($testimonial->name, 0, 1)) }}</span>
+                        <span>
+                            <strong>{{ $testimonial->name }}</strong>
+                            @if($testimonial->position)
+                                <small>{{ $testimonial->position }}</small>
+                            @endif
+                        </span>
+                    </figcaption>
+                </figure>
+            @endforeach
+        </div>
+    </section>
+    @endif
 </div>
 
 <div class="modal-overlay" id="guestbookModal" role="dialog" aria-modal="true" aria-labelledby="guestbookModalTitle">
