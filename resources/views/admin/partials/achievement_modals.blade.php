@@ -5,7 +5,7 @@
                     <h2 class="modal-title h5 fw-bold" id="editAchievementLabel"><i class="fas fa-edit text-primary me-2" aria-hidden="true"></i>Edit Sertifikat / Dokumen</h2>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup form edit"></button>
                 </div>
-                <form id="editAchievementForm" method="POST" class="d-flex flex-column flex-grow-1 overflow-hidden" style="min-height: 0;">
+                <form id="editAchievementForm" method="POST" enctype="multipart/form-data" class="d-flex flex-column flex-grow-1 overflow-hidden" style="min-height: 0;">
                     @csrf
                     @method('PUT')
                     <div class="modal-body p-4" style="overflow-y: auto; max-height: calc(100dvh - 12rem);">
@@ -44,9 +44,17 @@
                                 <label for="editAchOrder" class="form-label">Urutan</label>
                                 <input type="number" name="order" id="editAchOrder" class="form-control" min="0" value="0">
                             </div>
-                            <div class="col-12">
-                                <label for="editAchUrl" class="form-label">Link Dokumen / Google Drive / PDF (Opsional)</label>
+                            <div class="col-md-6">
+                                <label for="editAchFile" class="form-label"><i class="fas fa-upload me-1 text-info" aria-hidden="true"></i> Upload File (Dari File Explorer)</label>
+                                <input type="file" name="credential_file" id="editAchFile" class="form-control" accept=".pdf,application/pdf,image/jpeg,image/png,image/webp">
+                                <small class="text-secondary d-block mt-1">PDF, PNG, JPG, atau WEBP maks 10MB. Jika diisi, file ini menggantikan URL manual. Hanya upload file yang sudah di-redact.</small>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="editAchUrl" class="form-label">Atau Link Dokumen / Google Drive Manual (Opsional)</label>
                                 <input type="url" name="credential_url" id="editAchUrl" class="form-control" placeholder="https://drive.google.com/...">
+                                <a href="#" id="editAchCurrentLink" target="_blank" rel="noopener noreferrer" class="small text-info text-decoration-none d-inline-block mt-1" hidden>
+                                    <i class="fas fa-external-link-alt me-1" aria-hidden="true"></i>Lihat file saat ini
+                                </a>
                             </div>
                             <div class="col-md-6">
                                 <label for="editAchDesc" class="form-label">Ringkasan (English - Opsional)</label>
@@ -80,7 +88,7 @@
                     <h2 class="modal-title h5 fw-bold" id="addAchievementLabel"><i class="fas fa-plus-circle text-primary me-2" aria-hidden="true"></i>Tambah Sertifikat / Dokumen</h2>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup form tambah"></button>
                 </div>
-                <form action="{{ route('admin.achievements.store') }}" method="POST" class="d-flex flex-column flex-grow-1 overflow-hidden" style="min-height: 0;">
+                <form action="{{ route('admin.achievements.store') }}" method="POST" enctype="multipart/form-data" class="d-flex flex-column flex-grow-1 overflow-hidden" style="min-height: 0;">
                     @csrf
                     <div class="modal-body p-4" style="overflow-y: auto; max-height: calc(100dvh - 12rem);">
                         <div class="row g-3">
@@ -118,9 +126,14 @@
                                 <label class="form-label">Urutan</label>
                                 <input type="number" name="order" class="form-control" min="0" value="0">
                             </div>
-                            <div class="col-12">
-                                <label class="form-label">Link Dokumen / Google Drive / PDF (Opsional)</label>
-                                <input type="url" name="credential_url" class="form-control" placeholder="https://drive.google.com/...">
+                            <div class="col-md-6">
+                                <label for="addAchFile" class="form-label"><i class="fas fa-upload me-1 text-info" aria-hidden="true"></i> Upload File (Dari File Explorer)</label>
+                                <input type="file" name="credential_file" id="addAchFile" class="form-control" accept=".pdf,application/pdf,image/jpeg,image/png,image/webp">
+                                <small class="text-secondary d-block mt-1">PDF, PNG, JPG, atau WEBP maks 10MB. Jika diisi, file ini menggantikan URL manual. Hanya upload file yang sudah di-redact.</small>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="addAchUrl" class="form-label">Atau Link Dokumen / Google Drive Manual (Opsional)</label>
+                                <input type="url" name="credential_url" id="addAchUrl" class="form-control" placeholder="https://drive.google.com/...">
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label">Ringkasan (English - Opsional)</label>

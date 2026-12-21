@@ -33,6 +33,7 @@
             'internship' => ['Magang', 'success'],
             'recommendation' => ['Surat Rekomendasi', 'warning'],
             'certification' => ['Sertifikasi', 'primary'],
+            'academic' => ['Akademik', 'secondary'],
         ];
     @endphp
 
@@ -137,7 +138,14 @@
         document.getElementById('editAchCategory').value = trigger.dataset.category || 'certification';
         document.getElementById('editAchDate').value = trigger.dataset.issuedDate || '';
         document.getElementById('editAchOrder').value = trigger.dataset.order ?? '0';
+        document.getElementById('editAchFile').value = '';
         document.getElementById('editAchUrl').value = trigger.dataset.credentialUrl || '';
+        const currentLink = document.getElementById('editAchCurrentLink');
+        if (currentLink) {
+            const url = trigger.dataset.credentialUrl || '';
+            currentLink.hidden = !url;
+            if (url) currentLink.href = url;
+        }
         document.getElementById('editAchDesc').value = trigger.dataset.description || '';
         document.getElementById('editAchDescId').value = trigger.dataset.descriptionId || '';
         document.getElementById('editAchVisible').checked = trigger.dataset.visible === '1';
