@@ -153,8 +153,8 @@
                             <span class="experience-year-badge"><i class="fas fa-calendar-alt" aria-hidden="true"></i> 2022-2023</span>
                             <span class="experience-org-badge"><i class="fas fa-users" aria-hidden="true"></i> <span data-i18n="experience.exp1.org">OSIS SMPN 15 Depok</span></span>
                         </div>
-                        <h3 class="experience-title" data-i18n="experience.exp1.role">Head of Political Affairs</h3>
-                        <p class="experience-desc" data-i18n="experience.exp1.desc">Led student civic engagement initiatives and coordinated school democracy programs across student committees.</p>
+                        <h3 class="experience-title" data-i18n="experience.exp1.role">Vice President</h3>
+                        <p class="experience-desc" data-i18n="experience.exp1.desc">Assisted the President in directing council initiatives, managing student welfare programs, and overseeing departmental task forces.</p>
                     </div>
 
                     <div class="experience-card-2x2 timeline-item-h">
@@ -162,8 +162,8 @@
                             <span class="experience-year-badge"><i class="fas fa-calendar-alt" aria-hidden="true"></i> 2023-2024</span>
                             <span class="experience-org-badge"><i class="fas fa-users" aria-hidden="true"></i> <span data-i18n="experience.exp2.org">OSIS SMPN 15 Depok</span></span>
                         </div>
-                        <h3 class="experience-title" data-i18n="experience.exp2.role">Vice President</h3>
-                        <p class="experience-desc" data-i18n="experience.exp2.desc">Assisted the President in directing council initiatives, managing student welfare programs, and overseeing departmental task forces.</p>
+                        <h3 class="experience-title" data-i18n="experience.exp2.role">Head of Political Affairs</h3>
+                        <p class="experience-desc" data-i18n="experience.exp2.desc">Led student civic engagement initiatives and coordinated school democracy programs across student committees.</p>
                     </div>
 
                     <div class="experience-card-2x2 timeline-item-h">
