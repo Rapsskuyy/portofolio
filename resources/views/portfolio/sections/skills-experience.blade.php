@@ -31,6 +31,58 @@
                         </ul>
                     </div>
 
+                    @php
+                        $skillStackConfig = config('skills-stack', []);
+                        $aliasMap = ['inertia' => 'inertia.js'];
+                        $dbHardByKey = [];
+                        foreach ($hardSkills as $skill) {
+                            $rawKey = strtolower(trim((string) $skill->name));
+                            $normalized = $aliasMap[$rawKey] ?? $rawKey;
+                            $dbHardByKey[$normalized] = [
+                                'en' => $skill->name,
+                                'id' => $skill->name_id ?: $skill->name,
+                            ];
+                        }
+
+                        $groupedHardSkills = [];
+                        $usedKeys = [];
+                        $totalRenderedHardSkills = 0;
+
+                        foreach ($skillStackConfig as $groupKey => $groupMeta) {
+                            $items = [];
+                            foreach ($groupMeta['items'] as $itemName) {
+                                $key = strtolower(trim($itemName));
+                                $entry = $dbHardByKey[$key] ?? ['en' => $itemName, 'id' => $itemName];
+                                $items[] = $entry;
+                                $usedKeys[$key] = true;
+                            }
+                            if (count($items) > 0) {
+                                $groupedHardSkills[$groupKey] = [
+                                    'label' => $groupMeta['label'],
+                                    'items' => $items,
+                                ];
+                                $totalRenderedHardSkills += count($items);
+                            }
+                        }
+
+                        // Include any custom admin hard skills not in baseline (skip combined HTML/CSS).
+                        $skipLegacy = isset($usedKeys['html']) && isset($usedKeys['css']) ? ['html/css'] : [];
+                        $extraItems = [];
+                        foreach ($dbHardByKey as $key => $entry) {
+                            if (isset($usedKeys[$key]) || in_array($key, $skipLegacy, true)) {
+                                continue;
+                            }
+                            $extraItems[] = $entry;
+                        }
+                        if (count($extraItems) > 0) {
+                            $groupedHardSkills['other'] = [
+                                'label' => 'Additional Technical Skills',
+                                'items' => $extraItems,
+                            ];
+                            $totalRenderedHardSkills += count($extraItems);
+                        }
+                    @endphp
+
                     <div class="skills-panel skills-panel--hard">
                         <div class="skills-panel-header">
                             <div class="skills-panel-heading">
@@ -42,44 +94,9 @@
                                     <p class="skills-panel-sub" data-i18n="skills.hardSub">Languages, frameworks &amp; tools</p>
                                 </div>
                             </div>
-                            <span class="skills-panel-count" aria-hidden="true">{{ str_pad((string) count($hardSkills), 2, '0', STR_PAD_LEFT) }}</span>
+                            <span class="skills-panel-count" aria-hidden="true">{{ str_pad((string) $totalRenderedHardSkills, 2, '0', STR_PAD_LEFT) }}</span>
                         </div>
-                        @php
-                            $skillGroupsDef = [
-                                'languages' => ['label' => 'Programming & Markup', 'names' => ['html', 'css', 'javascript', 'php']],
-                                'frameworks' => ['label' => 'Frameworks & Libraries', 'names' => ['laravel', 'inertia.js', 'inertia', 'react', 'bootstrap']],
-                                'databases' => ['label' => 'Databases & Hosting', 'names' => ['mysql', 'supabase', 'vercel']],
-                                'tools' => ['label' => 'Workflow & Tools', 'names' => ['git', 'github', 'laragon', 'vs code', 'figma']],
-                                'secondary' => ['label' => 'Creative & Secondary Tools', 'names' => ['blender', 'unity', 'roblox', 'canva']],
-                            ];
-                            $groupedHardSkills = [];
-                            $usedSkillIds = [];
-                            foreach ($skillGroupsDef as $groupKey => $groupMeta) {
-                                $matched = $hardSkills->filter(static fn ($skill) => in_array(strtolower(trim((string) $skill->name)), $groupMeta['names'], true));
-                                if ($matched->isNotEmpty()) {
-                                    $groupedHardSkills[$groupKey] = [
-                                        'label' => $groupMeta['label'],
-                                        'items' => $matched->sortBy(static fn ($skill) => array_search(strtolower(trim((string) $skill->name)), $groupMeta['names'], true))->values(),
-                                    ];
-                                    foreach ($matched as $m) {
-                                        $usedSkillIds[] = $m->id;
-                                    }
-                                }
-                            }
-                            $otherSkills = $hardSkills->reject(static fn ($skill) => in_array($skill->id, $usedSkillIds, true))->values();
-                            if ($otherSkills->isNotEmpty()) {
-                                $groupedHardSkills['other'] = [
-                                    'label' => 'Additional Technical Skills',
-                                    'items' => $otherSkills,
-                                ];
-                            }
-                        @endphp
 
-                        @if($hardSkills->isEmpty())
-                        <ul class="skills-list skills-list--clean" role="list">
-                            <li class="skill-empty text-muted" data-i18n="skills.emptyHard">No technical skills available.</li>
-                        </ul>
-                        @else
                         <div class="skills-groups-stack">
                             @foreach($groupedHardSkills as $groupKey => $group)
                             <div class="skills-group-block {{ $groupKey === 'secondary' ? 'skills-group-block--secondary' : '' }}">
@@ -87,14 +104,13 @@
                                 <ul class="skills-list skills-list--clean skills-list--grouped" role="list">
                                     @foreach($group['items'] as $skill)
                                     <li class="skill-list-item">
-                                        <span class="skill-row-name" data-i18n-en="{{ $skill->name }}" data-i18n-id="{{ $skill->name_id ?: $skill->name }}">{{ $skill->name }}</span>
+                                        <span class="skill-row-name" data-i18n-en="{{ $skill['en'] }}" data-i18n-id="{{ $skill['id'] }}">{{ $skill['en'] }}</span>
                                     </li>
                                     @endforeach
                                 </ul>
                             </div>
                             @endforeach
                         </div>
-                        @endif
                     </div>
                 </div>
 
@@ -139,13 +155,7 @@
                             <span class="experience-duration-badge" data-i18n="experience.expIntern.duration">4 Months</span>
                         </div>
                         <h3 class="experience-title" data-i18n="experience.expIntern.role">Fullstack Developer Intern</h3>
-                        <p class="experience-desc" data-i18n="experience.expIntern.desc">Four-month production internship delivering web development, internal dashboards, UI prototyping, and quality control.</p>
-                        <ul class="experience-highlights">
-                            <li data-i18n="experience.expIntern.highlights.h1">Contributed to the redevelopment of the PT INDI Technology company profile website for production use.</li>
-                            <li data-i18n="experience.expIntern.highlights.h2">Built an internal digital marketing dashboard consolidating digital ads, social media, and SEM data.</li>
-                            <li data-i18n="experience.expIntern.highlights.h3">Designed a UI prototype for external client PT Bolesca Food.</li>
-                            <li data-i18n="experience.expIntern.highlights.h4">Performed Quality Control (QC) testing on the ADARO ALAMTRI tournament website.</li>
-                        </ul>
+                        <p class="experience-desc" data-i18n="experience.expIntern.desc">Redeveloped the company profile website, built an internal digital marketing dashboard (ads, social media, SEM), designed the PT Bolesca Food UI prototype, and ran QC testing for the ADARO ALAMTRI tournament website.</p>
                     </div>
 
                     <div class="experience-card-2x2 timeline-item-h">

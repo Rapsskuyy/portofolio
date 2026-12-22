@@ -5393,9 +5393,10 @@ a.contact-item:hover {
 }
 
 
-/* ===== YTB Overhaul: Experience Highlights, Flagship Cards & Case Study Modals ===== */
+/* ===== YTB Overhaul: Experience Featured Span, Flagship Cards & Case Study Modals ===== */
 .experience-card-featured {
     border-color: rgba(129, 140, 248, 0.35);
+    grid-column: 1 / -1;
 }
 
 .experience-duration-badge {
@@ -5409,18 +5410,10 @@ a.contact-item:hover {
     font-weight: 600;
 }
 
-.experience-highlights {
-    margin: 14px 0 0;
-    padding-left: 18px;
-    display: grid;
-    gap: 8px;
-    color: #cbd5e1;
-    font-size: 14px;
-    line-height: 1.55;
-}
-
-.experience-highlights li::marker {
-    color: var(--primary);
+@media (max-width: 768px) {
+    .experience-card-featured {
+        grid-column: auto;
+    }
 }
 
 .project-card--interactive {
@@ -5758,13 +5751,18 @@ a.contact-item:hover {
 
 .skills-list--grouped {
     display: flex;
+    flex-direction: row;
     flex-wrap: wrap;
+    align-items: flex-start;
     gap: 8px;
 }
 
 .skills-list--grouped .skill-list-item {
+    width: auto;
+    flex: 0 0 auto;
     min-height: 36px;
-    padding: 7px 12px;
+    padding: 7px 14px;
+    grid-column: auto;
 }
 
 .skills-languages-card {

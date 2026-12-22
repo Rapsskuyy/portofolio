@@ -24,7 +24,7 @@ class YtbOverhaulComplianceTest extends TestCase
         $this->assertDatabaseCount('coding_projects', 2);
         $this->assertDatabaseCount('project_details', 2);
         $this->assertDatabaseCount('achievements', 3);
-        $this->assertDatabaseCount('skills', 20);
+        $this->assertDatabaseCount('skills', 25);
     }
 
     public function test_homepage_meets_prd_factual_sync_and_guardrails(): void
@@ -85,11 +85,12 @@ class YtbOverhaulComplianceTest extends TestCase
         $response->assertSee('older Android/Chrome', false);
         $response->assertSee('Private School Repository', false);
 
-        // FR-05: PT INDI Technology internship year and 4 deliverables.
+        // FR-05: PT INDI Technology internship year and 4 deliverables (compact 1-sentence, no 4-bullet list).
         $response->assertSee('Jul 2026 - Oct 2026', false);
         $response->assertSee('4 Months', false);
         $response->assertSee('PT Bolesca Food', false);
         $response->assertSee('ADARO ALAMTRI', false);
+        $this->assertStringNotContainsString('experience-highlights', $html);
 
         // FR-06: Website BKK SMKN 1 Depok marked In Development.
         $response->assertSee('Website BKK SMKN 1 Depok', false);
@@ -107,12 +108,16 @@ class YtbOverhaulComplianceTest extends TestCase
         $response->assertSee('Vice President', false);
         $response->assertSee('Member, Commission B', false);
 
-        // FR-10: Grouped skills and Languages row.
+        // FR-10: Grouped skills (full 25 verified track-record stack) and Languages row.
         $response->assertSee('Programming &amp; Markup', false);
         $response->assertSee('Frameworks &amp; Libraries', false);
         $response->assertSee('Databases &amp; Hosting', false);
         $response->assertSee('Workflow &amp; Tools', false);
         $response->assertSee('Creative &amp; Secondary Tools', false);
+        $response->assertSee('Kotlin', false);
+        $response->assertSee('Tailwind CSS', false);
+        $response->assertSee('Android Studio', false);
+        $response->assertSee('Vite', false);
         $response->assertSee('Basic · TOEIC Certified, 2026', false);
         $response->assertSee('Native', false);
 
