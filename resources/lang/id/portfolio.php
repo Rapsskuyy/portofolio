@@ -49,14 +49,6 @@ return [
             'why' => 'Kenapa Türkiye: Universitas teknik negeri unggulan dengan program berbahasa Inggris serta riset sistem dan keamanan.',
             'impact' => 'Dampak 5 Tahun: Kembali merancang infrastruktur digital yang andal dan mudah diakses untuk pendidikan dan institusi publik.',
         ],
-        'snapshot' => [
-            'avgLabel' => 'Rata-rata Rapor · #1 Kelas 11',
-            'evoteLabel' => 'Pengguna E-Voting Sekolah',
-            'osbnValue' => 'Medali Emas',
-            'osbnLabel' => 'OSBN Informatika 2026',
-            'leadValue' => '4 Tahun',
-            'leadLabel' => 'Kepemimpinan OSIS & MPK',
-        ],
     ],
     'education' => [
         'sectionNum' => '02.',
@@ -91,7 +83,9 @@ return [
             'indonesian' => 'Bahasa Indonesia',
             'indonesianLevel' => 'Bahasa Ibu',
             'english' => 'Bahasa Inggris',
-            'englishLevel' => 'TOEIC 485/990 (Listening 335, Reading 150) · Jul 2026 · Mempersiapkan IELTS/TOEFL untuk intake 2027',
+            'englishBadge' => 'TOEIC 485/990',
+            'englishMeta' => 'Listening 335 · Reading 150 · Jul 2026',
+            'englishNote' => 'Mempersiapkan IELTS/TOEFL untuk intake 2027',
             'viewCert' => 'Lihat Sertifikat',
         ],
         'softList' => ['comm' => 'Komunikasi', 'problemSolving' => 'Pemecahan Masalah', 'creative' => 'Berpikir Kreatif', 'leadership' => 'Kepemimpinan', 'teamwork' => 'Kerja Sama Tim'],
@@ -216,7 +210,6 @@ return [
         'followTitle' => 'Ikuti Saya',
         'downloadCv' => 'Unduh CV',
         'whatsapp' => 'Chat WhatsApp',
-        'availability' => 'Terbuka untuk Magang / Kolaborasi Backend 2027',
         'copyright' => '© 2026 Raffa Nur Musyaffa. All rights reserved.',
     ],
     'connect' => [

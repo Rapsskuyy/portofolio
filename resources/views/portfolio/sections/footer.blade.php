@@ -5,7 +5,6 @@
                         <h3 class="footer-name" data-i18n="footer.name">Raffa Nur Musyaffa</h3>
                         <p class="footer-tagline" data-i18n="footer.tagline">Aspiring Backend Systems Engineer | SMKN 1 Depok</p>
                         <p class="footer-description" data-i18n="footer.desc">Building Laravel web applications, REST APIs, and structured databases.</p>
-                        <p class="footer-availability"><span class="footer-availability-dot" aria-hidden="true"></span><span data-i18n="footer.availability">Open for Backend Internship / Collaboration 2027</span></p>
                     </div>
 
                     <div class="footer-actions">

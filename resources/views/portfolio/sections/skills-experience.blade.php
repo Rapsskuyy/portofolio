@@ -126,15 +126,21 @@
                             </div>
                         </div>
                     </div>
-                    <ul class="skills-languages-list" role="list">
-                        <li class="skills-language-item">
-                            <strong data-i18n="skills.spoken.indonesian">Indonesian</strong>
-                            <span class="skills-language-level" data-i18n="skills.spoken.indonesianLevel">Native</span>
+                    <ul class="lang-rows" role="list">
+                        <li class="lang-row">
+                            <span class="lang-row-name" data-i18n="skills.spoken.indonesian">Indonesian</span>
+                            <div class="lang-row-detail">
+                                <span class="lang-badge" data-i18n="skills.spoken.indonesianLevel">Native</span>
+                            </div>
                         </li>
-                        <li class="skills-language-item skills-language-item--toeic">
-                            <div class="skills-language-main">
-                                <strong data-i18n="skills.spoken.english">English</strong>
-                                <span class="skills-language-level" data-i18n="skills.spoken.englishLevel">TOEIC 485/990 (Listening 335, Reading 150) · Jul 2026 · Preparing for IELTS/TOEFL for 2027 intake</span>
+                        <li class="lang-row">
+                            <span class="lang-row-name" data-i18n="skills.spoken.english">English</span>
+                            <div class="lang-row-detail">
+                                <div class="lang-row-top">
+                                    <span class="lang-badge lang-badge--accent" data-i18n="skills.spoken.englishBadge">TOEIC 485/990</span>
+                                    <span class="lang-row-meta" data-i18n="skills.spoken.englishMeta">Listening 335 · Reading 150 · Jul 2026</span>
+                                </div>
+                                <span class="lang-row-note" data-i18n="skills.spoken.englishNote">Preparing for IELTS/TOEFL for 2027 intake</span>
                             </div>
                             <a href="{{ asset('images/achievements/toeic-2026-redacted.webp') }}" target="_blank" rel="noopener noreferrer" class="skills-language-cert-link">
                                 <i class="fas fa-file-alt" aria-hidden="true"></i>

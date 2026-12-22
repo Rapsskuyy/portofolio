@@ -6,21 +6,6 @@
         </div>
     </div>
 
-    <header class="desktop-topbar" aria-label="Primary desktop navigation">
-        <a href="#home" class="desktop-topbar-brand">Raffa Nur Musyaffa</a>
-        <div class="desktop-topbar-links">
-            <a href="#projects" data-i18n="nav.projects">Projects</a>
-            <a href="#experience" data-i18n="nav.experience">Experience</a>
-            <a href="#achievements" data-i18n="nav.achievements">Achievements</a>
-            <a href="#about" data-i18n="nav.about">About</a>
-            <a href="#contact" data-i18n="nav.contact">Contact</a>
-        </div>
-        <div class="desktop-topbar-actions">
-            <button type="button" class="desktop-topbar-lang" id="topbarLanguageToggle" aria-label="Switch language">ID</button>
-            <a href="{{ asset(config('profile.cv_path')) }}" download class="desktop-topbar-cv">CV.pdf</a>
-        </div>
-    </header>
-
     <nav class="sidebar-nav" aria-label="Portfolio sections">
         <button type="button" class="logo sidebar-menu-toggle" id="sidebarMenuToggle" title="Open portfolio menu" aria-label="Open portfolio menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobileMorePanel">
             <svg class="logo-svg" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Raffa Logo">

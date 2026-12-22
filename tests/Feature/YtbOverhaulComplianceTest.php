@@ -50,8 +50,9 @@ class YtbOverhaulComplianceTest extends TestCase
         $response->assertSee('Raffa Nur <br>Musyaffa', false);
         $response->assertSee('Computer Engineering in Türkiye', false);
         $response->assertSee('METU, İTÜ, Boğaziçi University', false);
-        $response->assertSee('desktop-topbar', false);
-        $response->assertSee('scholarship-snapshot', false);
+        $this->assertStringNotContainsString('desktop-topbar', $html);
+        $this->assertStringNotContainsString('scholarship-snapshot', $html);
+        $this->assertStringNotContainsString('footer-availability', $html);
         $response->assertSee('hero-core-tools', false);
         $this->assertStringNotContainsString('TeamViewer', $html);
         $this->assertStringNotContainsString('NetBeans', $html);
@@ -128,7 +129,9 @@ class YtbOverhaulComplianceTest extends TestCase
         $response->assertSee('Tailwind CSS', false);
         $response->assertSee('Android Studio', false);
         $response->assertSee('Vite', false);
-        $response->assertSee('TOEIC 485/990 (Listening 335, Reading 150)', false);
+        $response->assertSee('TOEIC 485/990', false);
+        $response->assertSee('Listening 335', false);
+        $response->assertSee('lang-rows', false);
         $response->assertSee('2024-2026 (2 Terms)', false);
         $response->assertSee('2022-2024 (2 Terms)', false);
         $response->assertSee('gallery-bento-grid', false);

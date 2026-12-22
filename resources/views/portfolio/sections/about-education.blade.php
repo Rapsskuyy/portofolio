@@ -1,24 +1,5 @@
         <section id="about" class="about-section-new" data-section-reveal>
             <div class="container-fluid px-4">
-                <div class="scholarship-snapshot" aria-label="Key academic and project highlights">
-                    <div class="snapshot-card">
-                        <strong class="snapshot-value">88-91/100</strong>
-                        <span class="snapshot-label" data-i18n="about.snapshot.avgLabel">Report Card Avg · #1 Grade 11</span>
-                    </div>
-                    <div class="snapshot-card">
-                        <strong class="snapshot-value">1,000-1,500</strong>
-                        <span class="snapshot-label" data-i18n="about.snapshot.evoteLabel">E-Voting School Users</span>
-                    </div>
-                    <div class="snapshot-card">
-                        <strong class="snapshot-value" data-i18n="about.snapshot.osbnValue">Gold Medal</strong>
-                        <span class="snapshot-label" data-i18n="about.snapshot.osbnLabel">OSBN Informatics 2026</span>
-                    </div>
-                    <div class="snapshot-card">
-                        <strong class="snapshot-value" data-i18n="about.snapshot.leadValue">4 Years</strong>
-                        <span class="snapshot-label" data-i18n="about.snapshot.leadLabel">OSIS &amp; MPK Leadership</span>
-                    </div>
-                </div>
-
                 <h2 class="section-title-modern">
                     <span class="title-number" data-i18n="about.sectionNum">01.</span>
                     <span class="title-text" data-i18n="about.sectionTitle">About Me</span>

@@ -53,14 +53,6 @@ return [
             'why' => 'Why Türkiye: Strong public engineering programs in English with applied systems and security research.',
             'impact' => '5-Year Impact: Return to design reliable, accessible digital infrastructure for education and public institutions.',
         ],
-        'snapshot' => [
-            'avgLabel' => 'Report Card Avg · #1 Grade 11',
-            'evoteLabel' => 'E-Voting School Users',
-            'osbnValue' => 'Gold Medal',
-            'osbnLabel' => 'OSBN Informatics 2026',
-            'leadValue' => '4 Years',
-            'leadLabel' => 'OSIS & MPK Leadership',
-        ],
     ],
     'education' => [
         'sectionNum' => '02.',
@@ -95,7 +87,9 @@ return [
             'indonesian' => 'Indonesian',
             'indonesianLevel' => 'Native',
             'english' => 'English',
-            'englishLevel' => 'TOEIC 485/990 (Listening 335, Reading 150) · Jul 2026 · Preparing for IELTS/TOEFL for 2027 intake',
+            'englishBadge' => 'TOEIC 485/990',
+            'englishMeta' => 'Listening 335 · Reading 150 · Jul 2026',
+            'englishNote' => 'Preparing for IELTS/TOEFL for 2027 intake',
             'viewCert' => 'View Certificate',
         ],
         'softList' => ['comm' => 'Communication', 'problemSolving' => 'Problem Solving', 'creative' => 'Creative Thinking', 'leadership' => 'Leadership', 'teamwork' => 'Teamwork'],
@@ -220,7 +214,6 @@ return [
         'followTitle' => 'Follow Me',
         'downloadCv' => 'Download CV',
         'whatsapp' => 'Chat on WhatsApp',
-        'availability' => 'Open for Backend Internship / Collaboration 2027',
         'copyright' => '© 2026 Raffa Nur Musyaffa. All rights reserved.',
     ],
     'connect' => [

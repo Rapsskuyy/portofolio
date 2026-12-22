@@ -5832,104 +5832,7 @@ a.contact-item:hover {
     outline-offset: 3px;
 }
 
-/* ===== Audit Remediation Phase 2: Desktop Topbar, Hero Polish, Core Tools & Snapshot ===== */
-.desktop-topbar {
-    display: none;
-}
-
-@media (min-width: 1200px) {
-    .desktop-topbar {
-        position: fixed;
-        top: 0;
-        left: 82px;
-        right: 0;
-        height: 60px;
-        z-index: 950;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 24px;
-        padding: 0 36px;
-        background: rgba(15, 23, 42, 0.92);
-        backdrop-filter: blur(10px);
-        border-bottom: 1px solid rgba(148, 163, 184, 0.16);
-    }
-
-    .desktop-topbar-brand {
-        font-size: 14px;
-        font-weight: 700;
-        color: #f8fafc;
-        text-decoration: none;
-        white-space: nowrap;
-    }
-
-    .desktop-topbar-links {
-        display: flex;
-        align-items: center;
-        gap: 20px;
-    }
-
-    .desktop-topbar-links a {
-        color: #cbd5e1;
-        text-decoration: none;
-        font-size: 13px;
-        font-weight: 500;
-        white-space: nowrap;
-        transition: color 150ms ease;
-    }
-
-    .desktop-topbar-links a:hover,
-    .desktop-topbar-links a:focus-visible {
-        color: #a5b4fc;
-    }
-
-    .desktop-topbar-actions {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-    }
-
-    .desktop-topbar-lang {
-        min-width: 42px;
-        height: 34px;
-        padding: 0 10px;
-        border-radius: 8px;
-        border: 1px solid rgba(129, 140, 248, 0.4);
-        background: rgba(79, 70, 229, 0.16);
-        color: #c7d2fe;
-        font-size: 12px;
-        font-weight: 700;
-        cursor: pointer;
-    }
-
-    .desktop-topbar-lang:hover {
-        background: var(--primary-fill);
-        color: #ffffff;
-    }
-
-    .desktop-topbar-cv {
-        display: inline-flex;
-        align-items: center;
-        height: 34px;
-        padding: 0 14px;
-        border-radius: 8px;
-        background: var(--primary-fill);
-        color: #ffffff;
-        font-size: 12px;
-        font-weight: 600;
-        text-decoration: none;
-        white-space: nowrap;
-    }
-
-    .desktop-topbar-cv:hover {
-        background: #4338ca;
-        color: #ffffff;
-    }
-
-    .hero-fullscreen {
-        padding-top: 64px;
-    }
-}
+/* Removed desktop topbar: navigation uses the left sidebar on desktop. */
 
 .hero-value-prop {
     margin: 14px 0 0;
@@ -6015,36 +5918,6 @@ a.contact-item:hover {
     width: 20px;
     height: 20px;
     object-fit: contain;
-}
-
-.scholarship-snapshot {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
-    margin-bottom: 40px;
-}
-
-.snapshot-card {
-    background: var(--dark-light);
-    border: 1px solid rgba(129, 140, 248, 0.28);
-    border-radius: 14px;
-    padding: 18px 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-}
-
-.snapshot-value {
-    font-size: clamp(1.2rem, 2vw, 1.5rem);
-    font-weight: 700;
-    color: #a5b4fc;
-    line-height: 1.2;
-}
-
-.snapshot-label {
-    font-size: 13px;
-    color: #cbd5e1;
-    line-height: 1.4;
 }
 
 .study-goal-points {
@@ -6266,19 +6139,110 @@ a.contact-item:hover {
     grid-column: span 3;
 }
 
+/* ===== Languages Horizontal Row List (Zero Lopsided Cards) ===== */
+.lang-rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.lang-row {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 0;
+    border-top: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.lang-row:first-child {
+    border-top: none;
+    padding-top: 6px;
+}
+
+.lang-row:last-child {
+    padding-bottom: 4px;
+}
+
+.lang-row-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #f8fafc;
+}
+
+.lang-row-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.lang-row-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.lang-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    color: #e2e8f0;
+    font-size: 12px;
+    font-weight: 600;
+    width: fit-content;
+}
+
+.lang-badge--accent {
+    background: var(--primary-fill);
+    border-color: #6366f1;
+    color: #ffffff;
+}
+
+.lang-row-meta {
+    font-size: 13px;
+    color: #e2e8f0;
+    font-weight: 500;
+}
+
+.lang-row-note {
+    font-size: 12.5px;
+    color: #94a3b8;
+}
+
+@media (max-width: 767px) {
+    .lang-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .lang-row .skills-language-cert-link {
+        justify-self: start;
+    }
+}
+
 .gallery-media-frame {
     width: 100%;
     aspect-ratio: 4 / 3;
     overflow: hidden;
-    background: #111b2e;
+    background: #0b1222;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .gallery-media-img {
     width: 100%;
     height: 100%;
     display: block;
-    object-fit: cover;
-    object-position: top center;
+    object-fit: contain;
+    object-position: center;
 }
 
 .gallery-caption-strip {
@@ -6333,29 +6297,7 @@ a.contact-item:hover {
     }
 }
 
-/* ===== Audit Remediation Phase 5: Footer Availability & WhatsApp CTA ===== */
-.footer-availability {
-    margin: 12px 0 0;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 12px;
-    border-radius: 999px;
-    background: rgba(34, 197, 94, 0.12);
-    border: 1px solid rgba(74, 222, 128, 0.35);
-    color: #bbf7d0;
-    font-size: 12px;
-    font-weight: 600;
-}
-
-.footer-availability-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #4ade80;
-    flex-shrink: 0;
-}
-
+/* ===== Audit Remediation Phase 5: Footer WhatsApp CTA ===== */
 .contact-item--wa {
     color: #86efac !important;
 }

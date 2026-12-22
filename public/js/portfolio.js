@@ -414,7 +414,6 @@ function initLanguageToggle() {
     const buttons = [
         document.getElementById('languageToggle'),
         document.getElementById('mobileLanguageToggle'),
-        document.getElementById('topbarLanguageToggle'),
     ].filter(Boolean);
     const routeLang = window.location.pathname === '/id' ? 'id' : window.location.pathname === '/en' ? 'en' : null;
     const initialLang = routeLang || (window.portfolioInitialLang === 'id' ? 'id' : null);
