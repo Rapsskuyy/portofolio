@@ -134,7 +134,7 @@ class YtbOverhaulComplianceTest extends TestCase
         $response->assertSee('lang-rows', false);
         $response->assertSee('2024-2026 (2 Terms)', false);
         $response->assertSee('2022-2024 (2 Terms)', false);
-        $response->assertSee('gallery-bento-grid', false);
+        $response->assertSee('masonry-grid', false);
         $response->assertSee('Native', false);
 
         // FR-11 & FR-14: Interactive modal and gallery hooks.
