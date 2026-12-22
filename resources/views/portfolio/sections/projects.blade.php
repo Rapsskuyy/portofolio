@@ -7,6 +7,14 @@
 
                 <p class="section-subtitle" data-i18n="projects.subtitle">Applied portfolio showcasing Backend Systems, Fullstack Web Applications, Mobile Tools, and 3D Modeling from Grade 10 to Present</p>
 
+                <div class="project-filter-bar" role="tablist" aria-label="Filter projects by category">
+                    <button type="button" class="project-filter-btn active" role="tab" aria-selected="true" data-project-filter="all" data-i18n="projects.filters.all">All</button>
+                    <button type="button" class="project-filter-btn" role="tab" aria-selected="false" data-project-filter="web" data-i18n="projects.filters.web">Backend &amp; Web</button>
+                    <button type="button" class="project-filter-btn" role="tab" aria-selected="false" data-project-filter="mobile" data-i18n="projects.filters.mobile">Mobile</button>
+                    <button type="button" class="project-filter-btn" role="tab" aria-selected="false" data-project-filter="3d" data-i18n="projects.filters.3d">3D &amp; Game</button>
+                    <button type="button" class="project-filter-btn" role="tab" aria-selected="false" data-project-filter="uiux" data-i18n="projects.filters.uiux">UI/UX</button>
+                </div>
+
                 @php
                     $caseStudies = config('project-case-studies', []);
                 @endphp
@@ -25,8 +33,19 @@
                         $isUpcoming = !empty($caseStudy['is_upcoming']);
                         $techList = $codingProject->getTechnologiesArray();
                         $hasDetail = (bool) $codingProject->projectDetail;
+                        $filterHaystack = strtolower($cpTitleEn.' '.$cpCatEn.' '.implode(' ', $techList));
+                        if (str_contains($filterHaystack, 'roblox') || str_contains($filterHaystack, 'blender') || str_contains($filterHaystack, '3d') || str_contains($filterHaystack, 'unity')) {
+                            $filterGroup = '3d';
+                        } elseif (str_contains($filterHaystack, 'mobile') || str_contains($filterHaystack, 'android') || str_contains($filterHaystack, 'kotlin')) {
+                            $filterGroup = 'mobile';
+                        } elseif (str_contains($filterHaystack, 'ui/ux') || str_contains($filterHaystack, 'figma') || str_contains($filterHaystack, 'design')) {
+                            $filterGroup = 'uiux';
+                        } else {
+                            $filterGroup = 'web';
+                        }
                     @endphp
                     <article class="project-card-new project-card--interactive {{ $isFlagship ? 'project-card--flagship' : '' }}"
+                        data-filter-group="{{ $filterGroup }}"
                         @if($hasDetail)
                             data-project-detail-trigger="{{ $codingProject->id }}"
                         @else

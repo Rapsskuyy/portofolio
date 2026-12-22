@@ -71,6 +71,7 @@ async function startPhpServer(onExit) {
         path.join(phpDirectory, 'php'),
         [
             '-c', path.join(phpDirectory, 'php.ini'),
+            '-d', 'expose_php=0',
             '-d', `extension_dir=${path.join(phpDirectory, 'modules')}`,
             '-S', `${host}:${port}`,
             '-t', applicationDirectory,

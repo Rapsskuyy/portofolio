@@ -5,6 +5,7 @@
                         <h3 class="footer-name" data-i18n="footer.name">Raffa Nur Musyaffa</h3>
                         <p class="footer-tagline" data-i18n="footer.tagline">Aspiring Backend Systems Engineer | SMKN 1 Depok</p>
                         <p class="footer-description" data-i18n="footer.desc">Building Laravel web applications, REST APIs, and structured databases.</p>
+                        <p class="footer-availability"><span class="footer-availability-dot" aria-hidden="true"></span><span data-i18n="footer.availability">Open for Backend Internship / Collaboration 2027</span></p>
                     </div>
 
                     <div class="footer-actions">
@@ -14,6 +15,10 @@
                                 <a href="mailto:{{ config('profile.email') }}" class="contact-item">
                                     <i class="fas fa-envelope" aria-hidden="true"></i>
                                     <span>{{ config('profile.email') }}</span>
+                                </a>
+                                <a href="https://wa.me/{{ config('profile.phone_e164') }}" target="_blank" rel="noopener noreferrer" class="contact-item contact-item--wa">
+                                    <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                                    <span data-i18n="footer.whatsapp">Chat on WhatsApp</span>
                                 </a>
                                 <a href="tel:+{{ config('profile.phone_e164') }}" class="contact-item">
                                     <i class="fas fa-phone" aria-hidden="true"></i>

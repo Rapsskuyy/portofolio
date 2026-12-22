@@ -15,8 +15,10 @@ use Illuminate\View\View;
 
 class PortfolioController extends Controller
 {
-    public function index(): Response
+    public function index(string $initialLang = 'en'): Response
     {
+        $resolvedLang = in_array($initialLang, ['en', 'id'], true) ? $initialLang : 'en';
+
         $data = Cache::remember('portfolio.home.data', now()->addMinutes(5), static function (): array {
             return [
                 'educations' => Education::orderBy('id')->get(),
@@ -28,8 +30,20 @@ class PortfolioController extends Controller
             ];
         });
 
+        $data['initialLang'] = $resolvedLang;
+
         return response()->view('portfolio.index', $data)
             ->header('Cache-Control', 'public, max-age=0, s-maxage=60, stale-while-revalidate=300');
+    }
+
+    public function indexEn(): Response
+    {
+        return $this->index('en');
+    }
+
+    public function indexId(): Response
+    {
+        return $this->index('id');
     }
 
     public function guestbook(): View
@@ -53,6 +67,18 @@ class PortfolioController extends Controller
         <lastmod>{$lastMod}</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
+    </url>
+    <url>
+        <loc>{$baseUrl}/en</loc>
+        <lastmod>{$lastMod}</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>{$baseUrl}/id</loc>
+        <lastmod>{$lastMod}</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
     </url>
     <url>
         <loc>{$baseUrl}/guestbook</loc>

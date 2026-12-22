@@ -1,5 +1,8 @@
+@php
+    $pageLang = isset($initialLang) && in_array($initialLang, ['en', 'id'], true) ? $initialLang : 'en';
+@endphp
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ $pageLang }}">
 <head>
     @php
         $portfolioCssPath = file_exists(public_path('css/portfolio.min.css')) ? 'css/portfolio.min.css' : 'css/portfolio.css';
@@ -11,9 +14,14 @@
             'id' => require resource_path('lang/id/portfolio.php'),
         ];
         $canonicalBase = rtrim((string) config('public-site.public_url', url('/')), '/');
-        $canonicalUrl = $canonicalBase.'/';
-        $ogImage = asset('images/profile/profilrappa_original_raw.webp');
-        $metaDescription = 'Personal portfolio and scholarship dossier of Raffa Nur Musyaffa, Grade 12 PPLG student at SMKN 1 Depok focused on Backend Engineering, Laravel systems, and student governance leadership.';
+        $canonicalUrl = $pageLang === 'id' ? $canonicalBase.'/id' : (request()->is('en') ? $canonicalBase.'/en' : $canonicalBase.'/');
+        $ogImage = asset('images/og-banner.png');
+        $pageTitle = $pageLang === 'id'
+            ? 'Raffa Nur Musyaffa - Portofolio & Berkas Beasiswa'
+            : 'Raffa Nur Musyaffa - Portfolio & Scholarship Dossier';
+        $metaDescription = $pageLang === 'id'
+            ? 'Portofolio dan berkas beasiswa Raffa Nur Musyaffa, siswa kelas 12 PPLG SMKN 1 Depok berfokus pada Backend Engineering, sistem Laravel, E-Voting 1.500 pengguna, dan Medali Emas OSBN 2026.'
+            : 'Personal portfolio and scholarship dossier of Raffa Nur Musyaffa, Grade 12 PPLG student at SMKN 1 Depok focused on Backend Engineering, Laravel systems, E-Voting for 1,500 users, and OSBN 2026 Gold Medal.';
         $personSchema = [
             '@context' => 'https://schema.org',
             '@type' => 'Person',
@@ -36,21 +44,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title data-i18n="meta.title">Raffa Nur Musyaffa - Portfolio & Scholarship Dossier</title>
+    <title data-i18n="meta.title">{{ $pageTitle }}</title>
     <meta name="description" content="{{ $metaDescription }}">
     <meta name="author" content="{{ config('profile.name') }}">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0f172a">
     <link rel="canonical" href="{{ $canonicalUrl }}">
-    <link rel="alternate" hreflang="en" href="{{ $canonicalUrl }}">
-    <link rel="alternate" hreflang="id" href="{{ $canonicalUrl }}">
-    <link rel="alternate" hreflang="x-default" href="{{ $canonicalUrl }}">
+    <link rel="alternate" hreflang="en" href="{{ $canonicalBase }}/en">
+    <link rel="alternate" hreflang="id" href="{{ $canonicalBase }}/id">
+    <link rel="alternate" hreflang="x-default" href="{{ $canonicalBase }}/">
     <meta property="og:type" content="website">
+    <meta property="og:locale" content="{{ $pageLang === 'id' ? 'id_ID' : 'en_US' }}">
     <meta property="og:site_name" content="{{ config('profile.name') }}">
-    <meta property="og:title" content="Raffa Nur Musyaffa - Portfolio & Scholarship Dossier">
+    <meta property="og:title" content="{{ $pageTitle }}">
     <meta property="og:description" content="{{ $metaDescription }}">
     <meta property="og:url" content="{{ $canonicalUrl }}">
     <meta property="og:image" content="{{ $ogImage }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Raffa Nur Musyaffa - Portfolio & Scholarship Dossier">
+    <meta name="twitter:title" content="{{ $pageTitle }}">
     <meta name="twitter:description" content="{{ $metaDescription }}">
     <meta name="twitter:image" content="{{ $ogImage }}">
     <script type="application/ld+json">{!! json_encode($personSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
@@ -89,6 +102,7 @@
 
     <script>
         window.portfolioTranslations = @json($portfolioTranslations);
+        window.portfolioInitialLang = @json($pageLang);
     </script>
     <script src="{{ asset($portfolioJsPath) }}?v={{ $portfolioJsVersion }}" defer></script>
 

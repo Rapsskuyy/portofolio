@@ -4,7 +4,7 @@
             <div class="footer-col">
                 <div class="footer-brand">
                     <span class="footer-dot" aria-hidden="true"></span>
-                    <span class="footer-brand-name">rnm.sys</span>
+                    <span class="footer-brand-name">Raffa Nur Musyaffa</span>
                 </div>
                 <p class="footer-text" data-i18n="connect.footerBio">Backend developer and systems architect focused on database integrity and secure web application design.</p>
                 <div class="footer-status">

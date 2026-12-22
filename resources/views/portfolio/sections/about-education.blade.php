@@ -1,5 +1,24 @@
         <section id="about" class="about-section-new" data-section-reveal>
             <div class="container-fluid px-4">
+                <div class="scholarship-snapshot" aria-label="Key academic and project highlights">
+                    <div class="snapshot-card">
+                        <strong class="snapshot-value">88-91/100</strong>
+                        <span class="snapshot-label" data-i18n="about.snapshot.avgLabel">Report Card Avg · #1 Grade 11</span>
+                    </div>
+                    <div class="snapshot-card">
+                        <strong class="snapshot-value">1,000-1,500</strong>
+                        <span class="snapshot-label" data-i18n="about.snapshot.evoteLabel">E-Voting School Users</span>
+                    </div>
+                    <div class="snapshot-card">
+                        <strong class="snapshot-value" data-i18n="about.snapshot.osbnValue">Gold Medal</strong>
+                        <span class="snapshot-label" data-i18n="about.snapshot.osbnLabel">OSBN Informatics 2026</span>
+                    </div>
+                    <div class="snapshot-card">
+                        <strong class="snapshot-value" data-i18n="about.snapshot.leadValue">4 Years</strong>
+                        <span class="snapshot-label" data-i18n="about.snapshot.leadLabel">OSIS &amp; MPK Leadership</span>
+                    </div>
+                </div>
+
                 <h2 class="section-title-modern">
                     <span class="title-number" data-i18n="about.sectionNum">01.</span>
                     <span class="title-text" data-i18n="about.sectionTitle">About Me</span>
@@ -10,7 +29,7 @@
                         <div class="about-intro-card">
                             <div class="intro-header">
                                 <h3 class="intro-title" data-i18n="about.introTitle">Hello!</h3>
-                                <div class="intro-badge" data-i18n="about.badge">Student Developer &amp; Scholar Aspirant</div>
+                                <div class="intro-badge" data-i18n="about.badge">Backend Engineer Student · Target: B.Sc. Computer Engineering 2027</div>
                             </div>
 
                             <div class="intro-body">
@@ -19,7 +38,7 @@
                                 </p>
 
                                 <p class="intro-text" data-i18n="about.bio2">
-                                    I have a deep commitment to programming, particularly in Backend Engineering and Systems Architecture. Beyond academic coursework, I actively serve in school governance organizations (MPK &amp; OSIS), cultivating strong leadership, public communication, and collaborative problem-solving skills.
+                                    I maintain an 88-91/100 report card average (ranked #1 in class, Grade 11) while building dependable web systems for schools and serving two terms each in MPK and OSIS.
                                 </p>
                             </div>
                         </div>
@@ -28,11 +47,16 @@
                     <div class="about-sidebar">
                         <div class="info-card card-education">
                             <div class="info-card-icon">
-                                <i class="fas fa-graduation-cap"></i>
+                                <i class="fas fa-graduation-cap" aria-hidden="true"></i>
                             </div>
                             <div class="info-card-content">
-                                <h4 data-i18n="about.studyGoalTitle">Study Goal</h4>
-                                <p data-i18n="about.studyGoalDesc">Pursuing Computer Engineering in Türkiye (public universities such as METU, İTÜ, and Boğaziçi University), focused on building secure, dependable systems for schools and public services.</p>
+                                <h4 data-i18n="about.studyGoalTitle">Study Goal &amp; Why Türkiye?</h4>
+                                <p data-i18n="about.studyGoalDesc">Targeting Computer Engineering in Türkiye (METU, İTÜ, Boğaziçi University) to deepen backend architecture and system security for schools and public services.</p>
+                                <ul class="study-goal-points">
+                                    <li data-i18n="about.whyTurkey.problem">Problem: Many school and public-service workflows remain manual, slow, or fragile on low-spec devices.</li>
+                                    <li data-i18n="about.whyTurkey.why">Why Türkiye: Strong public engineering programs in English with applied systems and security research.</li>
+                                    <li data-i18n="about.whyTurkey.impact">5-Year Impact: Return to design reliable, accessible digital infrastructure for education and public institutions.</li>
+                                </ul>
                             </div>
                         </div>
                     </div>

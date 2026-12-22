@@ -17,7 +17,7 @@
     <title>{{ $pageTitle }}</title>
     <meta name="description" content="{{ $pageDescription }}">
     <meta name="author" content="{{ config('profile.name') }}">
-    <meta name="theme-color" content="#09090b">
+    <meta name="theme-color" content="#0f172a">
     <link rel="canonical" href="{{ $canonicalUrl }}">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="{{ config('profile.name') }}">
@@ -37,7 +37,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 
     @vite(['resources/css/app.css'])
     @yield('styles')
@@ -49,14 +49,13 @@
             <div class="site-container flex items-center justify-between gap-5">
                 <a href="{{ route('portfolio.home') }}" class="nav-logo">
                     <img src="{{ asset('favicon.svg') }}" alt="" width="22" height="22" class="rounded-md">
-                    <span>rnm.sys</span>
+                    <span>Raffa Nur Musyaffa</span>
                 </a>
 
                 <div class="hidden md:flex items-center">
                     <a href="{{ route('portfolio.home') }}" class="nav-link" data-i18n="nav.home">Home</a>
                     <a href="{{ route('portfolio.home') }}#projects" class="nav-link" data-i18n="nav.projects">Projects</a>
-                    <a href="{{ route('portfolio.home') }}#contact" class="nav-link" data-i18n="nav.contact">Contact</a>
-                    <a href="{{ route('portfolio.guestbook') }}" class="nav-link {{ Request::routeIs('portfolio.guestbook') ? 'active' : '' }}" @if(Request::routeIs('portfolio.guestbook')) aria-current="page" @endif data-i18n="nav.connect">Connect</a>
+                    <a href="{{ route('portfolio.guestbook') }}" class="nav-link {{ Request::routeIs('portfolio.guestbook') ? 'active' : '' }}" @if(Request::routeIs('portfolio.guestbook')) aria-current="page" @endif data-i18n="nav.connect">Contact</a>
                 </div>
 
                 <div class="flex items-center gap-2">

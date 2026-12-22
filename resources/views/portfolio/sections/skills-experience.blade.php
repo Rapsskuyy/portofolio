@@ -131,9 +131,15 @@
                             <strong data-i18n="skills.spoken.indonesian">Indonesian</strong>
                             <span class="skills-language-level" data-i18n="skills.spoken.indonesianLevel">Native</span>
                         </li>
-                        <li class="skills-language-item">
-                            <strong data-i18n="skills.spoken.english">English</strong>
-                            <span class="skills-language-level" data-i18n="skills.spoken.englishLevel">Basic · TOEIC Certified, 2026</span>
+                        <li class="skills-language-item skills-language-item--toeic">
+                            <div class="skills-language-main">
+                                <strong data-i18n="skills.spoken.english">English</strong>
+                                <span class="skills-language-level" data-i18n="skills.spoken.englishLevel">TOEIC 485/990 (Listening 335, Reading 150) · Jul 2026 · Preparing for IELTS/TOEFL for 2027 intake</span>
+                            </div>
+                            <a href="{{ asset('images/achievements/toeic-2026-redacted.webp') }}" target="_blank" rel="noopener noreferrer" class="skills-language-cert-link">
+                                <i class="fas fa-file-alt" aria-hidden="true"></i>
+                                <span data-i18n="skills.spoken.viewCert">View Certificate</span>
+                            </a>
                         </li>
                     </ul>
                 </div>
@@ -160,38 +166,42 @@
 
                     <div class="experience-card-2x2 timeline-item-h">
                         <div class="experience-meta-row">
-                            <span class="experience-year-badge"><i class="fas fa-calendar-alt" aria-hidden="true"></i> 2022-2023</span>
-                            <span class="experience-org-badge"><i class="fas fa-users" aria-hidden="true"></i> <span data-i18n="experience.exp1.org">OSIS SMPN 15 Depok</span></span>
+                            <span class="experience-year-badge"><i class="fas fa-calendar-alt" aria-hidden="true"></i> <span data-i18n="experience.mpk.year">2024-2026 (2 Terms)</span></span>
+                            <span class="experience-org-badge"><i class="fas fa-university" aria-hidden="true"></i> <span data-i18n="experience.mpk.org">MPK SMKN 1 Depok</span></span>
                         </div>
-                        <h3 class="experience-title" data-i18n="experience.exp1.role">Vice President</h3>
-                        <p class="experience-desc" data-i18n="experience.exp1.desc">Assisted the President in directing council initiatives, managing student welfare programs, and overseeing departmental task forces.</p>
+                        <h3 class="experience-title" data-i18n="experience.mpk.role">Student Representative Council (MPK)</h3>
+                        <div class="experience-terms-list">
+                            <div class="experience-term-item">
+                                <span class="experience-term-period" data-i18n="experience.mpk.term1Year">2024-2025</span>
+                                <strong class="experience-term-role" data-i18n="experience.mpk.term1Role">Member, Commission B</strong>
+                                <p class="experience-term-desc" data-i18n="experience.mpk.term1Desc">Legislative oversight, strategic program planning, and student aspiration governance.</p>
+                            </div>
+                            <div class="experience-term-item">
+                                <span class="experience-term-period" data-i18n="experience.mpk.term2Year">2025-2026</span>
+                                <strong class="experience-term-role" data-i18n="experience.mpk.term2Role">Member, Commission B &amp; Organizing Chairman, Plenary Assembly 2025</strong>
+                                <p class="experience-term-desc" data-i18n="experience.mpk.term2Desc">Second-term oversight, mentoring junior delegates, and leading quarterly council evaluations.</p>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="experience-card-2x2 timeline-item-h">
                         <div class="experience-meta-row">
-                            <span class="experience-year-badge"><i class="fas fa-calendar-alt" aria-hidden="true"></i> 2023-2024</span>
-                            <span class="experience-org-badge"><i class="fas fa-users" aria-hidden="true"></i> <span data-i18n="experience.exp2.org">OSIS SMPN 15 Depok</span></span>
+                            <span class="experience-year-badge"><i class="fas fa-calendar-alt" aria-hidden="true"></i> <span data-i18n="experience.osis.year">2022-2024 (2 Terms)</span></span>
+                            <span class="experience-org-badge"><i class="fas fa-users" aria-hidden="true"></i> <span data-i18n="experience.osis.org">OSIS SMPN 15 Depok</span></span>
                         </div>
-                        <h3 class="experience-title" data-i18n="experience.exp2.role">Head of Political Affairs</h3>
-                        <p class="experience-desc" data-i18n="experience.exp2.desc">Led student civic engagement initiatives and coordinated school democracy programs across student committees.</p>
-                    </div>
-
-                    <div class="experience-card-2x2 timeline-item-h">
-                        <div class="experience-meta-row">
-                            <span class="experience-year-badge"><i class="fas fa-calendar-alt" aria-hidden="true"></i> 2024-2025</span>
-                            <span class="experience-org-badge"><i class="fas fa-university" aria-hidden="true"></i> <span data-i18n="experience.exp3.org">MPK SMKN 1 Depok</span></span>
+                        <h3 class="experience-title" data-i18n="experience.osis.role">Student Council (OSIS)</h3>
+                        <div class="experience-terms-list">
+                            <div class="experience-term-item">
+                                <span class="experience-term-period" data-i18n="experience.osis.term1Year">2022-2023</span>
+                                <strong class="experience-term-role" data-i18n="experience.osis.term1Role">Vice President</strong>
+                                <p class="experience-term-desc" data-i18n="experience.osis.term1Desc">Co-led internal council coordination, student welfare programs, and departmental task forces.</p>
+                            </div>
+                            <div class="experience-term-item">
+                                <span class="experience-term-period" data-i18n="experience.osis.term2Year">2023-2024</span>
+                                <strong class="experience-term-role" data-i18n="experience.osis.term2Role">Head of Political Affairs</strong>
+                                <p class="experience-term-desc" data-i18n="experience.osis.term2Desc">Led student civic engagement initiatives and school democracy programs.</p>
+                            </div>
                         </div>
-                        <h3 class="experience-title" data-i18n="experience.exp3.role">Member, Commission B</h3>
-                        <p class="experience-desc" data-i18n="experience.exp3.desc">Executed legislative oversight, strategic program planning, and student aspiration governance.</p>
-                    </div>
-
-                    <div class="experience-card-2x2 timeline-item-h">
-                        <div class="experience-meta-row">
-                            <span class="experience-year-badge"><i class="fas fa-calendar-alt" aria-hidden="true"></i> 2025-2026</span>
-                            <span class="experience-org-badge"><i class="fas fa-award" aria-hidden="true"></i> <span data-i18n="experience.exp4.org">MPK SMKN 1 Depok</span></span>
-                        </div>
-                        <h3 class="experience-title" data-i18n="experience.exp4.role">Member, Commission B</h3>
-                        <p class="experience-desc" data-i18n="experience.exp4.desc">Continued legislative oversight for a second term, mentoring junior delegates and reviewing student program effectiveness.</p>
                     </div>
                 </div>
             </div>

@@ -25,16 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initSidebarRail(sidebarNav);
     initMobileMoreNav();
     initLanguageToggle();
-    const deferNonCriticalWork = (callback) => {
-        if ('requestIdleCallback' in window) {
-            window.requestIdleCallback(callback, { timeout: 1200 });
-            return;
-        }
-
-        window.setTimeout(callback, 0);
-    };
-
-    deferNonCriticalWork(() => initHeroProfileRotation(prefersReducedMotion));
+    // Hero portrait stays fixed (no multi-image rotation) for consistent branding.
 
     navLinks.forEach((link) => {
         link.addEventListener('click', (event) => {
@@ -155,12 +146,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function adjustMasonry() {
-        const grid = document.querySelector('.masonry-grid');
-        if (grid) grid.style.columnCount = window.innerWidth <= 768 ? '1' : window.innerWidth <= 1200 ? '2' : '3';
+        // Gallery now uses a responsive 12-column CSS Bento Grid (no JS column-count override).
     }
     window.addEventListener('resize', adjustMasonry, { passive: true });
     adjustMasonry();
     initExpandableSections();
+    initProjectFilters();
     initProjectModals();
     initGalleryTapCaptions();
 
@@ -420,8 +411,14 @@ function initLanguageToggle() {
     if (!translations?.en || !translations?.id) return;
 
     const getValue = (language, key) => key.split('.').reduce((value, part) => value?.[part], translations[language]);
-    const buttons = [document.getElementById('languageToggle'), document.getElementById('mobileLanguageToggle')].filter(Boolean);
-    let language = safeStorageGet(window.localStorage, 'portfolio-language') === 'id' ? 'id' : 'en';
+    const buttons = [
+        document.getElementById('languageToggle'),
+        document.getElementById('mobileLanguageToggle'),
+        document.getElementById('topbarLanguageToggle'),
+    ].filter(Boolean);
+    const routeLang = window.location.pathname === '/id' ? 'id' : window.location.pathname === '/en' ? 'en' : null;
+    const initialLang = routeLang || (window.portfolioInitialLang === 'id' ? 'id' : null);
+    let language = initialLang || (safeStorageGet(window.localStorage, 'portfolio-language') === 'id' ? 'id' : 'en');
 
     const applyLanguage = (nextLanguage) => {
         language = nextLanguage === 'id' ? 'id' : 'en';
@@ -562,6 +559,11 @@ function initExpandableSections() {
                 items.forEach((item) => {
                     const wasHidden = item.classList.contains('expand-item-collapsed');
                     item.classList.remove('expand-item-collapsed');
+                    if (wasHidden) {
+                        item.querySelectorAll('img[loading="lazy"]').forEach((img) => {
+                            img.loading = 'eager';
+                        });
+                    }
                     if (wasHidden && animate) {
                         item.classList.add('expand-item-animating');
                         window.setTimeout(() => {
@@ -786,6 +788,46 @@ function initGalleryTapCaptions() {
 
     document.addEventListener('click', (event) => {
         if (!event.target.closest('[data-gallery-card]')) closeAll();
+    });
+}
+
+function initProjectFilters() {
+    const buttons = [...document.querySelectorAll('[data-project-filter]')];
+    const cards = [...document.querySelectorAll('#projectsGrid .project-card-new')];
+    const controls = document.getElementById('projectsExpandControls');
+    if (!buttons.length || !cards.length) return;
+
+    buttons.forEach((button) => {
+        button.addEventListener('click', () => {
+            const filter = button.dataset.projectFilter || 'all';
+            buttons.forEach((btn) => {
+                const isActive = btn === button;
+                btn.classList.toggle('active', isActive);
+                btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+            });
+
+            if (filter === 'all') {
+                cards.forEach((card) => {
+                    card.hidden = false;
+                });
+                if (controls) controls.classList.remove('d-none');
+                return;
+            }
+
+            if (controls) controls.classList.add('d-none');
+            cards.forEach((card) => {
+                const matches = card.dataset.filterGroup === filter;
+                card.hidden = !matches;
+                if (matches) {
+                    card.classList.remove('expand-item-collapsed');
+                    card.style.opacity = '1';
+                    card.style.transform = 'none';
+                    card.querySelectorAll('img[loading="lazy"]').forEach((img) => {
+                        img.loading = 'eager';
+                    });
+                }
+            });
+        });
     });
 }
 

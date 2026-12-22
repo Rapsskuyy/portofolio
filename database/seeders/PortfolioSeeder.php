@@ -19,22 +19,28 @@ class PortfolioSeeder extends Seeder
         Education::updateOrCreate(
             ['institution' => 'SDN Cibubur 10'],
             [
-                'degree' => 'Sekolah Dasar',
-                'field_of_study' => 'Pendidikan Dasar',
-                'start_year' => '2014/2015',
-                'end_year' => '2019/2020',
-                'description' => 'Dasar pendidikan dan pembentukan karakter',
+                'degree' => 'Elementary School',
+                'degree_id' => 'Sekolah Dasar',
+                'field_of_study' => 'Primary Education',
+                'field_of_study_id' => 'Pendidikan Dasar',
+                'start_year' => '2015',
+                'end_year' => '2021',
+                'description' => 'Fundamental elementary education and core academic character building.',
+                'description_id' => 'Pendidikan dasar dan pembentukan karakter akademik yang fundamental.',
             ]
         );
 
         Education::updateOrCreate(
             ['institution' => 'SMPN 15 Depok'],
             [
-                'degree' => 'Sekolah Menengah Pertama',
-                'field_of_study' => 'Pendidikan Umum',
-                'start_year' => '2021/2022',
-                'end_year' => '2023/2024',
-                'description' => 'Pendidikan menengah dengan fokus akademik',
+                'degree' => 'Junior High School',
+                'degree_id' => 'Sekolah Menengah Pertama',
+                'field_of_study' => 'General Academic Curriculum',
+                'field_of_study_id' => 'Kurikulum Akademik Umum',
+                'start_year' => '2021',
+                'end_year' => '2024',
+                'description' => 'Secondary education with strong academic standing and two terms of OSIS leadership (Vice President 2022-2023, Head of Political Affairs 2023-2024).',
+                'description_id' => 'Pendidikan menengah dengan capaian akademik baik dan dua periode kepemimpinan OSIS (Wakil Ketua 2022-2023, Kepala Bidang Politik 2023-2024).',
             ]
         );
 

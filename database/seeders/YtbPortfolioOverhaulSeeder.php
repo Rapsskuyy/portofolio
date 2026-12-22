@@ -27,6 +27,36 @@ class YtbPortfolioOverhaulSeeder extends Seeder
     private function syncEducation(): void
     {
         Education::updateOrCreate(
+            ['institution' => 'SDN Cibubur 10'],
+            [
+                'institution_id' => 'SDN Cibubur 10',
+                'degree' => 'Elementary School',
+                'degree_id' => 'Sekolah Dasar',
+                'field_of_study' => 'Primary Education',
+                'field_of_study_id' => 'Pendidikan Dasar',
+                'start_year' => '2015',
+                'end_year' => '2021',
+                'description' => 'Fundamental elementary education and core academic character building.',
+                'description_id' => 'Pendidikan dasar dan pembentukan karakter akademik yang fundamental.',
+            ]
+        );
+
+        Education::updateOrCreate(
+            ['institution' => 'SMPN 15 Depok'],
+            [
+                'institution_id' => 'SMPN 15 Depok',
+                'degree' => 'Junior High School',
+                'degree_id' => 'Sekolah Menengah Pertama',
+                'field_of_study' => 'General Academic Curriculum',
+                'field_of_study_id' => 'Kurikulum Akademik Umum',
+                'start_year' => '2021',
+                'end_year' => '2024',
+                'description' => 'Secondary education with strong academic standing and two terms of OSIS leadership (Vice President 2022-2023, Head of Political Affairs 2023-2024).',
+                'description_id' => 'Pendidikan menengah dengan capaian akademik baik dan dua periode kepemimpinan OSIS (Wakil Ketua 2022-2023, Kepala Bidang Politik 2023-2024).',
+            ]
+        );
+
+        Education::updateOrCreate(
             ['institution' => 'SMKN 1 Depok'],
             [
                 'institution_id' => 'SMKN 1 Depok',
@@ -185,6 +215,9 @@ class YtbPortfolioOverhaulSeeder extends Seeder
 
     private function syncAchievements(): void
     {
+        // Replace legacy unscored TOEIC row so no duplicate appears.
+        Achievement::where('title', 'TOEIC Certificate')->delete();
+
         $items = [
             [
                 'title' => 'Gold Medalist - Informatics Olympiad',
@@ -200,15 +233,15 @@ class YtbPortfolioOverhaulSeeder extends Seeder
                 'is_visible' => true,
             ],
             [
-                'title' => 'TOEIC Certificate',
-                'title_id' => 'Sertifikat TOEIC',
-                'issuer' => 'ETS',
-                'issuer_id' => 'ETS',
+                'title' => 'TOEIC Listening & Reading Certificate (485/990)',
+                'title_id' => 'Sertifikat TOEIC Listening & Reading (485/990)',
+                'issuer' => 'ETS / PT International Test Center (Direktorat SMK)',
+                'issuer_id' => 'ETS / PT International Test Center (Direktorat SMK)',
                 'category' => 'certification',
-                'issued_date' => '2026',
-                'description' => 'English proficiency certification (Basic level). Score omitted until physical certificate verification.',
-                'description_id' => 'Sertifikasi bahasa Inggris (tingkat Basic). Skor tidak dicantumkan sampai sertifikat fisik terverifikasi.',
-                'credential_url' => null,
+                'issued_date' => 'Jul 2026',
+                'description' => 'Official score: 485/990 (Listening: 335, Reading: 150). Test date 29 July 2026, valid until 29 July 2028. Preparing for IELTS/TOEFL ahead of 2027 intake. Personal ID, date of birth, serial number, and QR code are redacted.',
+                'description_id' => 'Skor resmi: 485/990 (Listening: 335, Reading: 150). Tanggal tes 29 Juli 2026, berlaku hingga 29 Juli 2028. Sedang mempersiapkan IELTS/TOEFL untuk intake 2027. Nomor identitas, tanggal lahir, nomor seri, dan kode QR ditutup demi privasi.',
+                'credential_url' => '/images/achievements/toeic-2026-redacted.webp',
                 'order' => 2,
                 'is_visible' => true,
             ],
@@ -239,10 +272,14 @@ class YtbPortfolioOverhaulSeeder extends Seeder
     {
         foreach (CodingProject::all() as $project) {
             $dirty = false;
-            foreach (['title', 'title_id', 'description', 'description_id'] as $field) {
+            foreach (['title', 'title_id', 'description', 'description_id', 'category', 'category_id'] as $field) {
                 $raw = $project->getRawOriginal($field);
-                if (is_string($raw) && str_contains($raw, '—')) {
-                    $project->{$field} = str_replace('—', '-', $raw);
+                if (! is_string($raw)) {
+                    continue;
+                }
+                $cleaned = str_replace(['—', '3d Model', '3d model', 'Typescript'], ['-', '3D Model', '3D Model', 'JavaScript'], $raw);
+                if ($cleaned !== $raw) {
+                    $project->{$field} = $cleaned;
                     $dirty = true;
                 }
             }

@@ -20,7 +20,7 @@ class YtbOverhaulComplianceTest extends TestCase
         $this->seedOverhaul();
         $this->seedOverhaul();
 
-        $this->assertDatabaseCount('educations', 1);
+        $this->assertDatabaseCount('educations', 3);
         $this->assertDatabaseCount('coding_projects', 2);
         $this->assertDatabaseCount('project_details', 2);
         $this->assertDatabaseCount('achievements', 3);
@@ -47,8 +47,15 @@ class YtbOverhaulComplianceTest extends TestCase
 
         // FR-01: Current grade and Türkiye study goal.
         $response->assertSee('12th-grade student at SMKN 1 Depok', false);
+        $response->assertSee('Raffa Nur <br>Musyaffa', false);
         $response->assertSee('Computer Engineering in Türkiye', false);
-        $response->assertSee('METU, İTÜ, and Boğaziçi University', false);
+        $response->assertSee('METU, İTÜ, Boğaziçi University', false);
+        $response->assertSee('desktop-topbar', false);
+        $response->assertSee('scholarship-snapshot', false);
+        $response->assertSee('hero-core-tools', false);
+        $this->assertStringNotContainsString('TeamViewer', $html);
+        $this->assertStringNotContainsString('NetBeans', $html);
+        $this->assertStringNotContainsString('Eclipse IDE', $html);
 
         // FR-02: Sequential section order in DOM (01 -> 07).
         $sectionOrder = [
@@ -102,14 +109,16 @@ class YtbOverhaulComplianceTest extends TestCase
         $response->assertSee('Achievements &amp; Certifications', false);
         $response->assertSee('Gold Medalist - Informatics Olympiad', false);
         $response->assertSee('Olimpiade Siswa Berprestasi Nasional (OSBN)', false);
-        $response->assertSee('TOEIC Certificate', false);
+        $response->assertSee('TOEIC Listening &amp; Reading Certificate (485/990)', false);
+        $response->assertSee('485/990', false);
+        $response->assertSee('toeic-2026-redacted.webp', false);
 
         // FR-08: Standardized leadership titles.
         $response->assertSee('Head of Political Affairs', false);
         $response->assertSee('Vice President', false);
         $response->assertSee('Member, Commission B', false);
 
-        // FR-10: Grouped skills (full 25 verified track-record stack) and Languages row.
+        // FR-10: Grouped skills (full 25 verified track-record stack) and Languages row (verified TOEIC 485/990).
         $response->assertSee('Programming &amp; Markup', false);
         $response->assertSee('Frameworks &amp; Libraries', false);
         $response->assertSee('Databases &amp; Hosting', false);
@@ -119,7 +128,10 @@ class YtbOverhaulComplianceTest extends TestCase
         $response->assertSee('Tailwind CSS', false);
         $response->assertSee('Android Studio', false);
         $response->assertSee('Vite', false);
-        $response->assertSee('Basic · TOEIC Certified, 2026', false);
+        $response->assertSee('TOEIC 485/990 (Listening 335, Reading 150)', false);
+        $response->assertSee('2024-2026 (2 Terms)', false);
+        $response->assertSee('2022-2024 (2 Terms)', false);
+        $response->assertSee('gallery-bento-grid', false);
         $response->assertSee('Native', false);
 
         // FR-11 & FR-14: Interactive modal and gallery hooks.
@@ -141,5 +153,33 @@ class YtbOverhaulComplianceTest extends TestCase
         $this->assertStringNotContainsString('—', $visibleHtml);
         $response->assertSee('id="guestbookModal"', false);
         $response->assertSee('raffa-nur-musyaffa-cv.pdf', false);
+        $response->assertSee('Send a Private Message', false);
+    }
+
+    public function test_bilingual_ssr_routes_hreflang_sitemap_og_and_security_headers(): void
+    {
+        $this->seedOverhaul();
+
+        $en = $this->get('/en');
+        $en->assertOk()
+            ->assertSee('<html lang="en">', false)
+            ->assertSee('hreflang="en" href="https://www.raffanm17.my.id/en"', false)
+            ->assertSee('hreflang="id" href="https://www.raffanm17.my.id/id"', false)
+            ->assertSee('hreflang="x-default" href="https://www.raffanm17.my.id/"', false)
+            ->assertSee('name="theme-color" content="#0f172a"', false)
+            ->assertSee('name="robots" content="index, follow"', false)
+            ->assertSee('og-banner.png', false)
+            ->assertHeaderMissing('X-Powered-By');
+
+        $id = $this->get('/id');
+        $id->assertOk()
+            ->assertSee('<html lang="id">', false)
+            ->assertSee('Portofolio &amp; Berkas Beasiswa', false)
+            ->assertSee('property="og:locale" content="id_ID"', false);
+
+        $this->get('/sitemap.xml')
+            ->assertOk()
+            ->assertSee('/en</loc>', false)
+            ->assertSee('/id</loc>', false);
     }
 }

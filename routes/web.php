@@ -33,6 +33,8 @@ Route::prefix('public-api')->name('public-api.')->group(function () {
 
 // Portfolio Routes
 Route::get('/', [PortfolioController::class, 'index'])->name('portfolio.home');
+Route::get('/en', [PortfolioController::class, 'indexEn'])->name('portfolio.en');
+Route::get('/id', [PortfolioController::class, 'indexId'])->name('portfolio.id');
 Route::get('/portfolio', [PortfolioController::class, 'index'])->name('portfolio.index');
 Route::get('/sitemap.xml', [PortfolioController::class, 'sitemap'])->name('portfolio.sitemap');
 Route::redirect('/about', '/#about', 301);

@@ -210,15 +210,15 @@
                     </div>
                 </div>
                 <div class="project-quick-image-wrap" id="projectQuickImageWrap" hidden>
-                    <img id="projectQuickImage" src="" alt="" loading="lazy" decoding="async">
+                    <img id="projectQuickImage" alt="" loading="eager" decoding="async">
                 </div>
                 <p class="project-detail-desc mt-3" id="projectQuickDesc"></p>
                 <div class="project-tech-stack mt-3" id="projectQuickTech"></div>
                 <div class="project-links-new mt-4" id="projectQuickLinks">
-                    <a id="projectQuickDemo" href="#" target="_blank" rel="noopener noreferrer" class="project-link-btn demo-btn" hidden>
+                    <a id="projectQuickDemo" target="_blank" rel="noopener noreferrer" class="project-link-btn demo-btn" hidden>
                         <i class="fas fa-external-link-alt" aria-hidden="true"></i> <span data-i18n="projects.liveDemo">Live Demo</span>
                     </a>
-                    <a id="projectQuickGithub" href="#" target="_blank" rel="noopener noreferrer" class="project-link-btn github-btn" hidden>
+                    <a id="projectQuickGithub" target="_blank" rel="noopener noreferrer" class="project-link-btn github-btn" hidden>
                         <i class="fab fa-github" aria-hidden="true"></i> <span data-i18n="projects.modal.viewGithub">View on GitHub</span>
                     </a>
                 </div>

@@ -1,6 +1,6 @@
 @extends('layouts.portfolio')
 
-@section('title', 'Connect - Raffa Nur Musyaffa')
+@section('title', 'Contact - Raffa Nur Musyaffa')
 
 @section('content')
 <div class="site-container">
@@ -46,17 +46,39 @@
     @endif
 
     <section id="guestbook" class="gb-section">
-        <p class="section-label" data-i18n="connect.guestbookLabel">Connect</p>
+        <p class="section-label" data-i18n="connect.guestbookLabel">Direct Contact</p>
         @if(!$hasPosts)
-            <h1 class="section-title" data-i18n="connect.guestbookTitle">Guestbook</h1>
+            <h1 class="section-title" data-i18n="connect.guestbookTitle">Contact</h1>
         @else
-            <h2 class="section-title" data-i18n="connect.guestbookTitle">Guestbook</h2>
+            <h2 class="section-title" data-i18n="connect.guestbookTitle">Contact</h2>
         @endif
         <p class="gb-lead" data-i18n="connect.contactPrompt">For scholarship, internship, or collaboration inquiries, send a private message below or use the contact details in the footer.</p>
 
-        <div class="gb-panel gb-center">
-            <p class="gb-lead" data-i18n="connect.guestbookLead">Messages are private and visible only to the site administrator.</p>
-            <button type="button" class="btn-primary" onclick="openGuestbookModal()" data-i18n="connect.writeMessage">Write a Message</button>
+        <div class="gb-panel">
+            <h3 class="gb-panel-title" data-i18n="connect.modalTitle">Send a Private Message</h3>
+            <p class="gb-lead" style="margin-top: 0;" data-i18n="connect.guestbookLead">Messages are private and visible only to the site administrator.</p>
+            <form action="{{ route('public-api.guestbook.store') }}" method="POST" class="gb-form" data-public-form>
+                @csrf
+                <div class="gb-hp" aria-hidden="true">
+                    <label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+                </div>
+                <div class="gb-form-row">
+                    <label class="gb-field">
+                        <span data-i18n="connect.fieldName">Name *</span>
+                        <input type="text" name="name" class="gb-input" required maxlength="100" autocomplete="name">
+                    </label>
+                    <label class="gb-field">
+                        <span data-i18n="connect.fieldEmailOpt">Email (optional)</span>
+                        <input type="email" name="email" class="gb-input" maxlength="100" autocomplete="email">
+                    </label>
+                </div>
+                <label class="gb-field">
+                    <span data-i18n="connect.fieldMessage">Message *</span>
+                    <textarea name="message" class="gb-input" rows="5" required maxlength="1000"></textarea>
+                </label>
+                <button type="submit" class="btn-primary gb-submit" data-i18n="connect.submitMessage">Send Message</button>
+                <p class="public-form-status" data-form-status role="status" aria-live="polite"></p>
+            </form>
         </div>
     </section>
 
