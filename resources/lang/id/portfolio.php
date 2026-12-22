@@ -146,7 +146,7 @@ return [
             'duration' => '4 Bulan',
             'org' => 'PT INDI Technology',
             'role' => 'Magang Fullstack Developer',
-            'desc' => 'Mengembangkan ulang website profil perusahaan, membangun dashboard digital marketing internal (iklan, media sosial, SEM), merancang prototipe UI PT Bolesca Food, dan melakukan QC website turnamen ADARO ALAMTRI.',
+            'desc' => 'Menyelesaikan magang industri selama 4 bulan di PT INDI Technology, berkontribusi dalam pengembangan web, prototipe UI, dan pengujian kualitas bersama mentor engineering.',
         ],
         'exp1' => ['year' => '2022-2023', 'org' => 'OSIS SMPN 15 Depok', 'role' => 'Wakil Ketua OSIS', 'desc' => 'Mendampingi Ketua OSIS dalam mengarahkan program kerja, mengelola aspirasi siswa, serta mengawasi koordinasi antar seksi bidang.'],
         'exp2' => ['year' => '2023-2024', 'org' => 'OSIS SMPN 15 Depok', 'role' => 'Kepala Bidang Politik', 'desc' => 'Memimpin program keterlibatan sosial dan demokrasi siswa serta mengoordinasikan kepanitiaan sekolah.'],

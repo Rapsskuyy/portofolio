@@ -155,7 +155,7 @@
                             <span class="experience-duration-badge" data-i18n="experience.expIntern.duration">4 Months</span>
                         </div>
                         <h3 class="experience-title" data-i18n="experience.expIntern.role">Fullstack Developer Intern</h3>
-                        <p class="experience-desc" data-i18n="experience.expIntern.desc">Redeveloped the company profile website, built an internal digital marketing dashboard (ads, social media, SEM), designed the PT Bolesca Food UI prototype, and ran QC testing for the ADARO ALAMTRI tournament website.</p>
+                        <p class="experience-desc" data-i18n="experience.expIntern.desc">Completed a 4-month industry internship at PT INDI Technology, contributing to web development, UI prototyping, and quality control alongside engineering mentors.</p>
                     </div>
 
                     <div class="experience-card-2x2 timeline-item-h">

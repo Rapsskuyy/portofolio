@@ -150,7 +150,7 @@ return [
             'duration' => '4 Months',
             'org' => 'PT INDI Technology',
             'role' => 'Fullstack Developer Intern',
-            'desc' => 'Redeveloped the company profile website, built an internal digital marketing dashboard (ads, social media, SEM), designed the PT Bolesca Food UI prototype, and ran QC testing for the ADARO ALAMTRI tournament website.',
+            'desc' => 'Completed a 4-month industry internship at PT INDI Technology, contributing to web development, UI prototyping, and quality control alongside engineering mentors.',
         ],
         'exp1' => ['year' => '2022-2023', 'org' => 'OSIS SMPN 15 Depok', 'role' => 'Vice President', 'desc' => 'Assisted the President in directing council initiatives, managing student welfare programs, and overseeing departmental task forces.'],
         'exp2' => ['year' => '2023-2024', 'org' => 'OSIS SMPN 15 Depok', 'role' => 'Head of Political Affairs', 'desc' => 'Led student civic engagement initiatives and coordinated school democracy programs across student committees.'],

@@ -5399,6 +5399,15 @@ a.contact-item:hover {
     grid-column: 1 / -1;
 }
 
+.experience-card-featured .experience-meta-row {
+    justify-content: flex-start;
+    gap: 10px;
+}
+
+.experience-card-featured .experience-duration-badge {
+    margin-left: auto;
+}
+
 .experience-duration-badge {
     display: inline-flex;
     align-items: center;

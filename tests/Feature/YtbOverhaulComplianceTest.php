@@ -85,12 +85,13 @@ class YtbOverhaulComplianceTest extends TestCase
         $response->assertSee('older Android/Chrome', false);
         $response->assertSee('Private School Repository', false);
 
-        // FR-05: PT INDI Technology internship year and 4 deliverables (compact 1-sentence, no 4-bullet list).
+        // FR-05: PT INDI Technology internship year and duration (concise general summary, no bullet list or client names).
         $response->assertSee('Jul 2026 - Oct 2026', false);
         $response->assertSee('4 Months', false);
-        $response->assertSee('PT Bolesca Food', false);
-        $response->assertSee('ADARO ALAMTRI', false);
+        $response->assertSee('4-month industry internship at PT INDI Technology', false);
         $this->assertStringNotContainsString('experience-highlights', $html);
+        $this->assertStringNotContainsString('PT Bolesca Food', $html);
+        $this->assertStringNotContainsString('ADARO ALAMTRI', $html);
 
         // FR-06: Website BKK SMKN 1 Depok marked In Development.
         $response->assertSee('Website BKK SMKN 1 Depok', false);
