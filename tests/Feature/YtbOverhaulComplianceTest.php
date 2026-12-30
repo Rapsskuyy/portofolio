@@ -54,6 +54,9 @@ class YtbOverhaulComplianceTest extends TestCase
         $this->assertStringNotContainsString('scholarship-snapshot', $html);
         $this->assertStringNotContainsString('footer-availability', $html);
         $response->assertSee('hero-core-tools', false);
+        foreach (['php.svg', 'javascript.svg', 'inertia.svg', 'react.svg', 'mysql.svg', 'bootstrap.svg', 'git.svg'] as $icon) {
+            $response->assertSee("images/tech/{$icon}", false);
+        }
         $this->assertStringNotContainsString('TeamViewer', $html);
         $this->assertStringNotContainsString('NetBeans', $html);
         $this->assertStringNotContainsString('Eclipse IDE', $html);

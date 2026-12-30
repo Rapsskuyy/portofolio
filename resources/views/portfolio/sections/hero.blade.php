@@ -48,32 +48,60 @@
                 <div class="hero-tech-stack">
                     <span class="tech-stack-label" data-i18n="hero.toolsLabel">Core Backend &amp; Web Stack:</span>
                     <div class="hero-core-tools" role="list" aria-label="Core backend and web tools">
+                        <div class="hero-core-tool" role="listitem" title="PHP">
+                            <img src="{{ asset('images/tech/php.svg') }}" alt="PHP" width="22" height="12" loading="eager" decoding="async">
+                            <span>PHP</span>
+                        </div>
+                        <div class="hero-core-tool" role="listitem" title="JavaScript">
+                            <img src="{{ asset('images/tech/javascript.svg') }}" alt="JavaScript" width="20" height="20" loading="eager" decoding="async">
+                            <span>JavaScript</span>
+                        </div>
                         <div class="hero-core-tool" role="listitem" title="Laravel">
-                            <img src="{{ asset('images/tech/laravel.svg') }}" alt="Laravel" width="24" height="24" loading="eager" decoding="async">
+                            <img src="{{ asset('images/tech/laravel.svg') }}" alt="Laravel" width="20" height="20" loading="eager" decoding="async">
                             <span>Laravel</span>
                         </div>
+                        <div class="hero-core-tool" role="listitem" title="Inertia.js">
+                            <img src="{{ asset('images/tech/inertia.svg') }}" alt="Inertia.js" width="20" height="20" loading="eager" decoding="async">
+                            <span>Inertia.js</span>
+                        </div>
+                        <div class="hero-core-tool" role="listitem" title="React">
+                            <img src="{{ asset('images/tech/react.svg') }}" alt="React" width="20" height="20" loading="eager" decoding="async">
+                            <span>React</span>
+                        </div>
+                        <div class="hero-core-tool" role="listitem" title="MySQL">
+                            <img src="{{ asset('images/tech/mysql.svg') }}" alt="MySQL" width="20" height="20" loading="eager" decoding="async">
+                            <span>MySQL</span>
+                        </div>
+                        <div class="hero-core-tool" role="listitem" title="Bootstrap">
+                            <img src="{{ asset('images/tech/bootstrap.svg') }}" alt="Bootstrap" width="20" height="20" loading="eager" decoding="async">
+                            <span>Bootstrap</span>
+                        </div>
                         <div class="hero-core-tool" role="listitem" title="Supabase">
-                            <img src="{{ asset('images/tech/supabase.svg') }}" alt="Supabase" width="24" height="24" loading="eager" decoding="async">
+                            <img src="{{ asset('images/tech/supabase.svg') }}" alt="Supabase" width="20" height="20" loading="eager" decoding="async">
                             <span>Supabase</span>
                         </div>
                         <div class="hero-core-tool" role="listitem" title="Vercel">
-                            <img src="{{ asset('images/tech/vercel.svg') }}" alt="Vercel" width="24" height="24" loading="eager" decoding="async">
+                            <img src="{{ asset('images/tech/vercel.svg') }}" alt="Vercel" width="20" height="20" loading="eager" decoding="async">
                             <span>Vercel</span>
                         </div>
+                        <div class="hero-core-tool" role="listitem" title="Git">
+                            <img src="{{ asset('images/tech/git.svg') }}" alt="Git" width="20" height="20" loading="eager" decoding="async">
+                            <span>Git</span>
+                        </div>
                         <div class="hero-core-tool" role="listitem" title="GitHub">
-                            <img src="{{ asset('images/tech/github.svg') }}" alt="GitHub" width="24" height="24" loading="eager" decoding="async">
+                            <img src="{{ asset('images/tech/github.svg') }}" alt="GitHub" width="20" height="20" loading="eager" decoding="async">
                             <span>GitHub</span>
                         </div>
                         <div class="hero-core-tool" role="listitem" title="Laragon">
-                            <img src="{{ asset('images/laragon.svg') }}" alt="Laragon" width="24" height="24" loading="eager" decoding="async">
+                            <img src="{{ asset('images/laragon.svg') }}" alt="Laragon" width="20" height="20" loading="eager" decoding="async">
                             <span>Laragon</span>
                         </div>
                         <div class="hero-core-tool" role="listitem" title="VS Code">
-                            <img src="{{ asset('images/tech/vscode.svg') }}" alt="VS Code" width="24" height="24" loading="eager" decoding="async">
+                            <img src="{{ asset('images/tech/vscode.svg') }}" alt="VS Code" width="20" height="20" loading="eager" decoding="async">
                             <span>VS Code</span>
                         </div>
                         <div class="hero-core-tool" role="listitem" title="Figma">
-                            <img src="{{ asset('images/tech/figma.svg') }}" alt="Figma" width="24" height="24" loading="eager" decoding="async">
+                            <img src="{{ asset('images/tech/figma.svg') }}" alt="Figma" width="20" height="20" loading="eager" decoding="async">
                             <span>Figma</span>
                         </div>
                     </div>
