@@ -20,8 +20,8 @@
             ? 'Raffa Nur Musyaffa - Portofolio & Berkas Beasiswa'
             : 'Raffa Nur Musyaffa - Portfolio & Scholarship Dossier';
         $metaDescription = $pageLang === 'id'
-            ? 'Portofolio dan berkas beasiswa Raffa Nur Musyaffa, siswa kelas 12 PPLG SMKN 1 Depok berfokus pada Backend Engineering, sistem Laravel, E-Voting 1.500 pengguna, dan Medali Emas OSBN 2026.'
-            : 'Personal portfolio and scholarship dossier of Raffa Nur Musyaffa, Grade 12 PPLG student at SMKN 1 Depok focused on Backend Engineering, Laravel systems, E-Voting for 1,500 users, and OSBN 2026 Gold Medal.';
+            ? 'Portofolio dan berkas beasiswa Raffa Nur Musyaffa, siswa kelas 12 PPLG SMKN 1 Depok berfokus pada Backend Engineering, sistem Laravel, E-Voting 1.500 pengguna, 2x Absolute Winner OPSM 2026 (Jawa Barat), dan Medali Emas OSBN 2026.'
+            : 'Personal portfolio and scholarship dossier of Raffa Nur Musyaffa, Grade 12 PPLG student at SMKN 1 Depok focused on Backend Engineering, Laravel systems, E-Voting for 1,500 users, 2x OPSM 2026 Absolute Winner (West Java), and OSBN 2026 Gold Medal.';
         $personSchema = [
             '@context' => 'https://schema.org',
             '@type' => 'Person',

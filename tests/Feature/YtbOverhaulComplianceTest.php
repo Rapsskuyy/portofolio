@@ -23,7 +23,7 @@ class YtbOverhaulComplianceTest extends TestCase
         $this->assertDatabaseCount('educations', 3);
         $this->assertDatabaseCount('coding_projects', 2);
         $this->assertDatabaseCount('project_details', 2);
-        $this->assertDatabaseCount('achievements', 3);
+        $this->assertDatabaseCount('achievements', 5);
         $this->assertDatabaseCount('skills', 25);
     }
 
@@ -107,8 +107,18 @@ class YtbOverhaulComplianceTest extends TestCase
         $response->assertSee('In Development (Target: 2027)', false);
         $response->assertSee('Private Team Repository', false);
 
-        // FR-07: Achievements & Certifications visible.
+        // FR-07: Achievements & Certifications visible (OPSM 2026 Absolute Winner + OSBN + TOEIC).
         $response->assertSee('Achievements &amp; Certifications', false);
+        $response->assertSee('Absolute Winner &amp; Gold Medalist - Informatics (OPSM 2026)', false);
+        $response->assertSee('Absolute Winner &amp; Gold Medalist - Mathematics (OPSM 2026)', false);
+        $response->assertSee('First Place, West Java Province', false);
+        $response->assertSee('opsm-2026-informatics-redacted.webp', false);
+        $response->assertSee('opsm-2026-mathematics-redacted.webp', false);
+        $this->assertStringNotContainsString('5867/NP/OPSM', $html);
+        $this->assertStringNotContainsString('4894/NP/OPSM', $html);
+        $response->assertSee('2x OPSM 2026 Absolute Winner (West Java)', false);
+        $response->assertSee('CV-Raffa-Nur-Musyaffa.pdf', false);
+        $this->assertStringNotContainsString('Harvard', $html);
         $response->assertSee('Gold Medalist - Informatics Olympiad', false);
         $response->assertSee('Olimpiade Siswa Berprestasi Nasional (OSBN)', false);
         $response->assertSee('TOEIC Listening &amp; Reading Certificate (485/990)', false);
@@ -157,7 +167,7 @@ class YtbOverhaulComplianceTest extends TestCase
         $this->assertStringNotContainsString('No testimonials yet', $visibleHtml);
         $this->assertStringNotContainsString('—', $visibleHtml);
         $response->assertSee('id="guestbookModal"', false);
-        $response->assertSee('raffa-nur-musyaffa-cv.pdf', false);
+        $response->assertSee('CV-Raffa-Nur-Musyaffa.pdf', false);
         $response->assertSee('Send a Private Message', false);
     }
 

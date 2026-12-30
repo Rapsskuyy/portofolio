@@ -26,7 +26,7 @@ return [
         'name' => 'Raffa Nur Musyaffa',
         'rolePrefix' => 'Saya seorang',
         'roles' => ['Backend Engineer', 'Siswa Rekayasa Perangkat Lunak', 'Peminat Arsitektur Sistem'],
-        'valueProp' => 'Siswa kelas 12 PPLG SMKN 1 Depok yang membangun sistem web Laravel yang aman: E-Voting untuk 1.000-1.500 warga sekolah, magang industri 4 bulan, dan Medali Emas OSBN 2026.',
+        'valueProp' => 'Siswa kelas 12 PPLG SMKN 1 Depok yang membangun sistem web Laravel yang aman: E-Voting untuk 1.000-1.500 warga sekolah, magang industri 4 bulan, 2x Absolute Winner OPSM 2026 (Jawa Barat), dan Medali Emas OSBN 2026.',
         'btnProjects' => 'Lihat Studi Kasus',
         'btnCv' => 'Unduh CV (PDF)',
         'btnGithub' => 'GitHub',
@@ -41,7 +41,7 @@ return [
         'introTitle' => 'Halo!',
         'badge' => 'Backend Engineer Student · Target: S1 Teknik Komputer 2027',
         'bio1' => 'Saya Raffa Nur Musyaffa, siswa kelas 12 di SMKN 1 Depok jurusan Pengembangan Perangkat Lunak dan Gim (PPLG).',
-        'bio2' => 'Saya mempertahankan rata-rata rapor 88,10/100 (peringkat #1 kelas 11) sambil membangun sistem web yang andal untuk sekolah serta aktif dua periode di MPK dan OSIS.',
+        'bio2' => 'Saya mempertahankan rata-rata rapor 88,10/100 (peringkat #1 kelas 11), meraih 2x Absolute Winner (Jawa Barat) dan Medali Emas OPSM 2026 serta Medali Emas OSBN 2026, serta aktif dua periode di MPK dan OSIS.',
         'studyGoalTitle' => 'Target Studi & Kenapa Türkiye?',
         'studyGoalDesc' => 'Menargetkan studi Teknik Komputer di Türkiye (METU, İTÜ, Boğaziçi University) untuk memperdalam arsitektur backend dan keamanan sistem bagi sekolah serta layanan publik.',
         'whyTurkey' => [

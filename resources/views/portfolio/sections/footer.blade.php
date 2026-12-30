@@ -35,7 +35,7 @@
                                     <i class="fab fa-instagram" aria-hidden="true"></i>
                                 </a>
                             </div>
-                            <a href="{{ asset(config('profile.cv_path')) }}" download class="btn-download-footer">
+                            <a href="{{ asset(config('profile.cv_path')) }}" download="CV-Raffa-Nur-Musyaffa.pdf" class="btn-download-footer">
                                 <i class="fas fa-download" aria-hidden="true"></i> <span data-i18n="footer.downloadCv">Download CV</span>
                             </a>
                         </section>

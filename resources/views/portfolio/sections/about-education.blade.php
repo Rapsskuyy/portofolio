@@ -19,7 +19,7 @@
                                 </p>
 
                                 <p class="intro-text" data-i18n="about.bio2">
-                                    I maintain an 88.10/100 report card average (ranked #1 in class, Grade 11) while building dependable web systems for schools and serving two terms each in MPK and OSIS.
+                                    I maintain an 88.10/100 report card average (ranked #1 in class, Grade 11), earned 2x Absolute Winner (West Java) and Gold Medals at OPSM 2026 plus an OSBN 2026 Gold Medal, and served two terms each in MPK and OSIS.
                                 </p>
                             </div>
                         </div>

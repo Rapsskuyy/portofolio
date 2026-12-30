@@ -26,7 +26,7 @@ return [
         'name' => 'Raffa Nur Musyaffa',
         'rolePrefix' => "I'm a",
         'roles' => ['Backend Engineer', 'Software Engineering Student', 'System Architecture Enthusiast'],
-        'valueProp' => 'Grade 12 PPLG student at SMKN 1 Depok building secure Laravel web systems: E-Voting for 1,000-1,500 school members, 4-month industry internship, and OSBN 2026 Gold Medal.',
+        'valueProp' => 'Grade 12 PPLG student at SMKN 1 Depok building secure Laravel web systems: E-Voting for 1,000-1,500 school members, 4-month industry internship, 2x OPSM 2026 Absolute Winner (West Java), and OSBN 2026 Gold Medal.',
         'btnProjects' => 'View Case Studies',
         'btnCv' => 'Download CV (PDF)',
         'btnGithub' => 'GitHub',
@@ -45,7 +45,7 @@ return [
         'introTitle' => 'Hello!',
         'badge' => 'Backend Engineer Student · Target: B.Sc. Computer Engineering 2027',
         'bio1' => 'I am Raffa Nur Musyaffa, a 12th-grade student at SMKN 1 Depok majoring in Software Engineering and Game Development (PPLG).',
-        'bio2' => 'I maintain an 88.10/100 report card average (ranked #1 in class, Grade 11) while building dependable web systems for schools and serving two terms each in MPK and OSIS.',
+        'bio2' => 'I maintain an 88.10/100 report card average (ranked #1 in class, Grade 11), earned 2x Absolute Winner (West Java) and Gold Medals at OPSM 2026 plus an OSBN 2026 Gold Medal, and served two terms each in MPK and OSIS.',
         'studyGoalTitle' => 'Study Goal & Why Türkiye?',
         'studyGoalDesc' => 'Targeting Computer Engineering in Türkiye (METU, İTÜ, Boğaziçi University) to deepen backend architecture and system security for schools and public services.',
         'whyTurkey' => [

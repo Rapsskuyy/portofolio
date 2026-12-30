@@ -12,6 +12,6 @@ return [
     'github_url' => env('PROFILE_GITHUB_URL', 'https://github.com/Rapsskuyy'),
     'instagram_url' => env('PROFILE_INSTAGRAM_URL', 'https://www.instagram.com/rrapskuy/'),
     'linkedin_url' => env('PROFILE_LINKEDIN_URL', 'https://www.linkedin.com/in/raffa-nur'),
-    'cv_path' => 'files/raffa-nur-musyaffa-cv.pdf',
+    'cv_path' => 'files/CV-Raffa-Nur-Musyaffa.pdf',
     'location' => 'Depok, West Java, Indonesia',
 ];

@@ -38,7 +38,7 @@
                 <div class="footer-cv-card">
                     <strong>Curriculum Vitae</strong>
                     <span data-i18n="connect.footerCvDesc">Official scholarship &amp; technical dossier, PDF format.</span>
-                    <a href="{{ asset(config('profile.cv_path')) }}" download class="btn-cv">Download CV.pdf</a>
+                    <a href="{{ asset(config('profile.cv_path')) }}" download="CV-Raffa-Nur-Musyaffa.pdf" class="btn-cv">Download CV.pdf</a>
                 </div>
                 <a href="{{ route('portfolio.guestbook') }}" class="footer-quick-link" data-i18n="connect.footerLeaveMsg">Leave a message</a>
                 <a href="{{ route('portfolio.home') }}" class="footer-quick-link" data-i18n="connect.footerBackHome">Back to homepage</a>

@@ -194,11 +194,13 @@ XML;
     }
 
     /**
-     * Normalize em dashes and ensure the redacted TOEIC certificate card is
-     * visible even before the production database seeder is executed.
+     * Normalize em dashes and ensure the redacted OPSM 2026 Absolute Winner &
+     * TOEIC certificate cards are visible even before the production DB seeder runs.
      */
     private function normalizeAchievements(Collection $achievements): Collection
     {
+        $hasOpsmInformatics = false;
+        $hasOpsmMath = false;
         $hasToeic = false;
 
         foreach ($achievements as $achievement) {
@@ -212,13 +214,59 @@ XML;
             if ($achievement->description_id !== null) {
                 $achievement->description_id = str_replace(['—', '88-91/100', '88.10/100'], ['-', '88,10/100', '88,10/100'], (string) $achievement->description_id);
             }
-            if (str_contains(strtolower($achievement->title), 'toeic')) {
+            $titleLower = strtolower($achievement->title);
+            if (str_contains($titleLower, 'opsm') && str_contains($titleLower, 'informatic')) {
+                $hasOpsmInformatics = true;
+            }
+            if (str_contains($titleLower, 'opsm') && (str_contains($titleLower, 'math') || str_contains($titleLower, 'matematik'))) {
+                $hasOpsmMath = true;
+            }
+            if (str_contains($titleLower, 'toeic')) {
                 $hasToeic = true;
             }
         }
 
+        // Shift existing records down slightly only when injecting OPSM cards at the front.
+        if (! $hasOpsmInformatics || ! $hasOpsmMath) {
+            foreach ($achievements as $achievement) {
+                $achievement->order = max(2, (int) $achievement->order + 2);
+            }
+        }
+
+        if (! $hasOpsmInformatics) {
+            $achievements->push(new Achievement([
+                'title' => 'Absolute Winner & Gold Medalist - Informatics (OPSM 2026)',
+                'title_id' => 'Absolute Winner & Peraih Medali Emas - Informatika (OPSM 2026)',
+                'issuer' => 'Olimpiade Pelajar Sains Muda (OPSM) - Garuda Sains Muda',
+                'issuer_id' => 'Olimpiade Pelajar Sains Muda (OPSM) - Garuda Sains Muda',
+                'category' => 'olympiad',
+                'issued_date' => 'Dec 2026',
+                'description' => 'Absolute Winner (First Place, West Java Province) and Gold Medalist in Informatics (SMA/MA/SMK) at Olimpiade Pelajar Sains Muda (OPSM), National Competition - Provincial Division, 27 December 2026. Certificate number and verification QR code are redacted for privacy.',
+                'description_id' => 'Absolute Winner (Juara 1 Provinsi Jawa Barat) dan Peraih Medali Emas bidang Informatika (SMA/MA/SMK) pada Olimpiade Pelajar Sains Muda (OPSM), Kompetisi Nasional Divisi Provinsi, 27 Desember 2026. Nomor sertifikat dan kode QR verifikasi ditutup demi privasi.',
+                'credential_url' => '/images/achievements/opsm-2026-informatics-redacted.webp',
+                'order' => 0,
+                'is_visible' => true,
+            ]));
+        }
+
+        if (! $hasOpsmMath) {
+            $achievements->push(new Achievement([
+                'title' => 'Absolute Winner & Gold Medalist - Mathematics (OPSM 2026)',
+                'title_id' => 'Absolute Winner & Peraih Medali Emas - Matematika (OPSM 2026)',
+                'issuer' => 'Olimpiade Pelajar Sains Muda (OPSM) - Garuda Sains Muda',
+                'issuer_id' => 'Olimpiade Pelajar Sains Muda (OPSM) - Garuda Sains Muda',
+                'category' => 'olympiad',
+                'issued_date' => 'Dec 2026',
+                'description' => 'Absolute Winner (First Place, West Java Province) and Gold Medalist in Mathematics (SMA/MA/SMK) at Olimpiade Pelajar Sains Muda (OPSM), National Competition - Provincial Division, 27 December 2026. Certificate number and verification QR code are redacted for privacy.',
+                'description_id' => 'Absolute Winner (Juara 1 Provinsi Jawa Barat) dan Peraih Medali Emas bidang Matematika (SMA/MA/SMK) pada Olimpiade Pelajar Sains Muda (OPSM), Kompetisi Nasional Divisi Provinsi, 27 Desember 2026. Nomor sertifikat dan kode QR verifikasi ditutup demi privasi.',
+                'credential_url' => '/images/achievements/opsm-2026-mathematics-redacted.webp',
+                'order' => 1,
+                'is_visible' => true,
+            ]));
+        }
+
         if (! $hasToeic) {
-            $toeic = new Achievement([
+            $achievements->push(new Achievement([
                 'title' => 'TOEIC Certificate (Score: 485, Jul 2026)',
                 'title_id' => 'Sertifikat TOEIC (Skor: 485, Jul 2026)',
                 'issuer' => 'ETS / PT International Test Center (Direktorat SMK)',
@@ -228,12 +276,11 @@ XML;
                 'description' => 'Official score: 485/990 (Basic / A2 · Listening: 335, Reading: 150). Test date 29 July 2026, valid until 29 July 2028. Preparing for IELTS/TOEFL ahead of 2027 intake.',
                 'description_id' => 'Skor resmi: 485/990 (Basic / A2 · Listening: 335, Reading: 150). Tanggal tes 29 Juli 2026, berlaku hingga 29 Juli 2028. Sedang mempersiapkan IELTS/TOEFL untuk intake 2027.',
                 'credential_url' => '/images/achievements/toeic-2026-redacted.webp',
-                'order' => 2,
+                'order' => 3,
                 'is_visible' => true,
-            ]);
-            $achievements->push($toeic);
+            ]));
         }
 
-        return $achievements;
+        return $achievements->sortBy('order')->values();
     }
 }

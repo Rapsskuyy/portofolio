@@ -8,12 +8,12 @@
                             <span class="hero-role-label" data-i18n="hero.rolePrefix">I'm a</span>
                             <span class="hero-role" id="roleRotator">Backend Engineer</span>
                         </div>
-                        <p class="hero-value-prop" data-i18n="hero.valueProp">Grade 12 PPLG student at SMKN 1 Depok building secure Laravel web systems: E-Voting for 1,000-1,500 school members, 4-month industry internship, and OSBN 2026 Gold Medal.</p>
+                        <p class="hero-value-prop" data-i18n="hero.valueProp">Grade 12 PPLG student at SMKN 1 Depok building secure Laravel web systems: E-Voting for 1,000-1,500 school members, 4-month industry internship, 2x OPSM 2026 Absolute Winner (West Java), and OSBN 2026 Gold Medal.</p>
                         <div class="hero-buttons hero-buttons--refined">
                             <a href="#projects" class="btn-primary-custom">
                                 <i class="fas fa-layer-group" aria-hidden="true"></i> <span data-i18n="hero.btnProjects">View Case Studies</span>
                             </a>
-                            <a href="{{ asset(config('profile.cv_path')) }}" download class="btn-download-cv btn-cv-outline">
+                            <a href="{{ asset(config('profile.cv_path')) }}" download="CV-Raffa-Nur-Musyaffa.pdf" class="btn-download-cv btn-cv-outline">
                                 <i class="fas fa-download" aria-hidden="true"></i> <span data-i18n="hero.btnCv">Download CV (PDF)</span>
                             </a>
                             <div class="hero-icon-links" aria-label="Developer profiles">
