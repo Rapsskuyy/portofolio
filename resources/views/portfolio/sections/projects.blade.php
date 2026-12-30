@@ -28,10 +28,20 @@
                         $cpDescId = $codingProject->description_id ?: $codingProject->description;
                         $cpCatEn = ucfirst((string) $codingProject->category);
                         $cpCatId = $codingProject->category_id ? ucfirst((string) $codingProject->category_id) : $cpCatEn;
-                        $caseStudy = $caseStudies[strtolower(trim($cpTitleEn))] ?? null;
+                        $caseStudy = null;
+                        $normalizedTitleKey = strtolower(trim($cpTitleEn));
+                        foreach ($caseStudies as $csKey => $csCandidate) {
+                            $aliases = $csCandidate['aliases'] ?? [$csKey];
+                            if (in_array($normalizedTitleKey, $aliases, true)) {
+                                $caseStudy = $csCandidate;
+                                break;
+                            }
+                        }
                         $isFlagship = !empty($caseStudy['featured']);
                         $isUpcoming = !empty($caseStudy['is_upcoming']);
-                        $techList = $codingProject->getTechnologiesArray();
+                        $techList = !empty($caseStudy['stack_override'])
+                            ? $caseStudy['stack_override']
+                            : $codingProject->getTechnologiesArray();
                         $hasDetail = (bool) $codingProject->projectDetail;
                         $filterHaystack = strtolower($cpTitleEn.' '.$cpCatEn.' '.implode(' ', $techList));
                         if (str_contains($filterHaystack, 'roblox') || str_contains($filterHaystack, 'blender') || str_contains($filterHaystack, '3d') || str_contains($filterHaystack, 'unity')) {

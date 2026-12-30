@@ -8,8 +8,22 @@
 return [
     'smkn 1 depok e-voting system' => [
         'key' => 'evote',
+        'aliases' => [
+            'smkn 1 depok e-voting system',
+            'system e-voting smkn 1 depok',
+            'system e-vote',
+        ],
         'featured' => true,
         'is_upcoming' => false,
+        'stack_override' => ['Laravel', 'Inertia.js', 'React', 'JavaScript', 'MySQL'],
+        'display_title' => [
+            'en' => 'SMKN 1 Depok E-Voting System',
+            'id' => 'Sistem E-Voting SMKN 1 Depok',
+        ],
+        'overview_override' => [
+            'en' => 'Used by 1,000-1,500 school members (grades 10-12, teachers, and staff) to elect 2 MPK candidate pairs and 3 OSIS candidates. Replaced 2-3 hour manual counting with real-time tabulation, eliminating invalid ballots among submitted votes and adding Excel report export in the admin panel.',
+            'id' => 'Digunakan oleh 1.000-1.500 warga sekolah (kelas 10-12, guru, dan staf) untuk memilih 2 pasangan calon MPK dan 3 kandidat OSIS. Menggantikan hitung manual 2-3 jam dengan tabulasi real-time, meniadakan suara tidak sah dari suara masuk, serta menambahkan ekspor laporan Excel di panel admin.',
+        ],
         'status' => [
             'en' => 'Completed · Featured',
             'id' => 'Selesai · Unggulan',
@@ -45,12 +59,12 @@ return [
             ],
         ],
         'challenge' => [
-            'en' => 'The day before election day, school tablets running older Android/Chrome versions displayed a blank white screen when opening the ballot interface.',
+            'en' => 'The day before election day, older Android/Chrome school tablets displayed a blank white screen when opening the ballot interface.',
             'id' => 'Sehari sebelum hari pemilihan, tablet sekolah dengan Android/Chrome versi lama menampilkan layar putih kosong saat membuka halaman bilik suara.',
         ],
         'resolution' => [
-            'en' => 'Removed an incompatible plugin, lowered JS/CSS build targets, added compatibility polyfills, and adjusted server connection settings for stable operation on school Wi-Fi.',
-            'id' => 'Menghapus plugin yang tidak kompatibel, menurunkan target build JS/CSS, menambahkan polyfill kompatibilitas, dan menyesuaikan pengaturan koneksi server agar stabil di jaringan Wi-Fi sekolah.',
+            'en' => 'Removed a crashing incompatible plugin, lowered JS/CSS build targets, added compatibility polyfills, and adjusted server connection settings for stable school Wi-Fi.',
+            'id' => 'Menghapus plugin yang menyebabkan crash, menurunkan target build JS/CSS, menambahkan polyfill kompatibilitas, dan menyesuaikan pengaturan koneksi server agar stabil di jaringan Wi-Fi sekolah.',
         ],
         'lesson' => [
             'en' => "Think about real users' devices from the start, not only after the app is finished.",
@@ -68,11 +82,24 @@ return [
     ],
     'website bkk smkn 1 depok' => [
         'key' => 'bkk',
+        'aliases' => [
+            'website bkk smkn 1 depok',
+            'bkk smkn 1 depok website',
+        ],
         'featured' => true,
         'is_upcoming' => true,
+        'stack_override' => ['Laravel', 'MySQL'],
+        'display_title' => [
+            'en' => 'Website BKK SMKN 1 Depok',
+            'id' => 'Website BKK SMKN 1 Depok',
+        ],
+        'overview_override' => [
+            'en' => 'Designing the codebase architecture, backend logic, and MySQL schema for the SMKN 1 Depok Career Center (BKK) job portal ahead of its planned 2027 launch for alumni and fresh graduates.',
+            'id' => 'Merancang arsitektur kode, logika backend, dan skema MySQL untuk portal karier Bursa Kerja Khusus (BKK) SMKN 1 Depok menjelang peluncuran yang direncanakan pada 2027 bagi alumni dan fresh graduate.',
+        ],
         'status' => [
-            'en' => 'In Development · Target 2027',
-            'id' => 'Dalam Pengembangan · Target 2027',
+            'en' => 'In Development (Target: 2027)',
+            'id' => 'Dalam Pengembangan (Target: 2027)',
         ],
         'scope' => [
             'en' => 'Team Project · Code Architect & Backend Developer',

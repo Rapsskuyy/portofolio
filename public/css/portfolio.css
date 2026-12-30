@@ -1290,9 +1290,36 @@ html {
 
 .experience-desc {
     font-size: 0.95rem;
-    color: #94a3b8;
+    color: #cbd5e1;
     line-height: 1.65;
     margin: 0;
+}
+
+.experience-deliverables {
+    margin: 14px 0 0;
+    padding-left: 18px;
+    display: grid;
+    gap: 8px;
+    list-style: disc;
+    color: #cbd5e1;
+    font-size: 0.92rem;
+    line-height: 1.6;
+}
+
+.experience-deliverables li::marker {
+    color: #818cf8;
+}
+
+.education-highlight {
+    margin: 10px 0 8px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: rgba(99, 102, 241, 0.12);
+    border-left: 3px solid #818cf8;
+    color: #e2e8f0;
+    font-size: 0.88rem;
+    font-weight: 600;
+    line-height: 1.5;
 }
 
 @media (max-width: 900px) {

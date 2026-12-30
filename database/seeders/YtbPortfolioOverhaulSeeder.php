@@ -66,8 +66,8 @@ class YtbPortfolioOverhaulSeeder extends Seeder
                 'field_of_study_id' => 'Pengembangan Perangkat Lunak dan Gim (PPLG)',
                 'start_year' => '2024',
                 'end_year' => '2027 (Expected)',
-                'description' => 'Report card average 88-91/100, Rank #1 in class (Grade 11), consistently Top 10. Focus areas: Fullstack Web Development, Relational Database Design (MySQL), Backend Code Architecture, Laravel.',
-                'description_id' => 'Rata-rata rapor 88-91/100, Peringkat #1 di kelas (Kelas 11), konsisten Top 10. Fokus: Fullstack Web Development, Desain Basis Data Relasional (MySQL), Arsitektur Kode Backend, Laravel.',
+                'description' => 'Report card average 88.10/100, Rank #1 in class (Grade 11), consistently Top 10. Focus areas: Fullstack Web Development, Relational Database Design (MySQL), Backend Code Architecture, Laravel.',
+                'description_id' => 'Rata-rata rapor 88,10/100, Peringkat #1 di kelas (Kelas 11), konsisten Top 10. Fokus: Fullstack Web Development, Desain Basis Data Relasional (MySQL), Arsitektur Kode Backend, Laravel.',
             ]
         );
     }
@@ -163,8 +163,8 @@ class YtbPortfolioOverhaulSeeder extends Seeder
             ['title' => 'Website BKK SMKN 1 Depok'],
             [
                 'title_id' => 'Website BKK SMKN 1 Depok',
-                'description' => 'Designing codebase architecture, backend logic, and MySQL schema for the school Career Center (BKK) job portal ahead of its planned 2027 launch for alumni and fresh graduates. Status: In Development (Target: 2027).',
-                'description_id' => 'Merancang arsitektur codebase, logika backend, dan skema MySQL untuk portal kerja Bursa Kerja Khusus (BKK) sekolah menjelang target peluncuran 2027 bagi alumni dan lulusan baru. Status: Dalam Pengembangan (Target: 2027).',
+                'description' => 'Designing the codebase architecture, backend logic, and MySQL schema for the SMKN 1 Depok Career Center (BKK) job portal ahead of its planned 2027 launch for alumni and fresh graduates.',
+                'description_id' => 'Merancang arsitektur kode, logika backend, dan skema MySQL untuk portal karier Bursa Kerja Khusus (BKK) SMKN 1 Depok menjelang peluncuran yang direncanakan pada 2027 bagi alumni dan fresh graduate.',
                 'image_url' => null,
                 'demo_url' => null,
                 'github_url' => null,
@@ -252,8 +252,8 @@ class YtbPortfolioOverhaulSeeder extends Seeder
                 'issuer_id' => 'SMKN 1 Depok',
                 'category' => 'academic',
                 'issued_date' => '2024-2026',
-                'description' => 'Report card average 88-91/100, Rank #1 in class (Grade 11), consistently Top 10.',
-                'description_id' => 'Rata-rata rapor 88-91/100, Peringkat #1 di kelas (Kelas 11), konsisten Top 10.',
+                'description' => 'Report card average 88.10/100, Rank #1 in class (Grade 11), consistently Top 10.',
+                'description_id' => 'Rata-rata rapor 88,10/100, Peringkat #1 di kelas (Kelas 11), konsisten Top 10.',
                 'credential_url' => null,
                 'order' => 3,
                 'is_visible' => true,

@@ -19,7 +19,7 @@
                                 </p>
 
                                 <p class="intro-text" data-i18n="about.bio2">
-                                    I maintain an 88-91/100 report card average (ranked #1 in class, Grade 11) while building dependable web systems for schools and serving two terms each in MPK and OSIS.
+                                    I maintain an 88.10/100 report card average (ranked #1 in class, Grade 11) while building dependable web systems for schools and serving two terms each in MPK and OSIS.
                                 </p>
                             </div>
                         </div>
@@ -55,16 +55,35 @@
                 <div class="education-grid">
                     @forelse($educations as $education)
                     @php
-                        $periodEn = $education->start_year.' - '.($education->end_year ?: 'Present');
-                        $periodId = $education->start_year.' - '.($education->end_year ?: 'Sekarang');
+                        $isSmkn1Depok = str_contains(strtolower((string) $education->institution), 'smkn 1 depok');
+                        $rawEnd = trim((string) $education->end_year);
+                        $isLegacySmkPeriod = $isSmkn1Depok && $rawEnd !== '' && (str_contains($rawEnd, '2026/2027') || str_contains($rawEnd, '2027'));
+                        $periodEn = $isLegacySmkPeriod
+                            ? '2024 - 2027 (Expected)'
+                            : $education->start_year.' - '.($education->end_year ?: 'Present');
+                        $periodId = $isLegacySmkPeriod
+                            ? '2024 - 2027 (Perkiraan)'
+                            : $education->start_year.' - '.($education->end_year ?: 'Sekarang');
+                        $eduDescEn = (string) ($education->description ?: $education->description_id);
+                        $eduDescId = (string) ($education->description_id ?: $education->description);
+                        if ($isSmkn1Depok) {
+                            $eduDescEn = str_replace('88-91/100', '88.10/100', $eduDescEn);
+                            $eduDescId = str_replace(['88-91/100', '88.10/100'], '88,10/100', $eduDescId);
+                            $descAlreadyHasAvg = str_contains($eduDescEn, '88.10');
+                        } else {
+                            $descAlreadyHasAvg = false;
+                        }
                     @endphp
                     <div class="education-card-modern">
                         <div class="education-year" data-i18n-en="{{ $periodEn }}" data-i18n-id="{{ $periodId }}">{{ $periodEn }}</div>
                         <h3 class="education-institution" data-i18n-en="{{ $education->institution }}" data-i18n-id="{{ $education->institution_id ?: $education->institution }}">{{ $education->institution }}</h3>
                         <p class="education-degree" data-i18n-en="{{ $education->degree }}" data-i18n-id="{{ $education->degree_id ?: $education->degree }}">{{ $education->degree }}</p>
                         <p class="education-field" data-i18n-en="{{ $education->field_of_study }}" data-i18n-id="{{ $education->field_of_study_id ?: $education->field_of_study }}">{{ $education->field_of_study }}</p>
-                        @if($education->description || $education->description_id)
-                        <p class="education-desc" data-i18n-en="{{ $education->description ?: $education->description_id }}" data-i18n-id="{{ $education->description_id ?: $education->description }}">{{ $education->description ?: $education->description_id }}</p>
+                        @if($isSmkn1Depok && !$descAlreadyHasAvg)
+                        <p class="education-highlight" data-i18n="education.smkHighlight">Report card average: 88.10/100 · Ranked #1 in class (Grade 11) · Consistently Top 10.</p>
+                        @endif
+                        @if($eduDescEn || $eduDescId)
+                        <p class="education-desc" data-i18n-en="{{ $eduDescEn }}" data-i18n-id="{{ $eduDescId }}">{{ $eduDescEn }}</p>
                         @endif
                     </div>
                     @empty

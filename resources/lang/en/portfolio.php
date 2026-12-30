@@ -45,7 +45,7 @@ return [
         'introTitle' => 'Hello!',
         'badge' => 'Backend Engineer Student · Target: B.Sc. Computer Engineering 2027',
         'bio1' => 'I am Raffa Nur Musyaffa, a 12th-grade student at SMKN 1 Depok majoring in Software Engineering and Game Development (PPLG).',
-        'bio2' => 'I maintain an 88-91/100 report card average (ranked #1 in class, Grade 11) while building dependable web systems for schools and serving two terms each in MPK and OSIS.',
+        'bio2' => 'I maintain an 88.10/100 report card average (ranked #1 in class, Grade 11) while building dependable web systems for schools and serving two terms each in MPK and OSIS.',
         'studyGoalTitle' => 'Study Goal & Why Türkiye?',
         'studyGoalDesc' => 'Targeting Computer Engineering in Türkiye (METU, İTÜ, Boğaziçi University) to deepen backend architecture and system security for schools and public services.',
         'whyTurkey' => [
@@ -62,7 +62,8 @@ return [
         'focusTitle' => 'Focus Areas',
         'sd' => ['years' => '2014/2015 - 2019/2020', 'institution' => 'SDN Cibubur 10', 'degree' => 'Elementary School', 'field' => 'Primary Education', 'desc' => 'Fundamental elementary education and core academic character building.'],
         'smp' => ['years' => '2021/2022 - 2023/2024', 'institution' => 'SMPN 15 Depok', 'degree' => 'Junior High School', 'field' => 'General Academic Curriculum', 'desc' => 'Secondary education with a rigorous academic curriculum and active student council leadership.'],
-        'smk' => ['years' => '2024 - 2027 (Expected)', 'institution' => 'SMKN 1 Depok', 'degree' => 'Vocational High School (Grade 12)', 'field' => 'Software Engineering & Game Development (PPLG)', 'desc' => 'Report card average 88-91/100, Rank #1 in class (Grade 11), consistently Top 10. Focus: Fullstack Web Development, Relational Database Design (MySQL), Backend Code Architecture, Laravel.'],
+        'smkHighlight' => 'Report card average: 88.10/100 · Ranked #1 in class (Grade 11) · Consistently Top 10.',
+        'smk' => ['years' => '2024 - 2027 (Expected)', 'institution' => 'SMKN 1 Depok', 'degree' => 'Vocational High School (Grade 12)', 'field' => 'Software Engineering & Game Development (PPLG)', 'desc' => 'Focus: Fullstack Web Development, Relational Database Design (MySQL), Backend Code Architecture, Laravel.'],
     ],
     'skills' => [
         'sectionNum' => '03.',
@@ -88,6 +89,7 @@ return [
             'indonesianLevel' => 'Native',
             'english' => 'English',
             'englishBadge' => 'TOEIC 485/990',
+            'englishCefr' => 'Basic / A2',
             'englishMeta' => 'Listening 335 · Reading 150 · Jul 2026',
             'englishNote' => 'Preparing for IELTS/TOEFL for 2027 intake',
             'viewCert' => 'View Certificate',
@@ -166,7 +168,13 @@ return [
             'duration' => '4 Months',
             'org' => 'PT INDI Technology',
             'role' => 'Fullstack Developer Intern',
-            'desc' => 'Completed a 4-month industry internship at PT INDI Technology, contributing to web development, UI prototyping, and quality control alongside engineering mentors.',
+            'desc' => 'Completed a 4-month industry internship at PT INDI Technology across web development, internal dashboards, UI prototyping, and quality control.',
+            'deliverables' => [
+                'd1' => 'Contributed to the redevelopment of the PT INDI Technology company profile website for production use.',
+                'd2' => 'Built an internal digital marketing dashboard enabling staff to consolidate digital ads, social media, and SEM data.',
+                'd3' => 'Designed a UI prototype for external client PT Bolesca Food.',
+                'd4' => 'Performed Quality Control (QC) testing on the ADARO ALAMTRI tournament website.',
+            ],
         ],
         'mpk' => [
             'year' => '2024-2026 (2 Terms)',

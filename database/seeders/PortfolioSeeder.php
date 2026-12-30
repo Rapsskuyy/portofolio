@@ -53,8 +53,8 @@ class PortfolioSeeder extends Seeder
                 'field_of_study_id' => 'Pengembangan Perangkat Lunak dan Gim (PPLG)',
                 'start_year' => '2024',
                 'end_year' => '2027 (Expected)',
-                'description' => 'Report card average 88-91/100, Rank #1 in class (Grade 11), consistently Top 10. Focus areas: Fullstack Web Development, Relational Database Design (MySQL), Backend Code Architecture, Laravel.',
-                'description_id' => 'Rata-rata rapor 88-91/100, Peringkat #1 di kelas (Kelas 11), konsisten Top 10. Fokus: Fullstack Web Development, Desain Basis Data Relasional (MySQL), Arsitektur Kode Backend, Laravel.',
+                'description' => 'Report card average 88.10/100, Rank #1 in class (Grade 11), consistently Top 10. Focus areas: Fullstack Web Development, Relational Database Design (MySQL), Backend Code Architecture, Laravel.',
+                'description_id' => 'Rata-rata rapor 88,10/100, Peringkat #1 di kelas (Kelas 11), konsisten Top 10. Fokus: Fullstack Web Development, Desain Basis Data Relasional (MySQL), Arsitektur Kode Backend, Laravel.',
             ]
         );
 

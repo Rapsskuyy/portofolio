@@ -41,7 +41,7 @@ return [
         'introTitle' => 'Halo!',
         'badge' => 'Backend Engineer Student · Target: S1 Teknik Komputer 2027',
         'bio1' => 'Saya Raffa Nur Musyaffa, siswa kelas 12 di SMKN 1 Depok jurusan Pengembangan Perangkat Lunak dan Gim (PPLG).',
-        'bio2' => 'Saya mempertahankan rata-rata rapor 88-91/100 (peringkat #1 kelas 11) sambil membangun sistem web yang andal untuk sekolah serta aktif dua periode di MPK dan OSIS.',
+        'bio2' => 'Saya mempertahankan rata-rata rapor 88,10/100 (peringkat #1 kelas 11) sambil membangun sistem web yang andal untuk sekolah serta aktif dua periode di MPK dan OSIS.',
         'studyGoalTitle' => 'Target Studi & Kenapa Türkiye?',
         'studyGoalDesc' => 'Menargetkan studi Teknik Komputer di Türkiye (METU, İTÜ, Boğaziçi University) untuk memperdalam arsitektur backend dan keamanan sistem bagi sekolah serta layanan publik.',
         'whyTurkey' => [
@@ -58,7 +58,8 @@ return [
         'focusTitle' => 'Fokus Pembelajaran',
         'sd' => ['years' => '2014/2015 - 2019/2020', 'institution' => 'SDN Cibubur 10', 'degree' => 'Sekolah Dasar', 'field' => 'Pendidikan Dasar', 'desc' => 'Pendidikan dasar dan pembentukan karakter akademik yang fundamental.'],
         'smp' => ['years' => '2021/2022 - 2023/2024', 'institution' => 'SMPN 15 Depok', 'degree' => 'Sekolah Menengah Pertama', 'field' => 'Kurikulum Akademik Umum', 'desc' => 'Pendidikan menengah dengan kurikulum akademik yang ketat serta keaktifan dalam kepemimpinan OSIS.'],
-        'smk' => ['years' => '2024 - 2027 (Target Lulus)', 'institution' => 'SMKN 1 Depok', 'degree' => 'SMK (Kelas 12)', 'field' => 'Pengembangan Perangkat Lunak dan Gim (PPLG)', 'desc' => 'Rata-rata rapor 88-91/100, Peringkat #1 di kelas (Kelas 11), konsisten Top 10. Fokus: Fullstack Web Development, Desain Basis Data Relasional (MySQL), Arsitektur Kode Backend, Laravel.'],
+        'smkHighlight' => 'Rata-rata nilai rapor: 88,10/100 · Peringkat 1 di kelas (Kelas 11) · Konsisten 10 besar.',
+        'smk' => ['years' => '2024 - 2027 (Perkiraan)', 'institution' => 'SMKN 1 Depok', 'degree' => 'SMK (Kelas 12)', 'field' => 'Pengembangan Perangkat Lunak dan Gim (PPLG)', 'desc' => 'Fokus: Fullstack Web Development, Desain Basis Data Relasional (MySQL), Arsitektur Kode Backend, Laravel.'],
     ],
     'skills' => [
         'sectionNum' => '03.',
@@ -84,6 +85,7 @@ return [
             'indonesianLevel' => 'Bahasa Ibu',
             'english' => 'Bahasa Inggris',
             'englishBadge' => 'TOEIC 485/990',
+            'englishCefr' => 'Basic / A2',
             'englishMeta' => 'Listening 335 · Reading 150 · Jul 2026',
             'englishNote' => 'Mempersiapkan IELTS/TOEFL untuk intake 2027',
             'viewCert' => 'Lihat Sertifikat',
@@ -162,7 +164,13 @@ return [
             'duration' => '4 Bulan',
             'org' => 'PT INDI Technology',
             'role' => 'Magang Fullstack Developer',
-            'desc' => 'Menyelesaikan magang industri selama 4 bulan di PT INDI Technology, berkontribusi dalam pengembangan web, prototipe UI, dan pengujian kualitas bersama mentor engineering.',
+            'desc' => 'Menyelesaikan magang industri selama 4 bulan di PT INDI Technology mencakup pengembangan web, dashboard internal, prototipe UI, dan pengujian kualitas.',
+            'deliverables' => [
+                'd1' => 'Membantu pengembangan website company profile PT INDI Technology.',
+                'd2' => 'Membuat dashboard digital marketing internal untuk merekap data digital ads, media sosial, dan SEM.',
+                'd3' => 'Membuat UI prototype untuk klien eksternal PT Bolesca Food.',
+                'd4' => 'Menjadi Quality Control (QC) pada website turnamen ADARO ALAMTRI.',
+            ],
         ],
         'mpk' => [
             'year' => '2024-2026 (2 Periode)',

@@ -138,6 +138,7 @@
                             <div class="lang-row-detail">
                                 <div class="lang-row-top">
                                     <span class="lang-badge lang-badge--accent" data-i18n="skills.spoken.englishBadge">TOEIC 485/990</span>
+                                    <span class="lang-badge" data-i18n="skills.spoken.englishCefr">Basic / A2</span>
                                     <span class="lang-row-meta" data-i18n="skills.spoken.englishMeta">Listening 335 · Reading 150 · Jul 2026</span>
                                 </div>
                                 <span class="lang-row-note" data-i18n="skills.spoken.englishNote">Preparing for IELTS/TOEFL for 2027 intake</span>
@@ -167,7 +168,13 @@
                             <span class="experience-duration-badge" data-i18n="experience.expIntern.duration">4 Months</span>
                         </div>
                         <h3 class="experience-title" data-i18n="experience.expIntern.role">Fullstack Developer Intern</h3>
-                        <p class="experience-desc" data-i18n="experience.expIntern.desc">Completed a 4-month industry internship at PT INDI Technology, contributing to web development, UI prototyping, and quality control alongside engineering mentors.</p>
+                        <p class="experience-desc" data-i18n="experience.expIntern.desc">Completed a 4-month industry internship at PT INDI Technology across web development, internal dashboards, UI prototyping, and quality control.</p>
+                        <ul class="experience-deliverables">
+                            <li data-i18n="experience.expIntern.deliverables.d1">Contributed to the redevelopment of the PT INDI Technology company profile website for production use.</li>
+                            <li data-i18n="experience.expIntern.deliverables.d2">Built an internal digital marketing dashboard enabling staff to consolidate digital ads, social media, and SEM data.</li>
+                            <li data-i18n="experience.expIntern.deliverables.d3">Designed a UI prototype for external client PT Bolesca Food.</li>
+                            <li data-i18n="experience.expIntern.deliverables.d4">Performed Quality Control (QC) testing on the ADARO ALAMTRI tournament website.</li>
+                        </ul>
                     </div>
 
                     <div class="experience-card-2x2 timeline-item-h">

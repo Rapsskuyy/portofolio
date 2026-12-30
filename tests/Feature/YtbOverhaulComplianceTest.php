@@ -77,7 +77,8 @@ class YtbOverhaulComplianceTest extends TestCase
         }
 
         // FR-02: Education proof.
-        $response->assertSee('88-91/100', false);
+        $this->assertStringNotContainsString('88-91', $html);
+        $response->assertSee('88.10/100', false);
         $response->assertSee('Rank #1 in class (Grade 11)', false);
         $response->assertSee('2027 (Expected)', false);
 
@@ -93,17 +94,17 @@ class YtbOverhaulComplianceTest extends TestCase
         $response->assertSee('older Android/Chrome', false);
         $response->assertSee('Private School Repository', false);
 
-        // FR-05: PT INDI Technology internship year and duration (concise general summary, no bullet list or client names).
+        // FR-05: PT INDI Technology internship year, duration, and 4 deliverables (PRD v2 TASK-05).
         $response->assertSee('Jul 2026 - Oct 2026', false);
         $response->assertSee('4 Months', false);
-        $response->assertSee('4-month industry internship at PT INDI Technology', false);
-        $this->assertStringNotContainsString('experience-highlights', $html);
-        $this->assertStringNotContainsString('PT Bolesca Food', $html);
-        $this->assertStringNotContainsString('ADARO ALAMTRI', $html);
+        $response->assertSee('experience-deliverables', false);
+        $response->assertSee('PT Bolesca Food', false);
+        $response->assertSee('ADARO ALAMTRI', false);
+        $response->assertSee('digital marketing dashboard', false);
 
-        // FR-06: Website BKK SMKN 1 Depok marked In Development.
+        // FR-06: Website BKK SMKN 1 Depok marked In Development (PRD v2 TASK-04).
         $response->assertSee('Website BKK SMKN 1 Depok', false);
-        $response->assertSee('In Development · Target 2027', false);
+        $response->assertSee('In Development (Target: 2027)', false);
         $response->assertSee('Private Team Repository', false);
 
         // FR-07: Achievements & Certifications visible.
@@ -130,6 +131,7 @@ class YtbOverhaulComplianceTest extends TestCase
         $response->assertSee('Android Studio', false);
         $response->assertSee('Vite', false);
         $response->assertSee('TOEIC 485/990', false);
+        $response->assertSee('Basic / A2', false);
         $response->assertSee('Listening 335', false);
         $response->assertSee('lang-rows', false);
         $response->assertSee('2024-2026 (2 Terms)', false);
@@ -184,5 +186,33 @@ class YtbOverhaulComplianceTest extends TestCase
             ->assertOk()
             ->assertSee('/en</loc>', false)
             ->assertSee('/id</loc>', false);
+    }
+
+    public function test_legacy_evote_row_is_normalized_with_bkk_and_toeic_fallbacks(): void
+    {
+        \App\Models\CodingProject::create([
+            'title' => 'System E-vote',
+            'description' => 'Old short description.',
+            'technologies' => ['Laravel', 'Inertia', 'React', 'Typescript'],
+            'category' => 'web',
+            'type' => 'school',
+            'year' => 2026,
+            'order' => 0,
+        ]);
+
+        $response = $this->get('/');
+        $response->assertOk();
+        $html = $response->getContent();
+
+        $this->assertStringNotContainsString('Typescript', $html);
+        $this->assertStringNotContainsString('88-91', $html);
+        $response->assertSee('System E-vote', false);
+        $response->assertSee('Individual Project (Mentor-Guided)', false);
+        $response->assertSee('Excel report export', false);
+        $response->assertSee('Private School Repository', false);
+        $response->assertSee('Website BKK SMKN 1 Depok', false);
+        $response->assertSee('In Development (Target: 2027)', false);
+        $response->assertSee('TOEIC Certificate (Score: 485, Jul 2026)', false);
+        $response->assertSee('toeic-2026-redacted.webp', false);
     }
 }

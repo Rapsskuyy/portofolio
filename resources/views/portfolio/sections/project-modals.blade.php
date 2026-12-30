@@ -16,7 +16,16 @@
             $archId = $detail->system_architecture_id ?: $detail->system_architecture;
             $specsEn = $detail->technical_specs ?: $detail->technical_specs_id;
             $specsId = $detail->technical_specs_id ?: $detail->technical_specs;
-            $caseStudy = $caseStudies[strtolower(trim($cpTitleEn))] ?? null;
+            $caseStudy = null;
+            $normalizedTitleKey = strtolower(trim($cpTitleEn));
+            foreach ($caseStudies as $csKey => $csCandidate) {
+                $aliases = $csCandidate['aliases'] ?? [$csKey];
+                if (in_array($normalizedTitleKey, $aliases, true)) {
+                    $caseStudy = $csCandidate;
+                    break;
+                }
+            }
+            $modalTechList = !empty($caseStudy['stack_override']) ? $caseStudy['stack_override'] : $cp->getTechnologiesArray();
             $hasImpactTab = !empty($caseStudy['metrics']) || !empty($caseStudy['challenge']) || !empty($caseStudy['lesson']);
             $isUpcoming = !empty($caseStudy['is_upcoming']);
             $screenshots = $caseStudy['screenshots'] ?? [];
@@ -55,11 +64,25 @@
                 </div>
 
                 <div class="detail-tab-content active" id="tab-{{ $cp->id }}-overview" role="tabpanel" aria-labelledby="tab-control-{{ $cp->id }}-overview">
-                    <p class="project-detail-desc" data-i18n-en="{{ $cpDescEn }}" data-i18n-id="{{ $cpDescId }}">{{ $cpDescEn }}</p>
+                    @php
+                        $overviewTextEn = $cpDescEn;
+                        $overviewTextId = $cpDescId;
+                        if ($caseStudy && !empty($caseStudy['overview_override']) && !str_contains(strtolower($cpDescEn), 'excel') && !str_contains(strtolower($cpDescEn), '1,200')) {
+                            $overviewTextEn = $caseStudy['overview_override']['en'];
+                            $overviewTextId = $caseStudy['overview_override']['id'];
+                        }
+                    @endphp
+                    <p class="project-detail-desc" data-i18n-en="{{ $overviewTextEn }}" data-i18n-id="{{ $overviewTextId }}">{{ $overviewTextEn }}</p>
+                    @if(!empty($caseStudy['challenge']))
+                    <div class="case-study-callout mt-3">
+                        <h3 class="case-study-callout-title"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> <span data-i18n="projects.modal.challengeTitle">Key Challenge</span></h3>
+                        <p data-i18n-en="{{ $caseStudy['challenge']['en'].' '.$caseStudy['resolution']['en'] }}" data-i18n-id="{{ $caseStudy['challenge']['id'].' '.$caseStudy['resolution']['id'] }}">{{ $caseStudy['challenge']['en'] }} {{ $caseStudy['resolution']['en'] }}</p>
+                    </div>
+                    @endif
 
-                    @if(count($cp->getTechnologiesArray()) > 0)
+                    @if(count($modalTechList) > 0)
                     <div class="project-tech-stack mt-3">
-                        @foreach($cp->getTechnologiesArray() as $tech)
+                        @foreach($modalTechList as $tech)
                         <span class="tech-badge">{{ $tech }}</span>
                         @endforeach
                     </div>
