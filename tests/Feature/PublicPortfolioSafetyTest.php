@@ -121,8 +121,16 @@ class PublicPortfolioSafetyTest extends TestCase
     {
         config()->set('profile.email', 'single-source@example.test');
 
-        $this->get(route('portfolio.home'))->assertOk()->assertSee('single-source@example.test');
-        $this->get(route('portfolio.guestbook'))->assertOk()->assertSee('single-source@example.test')
+        $this->get(route('portfolio.home'))->assertOk()
+            ->assertSee('single-source@example.test')
+            ->assertDontSee('wa.me/', false)
+            ->assertDontSee('tel:+', false)
+            ->assertDontSee('8476', false);
+        $this->get(route('portfolio.guestbook'))->assertOk()
+            ->assertSee('single-source@example.test')
+            ->assertDontSee('wa.me/', false)
+            ->assertDontSee('tel:+', false)
+            ->assertDontSee('8476', false)
             ->assertDontSee('data-lucide', false)
             ->assertDontSee('unpkg.com/lucide', false);
     }

@@ -15,10 +15,6 @@
 
             <div class="footer-col">
                 <div class="footer-heading" data-i18n="footer.contactTitle">Contact</div>
-                <a href="https://wa.me/{{ config('profile.phone_e164') }}" target="_blank" rel="noopener noreferrer" class="contact-row">
-                    <span class="c-label">WhatsApp</span>
-                    <span class="c-value">{{ config('profile.phone_display') }}</span>
-                </a>
                 <a href="mailto:{{ config('profile.email') }}" class="contact-row">
                     <span class="c-label">Email</span>
                     <span class="c-value">{{ config('profile.email') }}</span>

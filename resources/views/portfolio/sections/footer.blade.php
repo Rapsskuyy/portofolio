@@ -15,14 +15,6 @@
                                     <i class="fas fa-envelope" aria-hidden="true"></i>
                                     <span>{{ config('profile.email') }}</span>
                                 </a>
-                                <a href="https://wa.me/{{ config('profile.phone_e164') }}" target="_blank" rel="noopener noreferrer" class="contact-item contact-item--wa">
-                                    <i class="fab fa-whatsapp" aria-hidden="true"></i>
-                                    <span data-i18n="footer.whatsapp">Chat on WhatsApp</span>
-                                </a>
-                                <a href="tel:+{{ config('profile.phone_e164') }}" class="contact-item">
-                                    <i class="fas fa-phone" aria-hidden="true"></i>
-                                    <span>{{ config('profile.phone_display') }}</span>
-                                </a>
                                 <div class="contact-item">
                                     <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
                                     <span data-i18n="footer.location">Depok, West Java, Indonesia</span>

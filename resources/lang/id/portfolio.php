@@ -217,7 +217,6 @@ return [
         'location' => 'Depok, Jawa Barat, Indonesia',
         'followTitle' => 'Ikuti Saya',
         'downloadCv' => 'Unduh CV',
-        'whatsapp' => 'Chat WhatsApp',
         'copyright' => '© 2026 Raffa Nur Musyaffa. All rights reserved.',
     ],
     'connect' => [

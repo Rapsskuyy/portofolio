@@ -6235,11 +6235,3 @@ a.contact-item:hover {
     }
 }
 
-/* ===== Audit Remediation Phase 5: Footer WhatsApp CTA ===== */
-.contact-item--wa {
-    color: #86efac !important;
-}
-
-.contact-item--wa:hover {
-    color: #bbf7d0 !important;
-}

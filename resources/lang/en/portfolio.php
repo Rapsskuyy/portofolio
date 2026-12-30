@@ -221,7 +221,6 @@ return [
         'location' => 'Depok, West Java, Indonesia',
         'followTitle' => 'Follow Me',
         'downloadCv' => 'Download CV',
-        'whatsapp' => 'Chat on WhatsApp',
         'copyright' => '© 2026 Raffa Nur Musyaffa. All rights reserved.',
     ],
     'connect' => [
